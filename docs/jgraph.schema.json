@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gregmaya.github.io/J-Graph/jgraph.schema.json",
+  "title": "J-Graph project (.jgraph.json), format 1",
+  "description": "What J-Graph writes. Readers should ignore keys they don't know. Rules a schema can't express (unique ids, links pointing at existing spaces, at most one exterior) are listed in docs/file-format.md.",
+  "type": "object",
+  "required": ["format", "nodes", "links"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": 1 },
+    "name": { "type": "string" },
+    "plan": {
+      "description": "Legacy single plan (before floors). Written as null; read and converted into one image and one floor.",
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/legacyPlan" }]
+    },
+    "images": { "type": "array", "items": { "$ref": "#/$defs/image" } },
+    "floors": { "type": "array", "items": { "$ref": "#/$defs/floor" }, "description": "Bottom floor first." },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" }, "description": "The active scenario's spaces." },
+    "links": { "type": "array", "items": { "$ref": "#/$defs/link" }, "description": "The active scenario's links." },
+    "groups": { "type": "array", "items": { "$ref": "#/$defs/group" } },
+    "origins": { "type": "array", "items": { "type": "string" }, "description": "Node ids. Empty = the exterior, if any." },
+    "settings": { "$ref": "#/$defs/settings" },
+    "scenarios": { "type": "array", "items": { "$ref": "#/$defs/scenario" }, "minItems": 1 },
+    "activeScenario": { "type": "string" }
+  },
+  "$defs": {
+    "dataImage": { "type": "string", "pattern": "^data:image/" },
+    "legacyPlan": {
+      "type": "object",
+      "required": ["image"],
+      "properties": {
+        "image": { "$ref": "#/$defs/dataImage" },
+        "width": { "type": "number" },
+        "height": { "type": "number" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["id", "image", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "image": { "$ref": "#/$defs/dataImage" },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "crop": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "description": "In image pixels.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "floor": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "imageId": { "type": ["string", "null"] },
+        "crop": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/crop" }] }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "x": { "type": "number", "description": "Image pixels of the node's floor (uncropped)." },
+        "y": { "type": "number" },
+        "group": { "type": ["string", "null"] },
+        "exterior": { "type": "boolean" },
+        "floor": { "type": "string" }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["a", "b"],
+      "additionalProperties": false,
+      "properties": {
+        "a": { "type": "string" },
+        "b": { "type": "string" },
+        "kind": { "enum": ["access", "visual"], "default": "access" }
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "color": { "type": "string" }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visualLayer": { "type": "boolean" },
+        "countSelf": { "type": "boolean" },
+        "colourBy": { "enum": ["group", "integration", "depth", "floor", "none"] },
+        "planOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "planVisible": { "type": "boolean" }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "required": ["id", "name", "nodes", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+        "links": { "type": "array", "items": { "$ref": "#/$defs/link" } },
+        "origins": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

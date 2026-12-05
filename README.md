@@ -1,21 +1,56 @@
 # J-Graph
 
-A small, free, browser-based tool for drawing a building's access graph over its plan and reading the basic Space Syntax measures from it: justified graphs (J-graphs), depth, mean depth, RA, RRA, integration and A–D space types, with an experimental layer of visual links.
+A small, free, browser-based tool for drawing a building's access graph over its plans and reading the basic Space Syntax measures from it: justified graphs (J-graphs), depth, mean depth, RA, RRA, integration and A–D space types. Built for students learning Space Syntax and for architects checking their own plans.
 
-**Open the tool:** https://gregmaya.github.io/J-Graph/ (home page) · [straight to the tool](https://gregmaya.github.io/J-Graph/#/app) · [Casa Río Frío example](https://gregmaya.github.io/J-Graph/#/example/casa-rio-frio) · [Methods](https://gregmaya.github.io/J-Graph/#/methods)
+**Open it:** [home page](https://gregmaya.github.io/J-Graph/) · [straight to the tool](https://gregmaya.github.io/J-Graph/#/app) · [Casa Río Frío example](https://gregmaya.github.io/J-Graph/#/example/casa-rio-frio) · [Methods](https://gregmaya.github.io/J-Graph/#/methods)
 
 Everything runs in your browser. Plan images are never uploaded.
+
+## What it does
+
+- **Draw** spaces and the links you can walk between over a plan image (PNG, JPEG, WebP), or on a blank canvas. Undo and redo everything; the project autosaves in the browser.
+- **Read** the J-graph from one or several origins, and per-space depth, total and mean depth, RA, RRA, integration and A–D space type, each explained in a "?" popup and defined on the Methods page.
+- **Group** spaces (one group each), and colour by group, integration, depth, floor or nothing.
+- **Floors:** one plan per floor, cropped from shared images; stairs and lifts are ordinary links between floors, so the measures stay those of one building.
+- **Scenarios:** variants of the graph (a door closed, a space added, other entrances), compared side by side with size-independent measures.
+- **Visual links** (experimental): spaces that see each other, as in a study of topological intervisibility at Tate Modern.
+- **Export** figures (SVG, PNG: J-graph, plan, all floors on one sheet, comparison sheets) and data (CSV: measures, summaries, nodes, links, comparison), or the project file for Python.
+
+## Routes
+
+| Address | What |
+|---|---|
+| `#/` | Home page: context, credits, references; open the example, a new project, a file, or continue. |
+| `#/app` | The tool. |
+| `#/example/casa-rio-frio` | The tool, with the example loaded. |
+| `#/methods` | Every formula and algorithm choice. |
+| `#/embed` | A small, view-only version for embedding (below). |
+
+## Embedding
+
+`#/embed` is a compact J-Graph on the Casa Río Frío example: plan and J-graph side by side (tabs when narrow), scenarios, floors, pick origins, colour by, comparison and the measures drawer, but no editing. It never reads or writes the browser's saved project, so embedding it on the same site as the tool can't overwrite a visitor's work.
+
+```html
+<iframe
+  src="https://gregmaya.github.io/J-Graph/#/embed"
+  title="J-Graph: Casa Río Frío"
+  style="width: 100%; height: 560px; border: 1px solid #ddd"
+  loading="lazy"></iframe>
+```
 
 ## What's here
 
 | Path | What |
 |---|---|
-| `src/` | The web app (Svelte 5, TypeScript, SVG). `src/lib/graph/` is the pure graph module with all the maths. |
-| `src/lib/strings.ts` | Every interface string, ready for a Spanish version. |
-| `python/jgraph/` | Python companion (NetworkX): loads a `.jgraph.json`, computes every measure, draws a J-graph. |
+| `src/` | The web app (Svelte 5, TypeScript, SVG). `src/lib/graph/` is the pure graph module with all the maths; `src/lib/state.svelte.ts` the editor state. |
+| `src/lib/strings.ts` | Interface strings, for a later Spanish version (see the roadmap for what isn't there yet). |
+| `python/jgraph/` | Python companion (NetworkX): loads a `.jgraph.json`, computes every measure, compares scenarios, summarises per group or floor, draws a J-graph. |
 | `notebooks/jgraph_walkthrough.ipynb` | Casa Río Frío walkthrough, runnable in [Colab](https://colab.research.google.com/github/gregmaya/J-Graph/blob/main/notebooks/jgraph_walkthrough.ipynb). |
-| `fixtures/` | Shared test graphs with expected values; both the TypeScript and the Python tests check against them. `fixtures/generate.py` regenerates them from plain NetworkX. |
-| `examples/` | Built-in example projects. |
+| `fixtures/` | Shared test graphs with expected values, generated independently from plain NetworkX by `fixtures/generate.py`; both the TypeScript and the Python tests check against them. |
+| `examples/` | The built-in example (two floors, two scenarios) and its plan image. |
+| `tests/` | Unit tests (Vitest) and `tests/e2e/` browser tests (Playwright). |
+| `docs/file-format.md`, `docs/jgraph.schema.json` | The project file format, in words and as JSON Schema. |
+| `docs/ROADMAP.md` | What's left and what's next. |
 | `docs/superpowers/` | Design brief and implementation plan. |
 | `notebooks/archive/` | The original 2022 notebook. |
 
@@ -24,10 +59,13 @@ Everything runs in your browser. Plan images are never uploaded.
 ```bash
 npm install
 npm run dev        # http://localhost:5173/J-Graph/
-npm test           # graph module + fixture cross-check
-npm run check      # type check
+npm test           # unit tests: graph module, fixtures cross-check, file schema
+npm run check      # type check (app and browser tests)
+npm run test:e2e   # browser tests against a production build (needs Playwright's Chromium)
 npm run build      # static site in dist/
 ```
+
+The browser tests use `@playwright/test`, pinned to a fixed version. On a new machine, install its browser once with `npx playwright install chromium`.
 
 Python companion:
 
@@ -36,7 +74,7 @@ pip install -e "python[test]"
 pytest python
 ```
 
-Deploys to GitHub Pages from `main` via `.github/workflows/pages.yml` (repo Settings → Pages → Source: GitHub Actions).
+CI (`.github/workflows/ci.yml`) runs the type check, unit tests, build, browser tests and Python tests on every push. Pushes to `main` deploy to GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Licence
 
