@@ -1,0 +1,263 @@
+{
+  "fixture": "two-rings-chain",
+  "project": {
+    "format": 1,
+    "name": "Two rings joined by a chain",
+    "plan": null,
+    "nodes": [
+      {
+        "id": "a",
+        "label": "a",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "c",
+        "label": "c",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "m1",
+        "label": "m1",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "m2",
+        "label": "m2",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "d",
+        "label": "d",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "e",
+        "label": "e",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "f",
+        "label": "f",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "z",
+        "label": "z",
+        "x": 0,
+        "y": 0,
+        "group": null
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "b",
+        "kind": "access"
+      },
+      {
+        "a": "b",
+        "b": "c",
+        "kind": "access"
+      },
+      {
+        "a": "c",
+        "b": "a",
+        "kind": "access"
+      },
+      {
+        "a": "c",
+        "b": "m1",
+        "kind": "access"
+      },
+      {
+        "a": "m1",
+        "b": "m2",
+        "kind": "access"
+      },
+      {
+        "a": "m2",
+        "b": "d",
+        "kind": "access"
+      },
+      {
+        "a": "d",
+        "b": "e",
+        "kind": "access"
+      },
+      {
+        "a": "e",
+        "b": "f",
+        "kind": "access"
+      },
+      {
+        "a": "f",
+        "b": "d",
+        "kind": "access"
+      },
+      {
+        "a": "f",
+        "b": "z",
+        "kind": "access"
+      }
+    ],
+    "groups": [],
+    "origins": [
+      "a"
+    ],
+    "settings": {
+      "visualLayer": false,
+      "countSelf": false,
+      "colourBy": "group"
+    }
+  },
+  "expected": {
+    "nodes": {
+      "c": {
+        "component_size": 9,
+        "depth": 1,
+        "td": 21,
+        "md": 2.625,
+        "ra": 0.464286,
+        "rra": 1.465578,
+        "integration": 0.682325,
+        "type": "D",
+        "visibility": 3,
+        "view_outside": false
+      },
+      "f": {
+        "component_size": 9,
+        "depth": 5,
+        "td": 22,
+        "md": 2.75,
+        "ra": 0.5,
+        "rra": 1.578314,
+        "integration": 0.633587,
+        "type": "C",
+        "visibility": 3,
+        "view_outside": false
+      },
+      "e": {
+        "component_size": 9,
+        "depth": 5,
+        "td": 23,
+        "md": 2.875,
+        "ra": 0.535714,
+        "rra": 1.691051,
+        "integration": 0.591348,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "d": {
+        "component_size": 9,
+        "depth": 4,
+        "td": 18,
+        "md": 2.25,
+        "ra": 0.357143,
+        "rra": 1.127367,
+        "integration": 0.887022,
+        "type": "D",
+        "visibility": 3,
+        "view_outside": false
+      },
+      "a": {
+        "component_size": 9,
+        "depth": 0,
+        "td": 27,
+        "md": 3.375,
+        "ra": 0.678571,
+        "rra": 2.141998,
+        "integration": 0.466854,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "m1": {
+        "component_size": 9,
+        "depth": 2,
+        "td": 18,
+        "md": 2.25,
+        "ra": 0.357143,
+        "rra": 1.127367,
+        "integration": 0.887022,
+        "type": "B",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "m2": {
+        "component_size": 9,
+        "depth": 3,
+        "td": 17,
+        "md": 2.125,
+        "ra": 0.321429,
+        "rra": 1.014631,
+        "integration": 0.98558,
+        "type": "B",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "z": {
+        "component_size": 9,
+        "depth": 6,
+        "td": 29,
+        "md": 3.625,
+        "ra": 0.75,
+        "rra": 2.367472,
+        "integration": 0.422392,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "b": {
+        "component_size": 9,
+        "depth": 1,
+        "td": 27,
+        "md": 3.375,
+        "ra": 0.678571,
+        "rra": 2.141998,
+        "integration": 0.466854,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      }
+    },
+    "summary": {
+      "spaces": 9,
+      "access_links": 10,
+      "visual_links": 0,
+      "components": 1,
+      "max_depth": 6,
+      "mean_md": 2.805556,
+      "mean_integration": 0.66922,
+      "types": {
+        "A": 1,
+        "B": 2,
+        "C": 4,
+        "D": 2
+      },
+      "visual_relations": 20,
+      "spaces_with_view_outside": 0
+    }
+  }
+}

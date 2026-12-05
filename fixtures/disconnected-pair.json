@@ -1,0 +1,205 @@
+{
+  "fixture": "disconnected-pair",
+  "project": {
+    "format": 1,
+    "name": "Disconnected pair: a path and a triangle",
+    "plan": null,
+    "nodes": [
+      {
+        "id": "p1",
+        "label": "p1",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "p2",
+        "label": "p2",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "p3",
+        "label": "p3",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "p4",
+        "label": "p4",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "t1",
+        "label": "t1",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "t2",
+        "label": "t2",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "t3",
+        "label": "t3",
+        "x": 0,
+        "y": 0,
+        "group": null
+      }
+    ],
+    "links": [
+      {
+        "a": "p1",
+        "b": "p2",
+        "kind": "access"
+      },
+      {
+        "a": "p2",
+        "b": "p3",
+        "kind": "access"
+      },
+      {
+        "a": "p3",
+        "b": "p4",
+        "kind": "access"
+      },
+      {
+        "a": "t1",
+        "b": "t2",
+        "kind": "access"
+      },
+      {
+        "a": "t2",
+        "b": "t3",
+        "kind": "access"
+      },
+      {
+        "a": "t3",
+        "b": "t1",
+        "kind": "access"
+      }
+    ],
+    "groups": [],
+    "origins": [
+      "p1"
+    ],
+    "settings": {
+      "visualLayer": false,
+      "countSelf": false,
+      "colourBy": "group"
+    }
+  },
+  "expected": {
+    "nodes": {
+      "p1": {
+        "component_size": 4,
+        "depth": 0,
+        "td": 6,
+        "md": 2.0,
+        "ra": 1.0,
+        "rra": 3.0,
+        "integration": 0.333333,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "p2": {
+        "component_size": 4,
+        "depth": 1,
+        "td": 4,
+        "md": 1.333333,
+        "ra": 0.333333,
+        "rra": 1.0,
+        "integration": 1.0,
+        "type": "B",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "p3": {
+        "component_size": 4,
+        "depth": 2,
+        "td": 4,
+        "md": 1.333333,
+        "ra": 0.333333,
+        "rra": 1.0,
+        "integration": 1.0,
+        "type": "B",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "p4": {
+        "component_size": 4,
+        "depth": 3,
+        "td": 6,
+        "md": 2.0,
+        "ra": 1.0,
+        "rra": 3.0,
+        "integration": 0.333333,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "t1": {
+        "component_size": 3,
+        "depth": null,
+        "td": 2,
+        "md": 1.0,
+        "ra": 0.0,
+        "rra": 0.0,
+        "integration": "inf",
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "t2": {
+        "component_size": 3,
+        "depth": null,
+        "td": 2,
+        "md": 1.0,
+        "ra": 0.0,
+        "rra": 0.0,
+        "integration": "inf",
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "t3": {
+        "component_size": 3,
+        "depth": null,
+        "td": 2,
+        "md": 1.0,
+        "ra": 0.0,
+        "rra": 0.0,
+        "integration": "inf",
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      }
+    },
+    "summary": {
+      "spaces": 7,
+      "access_links": 6,
+      "visual_links": 0,
+      "components": 2,
+      "max_depth": 3,
+      "mean_md": 1.380952,
+      "mean_integration": 0.666667,
+      "types": {
+        "A": 2,
+        "B": 2,
+        "C": 3,
+        "D": 0
+      },
+      "visual_relations": 12,
+      "spaces_with_view_outside": 0
+    }
+  }
+}

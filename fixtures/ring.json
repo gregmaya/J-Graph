@@ -1,0 +1,186 @@
+{
+  "fixture": "ring",
+  "project": {
+    "format": 1,
+    "name": "Single ring of six",
+    "plan": null,
+    "nodes": [
+      {
+        "id": "r1",
+        "label": "r1",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "r2",
+        "label": "r2",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "r3",
+        "label": "r3",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "r4",
+        "label": "r4",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "r5",
+        "label": "r5",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "r6",
+        "label": "r6",
+        "x": 0,
+        "y": 0,
+        "group": null
+      }
+    ],
+    "links": [
+      {
+        "a": "r1",
+        "b": "r2",
+        "kind": "access"
+      },
+      {
+        "a": "r2",
+        "b": "r3",
+        "kind": "access"
+      },
+      {
+        "a": "r3",
+        "b": "r4",
+        "kind": "access"
+      },
+      {
+        "a": "r4",
+        "b": "r5",
+        "kind": "access"
+      },
+      {
+        "a": "r5",
+        "b": "r6",
+        "kind": "access"
+      },
+      {
+        "a": "r6",
+        "b": "r1",
+        "kind": "access"
+      }
+    ],
+    "groups": [],
+    "origins": [
+      "r1"
+    ],
+    "settings": {
+      "visualLayer": false,
+      "countSelf": false,
+      "colourBy": "group"
+    }
+  },
+  "expected": {
+    "nodes": {
+      "r6": {
+        "component_size": 6,
+        "depth": 1,
+        "td": 9,
+        "md": 1.8,
+        "ra": 0.4,
+        "rra": 1.146058,
+        "integration": 0.872556,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "r5": {
+        "component_size": 6,
+        "depth": 2,
+        "td": 9,
+        "md": 1.8,
+        "ra": 0.4,
+        "rra": 1.146058,
+        "integration": 0.872556,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "r2": {
+        "component_size": 6,
+        "depth": 1,
+        "td": 9,
+        "md": 1.8,
+        "ra": 0.4,
+        "rra": 1.146058,
+        "integration": 0.872556,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "r4": {
+        "component_size": 6,
+        "depth": 3,
+        "td": 9,
+        "md": 1.8,
+        "ra": 0.4,
+        "rra": 1.146058,
+        "integration": 0.872556,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "r3": {
+        "component_size": 6,
+        "depth": 2,
+        "td": 9,
+        "md": 1.8,
+        "ra": 0.4,
+        "rra": 1.146058,
+        "integration": 0.872556,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "r1": {
+        "component_size": 6,
+        "depth": 0,
+        "td": 9,
+        "md": 1.8,
+        "ra": 0.4,
+        "rra": 1.146058,
+        "integration": 0.872556,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      }
+    },
+    "summary": {
+      "spaces": 6,
+      "access_links": 6,
+      "visual_links": 0,
+      "components": 1,
+      "max_depth": 3,
+      "mean_md": 1.8,
+      "mean_integration": 0.872556,
+      "types": {
+        "A": 0,
+        "B": 0,
+        "C": 6,
+        "D": 0
+      },
+      "visual_relations": 12,
+      "spaces_with_view_outside": 0
+    }
+  }
+}
