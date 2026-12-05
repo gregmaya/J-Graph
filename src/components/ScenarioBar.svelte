@@ -22,9 +22,10 @@
       return;
     }
     if (store.compareA === store.compareB) {
-      const other = list.find((s) => s.id !== store.activeScenarioId);
-      store.compareA = other ? other.id : store.activeScenarioId;
-      store.compareB = store.activeScenarioId;
+      // A = the first scenario (usually Base); B = the one being edited, or the next one
+      const first = list[0].id;
+      store.compareA = first;
+      store.compareB = store.activeScenarioId !== first ? store.activeScenarioId : list[1].id;
     }
     store.view = 'compare';
   }
