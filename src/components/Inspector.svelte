@@ -96,6 +96,7 @@
         maxlength="12"
       />
     </div>
+    {#if one.name}<p class="fullname" data-name>{one.name}</p>{/if}
     <div class="row">
       <label for="grp">{t.group}</label>
       <select id="grp" value={one.group ?? ''} onchange={setGroup} disabled={store.readonly}>
@@ -189,6 +190,11 @@
 </section>
 
 <style>
+  .fullname {
+    margin: -2px 0 6px;
+    font-size: 13px;
+    color: #333;
+  }
   .row {
     display: flex;
     align-items: center;

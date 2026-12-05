@@ -26,6 +26,7 @@ function parseGraph(raw: any, groupIds: Set<string>, floorIds: string[]): Graph 
       group: group && groupIds.has(group) ? group : null,
       floor: n.floor != null && floorIds.includes(String(n.floor)) ? String(n.floor) : floorIds[0],
     };
+    if (typeof n.name === 'string' && n.name.trim()) node.name = n.name.trim();
     if (n.exterior && !seenExterior) {
       node.exterior = true;
       seenExterior = true;

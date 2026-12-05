@@ -297,14 +297,14 @@
     const g = (id: string | null) => p.groups.find((x) => x.id === id)?.name ?? '';
     const rows = p.nodes.map((n) => {
       const m = a.nodes.get(n.id)!;
-      return [n.label, g(n.group), fl(n), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0, m.depth, m.td, m.md, m.ra, m.rra, m.integration, m.type, store.visibility.count.get(n.id), store.visibility.viewOutside.get(n.id) ? 1 : 0];
+      return [n.label, n.name ?? '', g(n.group), fl(n), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0, m.depth, m.td, m.md, m.ra, m.rra, m.integration, m.type, store.visibility.count.get(n.id), store.visibility.viewOutside.get(n.id) ? 1 : 0];
     });
-    download(`${base()}-measures.csv`, csvWithSource(toCsv(['space', 'group', 'floor', 'exterior', 'origin', 'depth', 'td', 'md', 'ra', 'rra', 'integration', 'type', 'visibility', 'view_outside'], rows), p.attribution), 'text/csv');
+    download(`${base()}-measures.csv`, csvWithSource(toCsv(['space', 'name', 'group', 'floor', 'exterior', 'origin', 'depth', 'td', 'md', 'ra', 'rra', 'integration', 'type', 'visibility', 'view_outside'], rows), p.attribution), 'text/csv');
   }
   function exportNodes() {
     closeMenus();
     const g = (id: string | null) => p.groups.find((x) => x.id === id)?.name ?? '';
-    download(`${base()}-nodes.csv`, csvWithSource(toCsv(['id', 'label', 'x', 'y', 'floor', 'group', 'exterior', 'origin'], p.nodes.map((n) => [n.id, n.label, n.x, n.y, fl(n), g(n.group), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0])), p.attribution), 'text/csv');
+    download(`${base()}-nodes.csv`, csvWithSource(toCsv(['id', 'label', 'name', 'x', 'y', 'floor', 'group', 'exterior', 'origin'], p.nodes.map((n) => [n.id, n.label, n.name ?? '', n.x, n.y, fl(n), g(n.group), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0])), p.attribution), 'text/csv');
   }
   function exportEdges() {
     closeMenus();

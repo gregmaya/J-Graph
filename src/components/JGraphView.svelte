@@ -181,6 +181,7 @@
           onpointerenter={() => (store.hovered = n.id)}
           onpointerleave={() => (store.hovered = null)}
         >
+          <title>{n.name ? `${n.label} · ${n.name}` : n.label}</title>
           {#if sel || store.hovered === n.id}
             <circle data-ui cx={pos.x} cy={pos.y} r={r + 6} fill="#e07a1f" opacity={sel ? 0.9 : 0.35} />
           {/if}

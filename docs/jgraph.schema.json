@@ -94,6 +94,7 @@
       "properties": {
         "id": { "type": "string" },
         "label": { "type": "string" },
+        "name": { "type": "string", "description": "Optional full name; the label stays short." },
         "x": { "type": "number", "description": "Image pixels of the node's floor (uncropped)." },
         "y": { "type": "number" },
         "group": { "type": ["string", "null"] },

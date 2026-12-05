@@ -125,3 +125,13 @@ describe('attribution', () => {
     expect(parseProject(JSON.stringify({ format: 1, nodes: [], links: [], attribution: { text: '' } })).attribution).toBeUndefined();
   });
 });
+
+describe('node names', () => {
+  it('keeps an optional full name, drops an empty one', () => {
+    const p = parseProject(
+      JSON.stringify({ format: 1, nodes: [{ id: 'a', label: 'SOL', name: ' Sol ' }, { id: 'b', name: '' }], links: [] }),
+    );
+    expect(p.nodes[0].name).toBe('Sol');
+    expect('name' in p.nodes[1]).toBe(false);
+  });
+});

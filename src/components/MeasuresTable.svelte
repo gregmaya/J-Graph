@@ -103,7 +103,7 @@
           onpointerenter={() => (store.hovered = r.n.id)}
           onpointerleave={() => (store.hovered = null)}
         >
-          <td class="mono">{r.n.label}{r.n.exterior ? ' ' + t.exteriorRow : ''}</td>
+          <td class="mono">{r.n.label}{r.n.exterior ? ' ' + t.exteriorRow : ''}{#if r.n.name}<span class="nm">{r.n.name}</span>{/if}</td>
           <td>{groupName(r.n.group)}</td>
           {#if p.floors.length > 1}<td>{p.floors.find((f) => f.id === floorOf(p, r.n))?.name}</td>{/if}
           <td class="num">{fmt(r.m.depth)}</td>
@@ -121,6 +121,12 @@
 </div>
 
 <style>
+  .nm {
+    font-family: var(--sans, inherit);
+    color: #777;
+    margin-left: 6px;
+    font-size: 11px;
+  }
   .wrap {
     overflow: auto;
     height: 100%;

@@ -40,6 +40,7 @@ The machine-readable version of this page is [`jgraph.schema.json`](jgraph.schem
 |---|---|---|
 | `id` | string | Unique within its scenario; used to match spaces across scenarios. Required. |
 | `label` | string | Shown on the plan and J-graph. Defaults to the id. |
+| `name` | string | Optional full name (a station, a municipality), shown on hover, in the inspector and the table, and in CSV exports. The label stays short enough to fit a node. |
 | `x`, `y` | number | Position in **pixels of its floor's image, uncropped**. Cropping a floor never moves spaces. Spaces may lie outside the image (e.g. the exterior). |
 | `group` | string \| null | A group id, or null. One group per space. |
 | `exterior` | boolean | Marks the exterior. At most one per graph; drawn black; default origin. |

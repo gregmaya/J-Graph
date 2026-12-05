@@ -5,6 +5,8 @@ export type ColourBy = 'group' | 'integration' | 'depth' | 'floor' | 'none';
 export interface GNode {
   id: string;
   label: string;
+  /** Optional full name (a station, a municipality); the label stays short. */
+  name?: string;
   x: number;
   y: number;
   group: string | null;
