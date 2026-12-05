@@ -5,7 +5,8 @@
   import { diverging, viridisStops } from '../lib/colour';
   import { nodeFill, sharedScale } from '../lib/nodeStyle';
   import { fmt } from '../lib/format';
-  import { download, slug } from '../lib/exporting';
+  import { download, slug, svgString, svgToPng, composeSheet, type SheetPart } from '../lib/exporting';
+  import { colourLegend, linkLegend } from '../lib/legends';
   import { t } from '../lib/strings';
   import JGraphView from './JGraphView.svelte';
   import ComparePlan from './ComparePlan.svelte';
@@ -64,7 +65,85 @@
     [store.compareA, store.compareB] = [store.compareB, store.compareA];
   }
 
+  let jA = $state<JGraphView>();
+  let jB = $state<JGraphView>();
+  let planC = $state<ComparePlan>();
+  let svgA = $state<SVGSVGElement>();
+  let svgB = $state<SVGSVGElement>();
+  let svgP = $state<SVGSVGElement>();
+  let xmenu = $state<HTMLDetailsElement>();
+  const frameTick = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null))));
+  const fileBase = () => `${slug(store.project.name)}-${slug(nameA)}-vs-${slug(nameB)}`;
+  const legends = () => [
+    colourLegend(mode, store.project, scale.min, scale.max),
+    linkLegend({ floors: store.project.floors.length > 1, visual: store.project.settings.visualLayer, changes: true }),
+  ];
+  const changeLine = () => t.changesSummary(added, removed, cmp.linksAdded.length, cmp.linksRemoved.length);
+
+  async function save(sheet: { text: string; width: number; height: number }, name: string, png: boolean) {
+    if (png) download(`${name}.png`, await svgToPng(sheet.text, sheet.width, sheet.height));
+    else download(`${name}.svg`, sheet.text, 'image/svg+xml');
+  }
+
+  /** Both J-graphs on one sheet, at the same scale. */
+  async function exportJgraphs(png = false) {
+    xmenu?.removeAttribute('open');
+    if (!svgA || !svgB) return;
+    jA?.fit();
+    jB?.fit();
+    await frameTick();
+    const sheet = composeSheet(
+      [
+        { svg: svgString(svgA), title: `A · ${nameA}` },
+        { svg: svgString(svgB), title: `B · ${nameB}` },
+      ],
+      { title: `${store.project.name}: ${nameA} vs ${nameB}`, subtitle: changeLine(), legends: [legends()[0]] },
+    );
+    await save(sheet, `${fileBase()}-jgraphs`, png);
+  }
+
+  /** The plan with changes, every floor side by side (top floor first). */
+  async function exportPlans(png = false) {
+    xmenu?.removeAttribute('open');
+    const wasOpen = store.compareBottomOpen;
+    if (!wasOpen) store.compareBottomOpen = true; // the plan must be laid out to be drawn
+    await frameTick();
+    const keep = store.activeFloor;
+    const parts: SheetPart[] = [];
+    store.exportPx = 450;
+    for (const f of [...store.project.floors].reverse()) {
+      store.activeFloor = f.id;
+      await frameTick();
+      planC?.fit();
+      await frameTick();
+      if (svgP) parts.push({ svg: svgString(svgP), title: f.name });
+    }
+    store.activeFloor = keep;
+    store.exportPx = null;
+    if (!wasOpen) store.compareBottomOpen = false;
+    const sheet = composeSheet(parts, {
+      title: `${store.project.name}: ${nameA} vs ${nameB}`,
+      subtitle: changeLine(),
+      panelHeight: 520,
+      legends: legends(),
+    });
+    await save(sheet, `${fileBase()}-plans`, png);
+  }
+
+  function exportSummaryCsv() {
+    xmenu?.removeAttribute('open');
+    const rows = cmp.summary.map((r) => [
+      r.key,
+      r.a,
+      r.b,
+      r.a === null || r.b === null ? null : r.b - r.a,
+      r.sizeNormalised ? 1 : 0,
+    ]);
+    download(`${fileBase()}-summary.csv`, toCsv(['measure', `a: ${nameA}`, `b: ${nameB}`, 'b_minus_a', 'size_independent'], rows), 'text/csv');
+  }
+
   function exportCsv() {
+    xmenu?.removeAttribute('open');
     const rows = cmp.rows.map((r) => [
       r.label, r.status, r.exterior ? 1 : 0, r.a?.type ?? '', r.b?.type ?? '',
       r.a?.depth ?? null, r.b?.depth ?? null, r.dDepth,
@@ -90,7 +169,19 @@
     {:else}
       <span class="muted">{t.changesSummary(added, removed, cmp.linksAdded.length, cmp.linksRemoved.length)}</span>
     {/if}
-    <button class="csv" onclick={exportCsv}>CSV</button>
+    <details class="xmenu" bind:this={xmenu}>
+      <summary>{t.exports} ▾</summary>
+      <div class="pop">
+        <span class="sec">{t.exportFigures}</span>
+        <button onclick={() => exportJgraphs()}>{t.exportCompareJgraphsSvg}</button>
+        <button onclick={() => exportJgraphs(true)}>{t.exportCompareJgraphsPng}</button>
+        <button onclick={() => exportPlans()}>{t.exportComparePlanSvg}</button>
+        <button onclick={() => exportPlans(true)}>{t.exportComparePlanPng}</button>
+        <span class="sec">{t.exportData}</span>
+        <button onclick={exportCsv}>{t.exportCompareTableCsv}</button>
+        <button onclick={exportSummaryCsv}>{t.exportCompareSummaryCsv}</button>
+      </div>
+    </details>
     <span class="legend">
       <label>{t.colourBy}
         <select value={mode} onchange={(e) => (store.compareColour = (e.target as HTMLSelectElement).value as typeof store.compareColour)}>
@@ -118,11 +209,11 @@
   <div class="grid">
     <section class="pane ja">
       <div class="phd"><h3>A · {nameA}</h3></div>
-      <div class="canvas"><JGraphView source={srcA} {frame} nodeColour={colourA} label={`J-graph A: ${nameA}`} /></div>
+      <div class="canvas"><JGraphView bind:this={jA} bind:svgEl={svgA} source={srcA} {frame} nodeColour={colourA} label={`J-graph A: ${nameA}`} /></div>
     </section>
     <section class="pane jb">
       <div class="phd"><h3>B · {nameB}</h3></div>
-      <div class="canvas"><JGraphView source={srcB} {frame} nodeColour={colourB} label={`J-graph B: ${nameB}`} /></div>
+      <div class="canvas"><JGraphView bind:this={jB} bind:svgEl={svgB} source={srcB} {frame} nodeColour={colourB} label={`J-graph B: ${nameB}`} /></div>
     </section>
     <div class="bar-row">
       <button class="drawer" aria-expanded={store.compareBottomOpen} onclick={() => store.toggleBottom('compare')}>
@@ -143,7 +234,7 @@
         {/if}
         <span class="small muted"><span class="ln add"></span>{t.linkAdded} <span class="ln rem"></span>{t.linkRemoved}</span>
       </div>
-      <div class="canvas"><ComparePlan a={pair.a} b={pair.b} comparison={cmp} nodeColour={colourPlan} /></div>
+      <div class="canvas"><ComparePlan bind:this={planC} bind:svgEl={svgP} a={pair.a} b={pair.b} comparison={cmp} nodeColour={colourPlan} /></div>
     </section>
     <section class="pane table"><CompareTable rows={cmp.rows} /></section>
     <aside class="side"><CompareSummary rows={cmp.summary} {nameA} {nameB} /></aside>
@@ -291,6 +382,45 @@
     position: relative;
     flex: 1;
     min-height: 0;
+  }
+  .xmenu {
+    position: relative;
+  }
+  .xmenu summary {
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid #111;
+    padding: 2px 9px;
+  }
+  .xmenu summary::-webkit-details-marker {
+    display: none;
+  }
+  .xmenu .pop {
+    position: absolute;
+    left: 0;
+    top: 26px;
+    z-index: 30;
+    background: #fff;
+    border: 1px solid #111;
+    min-width: 280px;
+    padding: 4px 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 3px 3px 0 #0001;
+  }
+  .xmenu .pop button {
+    border: 0;
+    text-align: left;
+    padding: 4px 12px;
+    font-size: 12.5px;
+  }
+  .xmenu .pop button:hover {
+    background: #fdf1e6;
+  }
+  .sec {
+    font: 11px var(--mono);
+    color: var(--accent);
+    padding: 6px 12px 2px;
   }
   .ftabs {
     display: flex;

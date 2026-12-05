@@ -16,7 +16,7 @@
 
   const vp = new Viewport();
   let size = $state({ w: 600, h: 400 });
-  const unit = $derived(Math.max(vp.w / size.w, vp.h / size.h));
+  const unit = $derived(store.exportPx ? Math.max(vp.w, vp.h) / store.exportPx : Math.max(vp.w / size.w, vp.h / size.h));
   const floorId = $derived(store.currentFloor());
   const floor = $derived(b.floors.find((f) => f.id === floorId));
   const img = $derived(imageOf(b, floor));
@@ -24,6 +24,22 @@
   const clipId = `cmpcrop-${Math.random().toString(36).slice(2, 8)}`;
   const here = (n: GNode | undefined) => !!n && floorOf(b, n) === floorId;
   const pos = $derived(new Map([...a.nodes, ...b.nodes].map((n) => [n.id, n])));
+  // stubs for links that leave this floor, fanned out per space
+  const stubs = $derived.by(() => {
+    const per = new Map<string, { to: GNode; key: string }[]>();
+    for (const l of b.links) {
+      if (l.kind !== 'access') continue;
+      const p = pos.get(l.a);
+      const q = pos.get(l.b);
+      if (!p || !q || here(p) === here(q)) continue;
+      const from = here(p) ? p : q;
+      per.set(from.id, [...(per.get(from.id) ?? []), { to: here(p) ? q : p, key: l.a + '|' + l.b }]);
+    }
+    const out: { from: GNode; to: GNode; key: string; ang: number; n: number }[] = [];
+    for (const [id, list] of per)
+      list.forEach((x, k) => out.push({ from: pos.get(id)!, to: x.to, key: x.key, ang: -Math.PI / 2 + (k - (list.length - 1) / 2) * 0.7, n: list.length }));
+    return out;
+  });
   const removedIds = $derived(new Set(comparison.rows.filter((r) => r.status === 'removed').map((r) => r.id)));
   const selectedSet = $derived(new Set(store.selected));
 
@@ -69,6 +85,18 @@
       {@const added = comparison.linksAdded.some(([x, y]) => (x === l.a && y === l.b) || (x === l.b && y === l.a))}
       <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={added ? '#e07a1f' : '#111'} stroke-width={(added ? 3 : 1.1) * unit} />
     {/if}
+  {/each}
+  <!-- stairs and lifts that leave this floor, as in the editor -->
+  {#each stubs as st (st.key)}
+    {@const len = (30 + 4 * st.n) * unit}
+    {@const ex = st.from.x + Math.cos(st.ang) * len}
+    {@const ey = st.from.y + Math.sin(st.ang) * len}
+    {@const left = Math.cos(st.ang) < -0.2}
+    <line x1={st.from.x} y1={st.from.y} x2={ex} y2={ey} stroke="#111" stroke-width={1.4 * unit} />
+    <circle cx={ex} cy={ey} r={3 * unit} fill="#111" />
+    <text x={ex + (left ? -5 : 5) * unit} y={ey} text-anchor={left ? 'end' : 'start'} font-size={9 * unit} dominant-baseline="central" fill="#111" paint-order="stroke" stroke="#fff" stroke-width={3 * unit}
+      >↕ {b.floors.find((f) => f.id === floorOf(b, st.to))?.name} · {st.to.label}</text
+    >
   {/each}
   {#each comparison.linksRemoved as [x, y] (x + '|' + y)}
     {@const p = pos.get(x)}

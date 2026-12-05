@@ -36,6 +36,8 @@ class Store {
   selectedLink = $state<GLink | null>(null);
   hovered = $state<string | null>(null);
   readonly = $state(false);
+  /** While exporting, plans draw spaces at a fixed size relative to the drawing (as if ~this many px wide). */
+  exportPx = $state<number | null>(null);
   /** A link being made by clicking two spaces (possibly on different floors). */
   linkStart = $state<{ id: string; kind: LinkKind } | null>(null);
 

@@ -35,9 +35,10 @@ export function svgString(svg: SVGSVGElement): { text: string; width: number; he
   return { text: '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone), width, height };
 }
 
+/** PNGs are rendered at least 2× and at least ~2400 px on the long side, at most 8000 px. */
 export async function svgToPng(svgText: string, width: number, height: number, scale = 2): Promise<Blob> {
   const max = 8000;
-  const s = Math.min(scale, max / Math.max(width, height));
+  const s = Math.min(Math.max(scale, 2400 / Math.max(width, height)), max / Math.max(width, height));
   const img = new Image();
   const url = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml' }));
   try {
@@ -89,4 +90,116 @@ export function imageSize(src: string): Promise<{ width: number; height: number 
     img.onerror = () => reject(new Error('image'));
     img.src = src;
   });
+}
+
+// --- sheets: several drawings side by side, with titles and a legend ------------------------
+
+export type Legend =
+  | { kind: 'scale'; label: string; min: string; max: string; stops: string[] }
+  | { kind: 'swatches'; label?: string; items: { color: string; label: string; line?: 'solid' | 'dashed' | 'dotted' | 'stub' }[] }
+  | null;
+
+export interface SheetPart {
+  /** Output of svgString(). */
+  svg: { text: string; width: number; height: number };
+  title: string;
+}
+
+const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const FONT = "ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace";
+
+/** Prefix every id (and its url(#…) / href="#…" uses) so parts can share one document. */
+function uniquifyIds(svg: string, prefix: string): string {
+  const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  let out = svg;
+  for (const id of new Set(ids)) {
+    const safe = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    out = out
+      .replace(new RegExp(`(\\sid=")${safe}(")`, 'g'), `$1${prefix}${id}$2`)
+      .replace(new RegExp(`url\\(#${safe}\\)`, 'g'), `url(#${prefix}${id})`)
+      .replace(new RegExp(`(href=")#${safe}(")`, 'g'), `$1#${prefix}${id}$2`);
+  }
+  return out;
+}
+
+function legendSvg(legend: Legend, x: number, y: number): { svg: string; height: number } {
+  if (!legend) return { svg: '', height: 0 };
+  if (legend.kind === 'scale') {
+    const gid = `lg${Math.random().toString(36).slice(2, 8)}`;
+    const stops = legend.stops.map((c, i) => `<stop offset="${(i / (legend.stops.length - 1)) * 100}%" stop-color="${c}"/>`).join('');
+    return {
+      height: 22,
+      svg:
+        `<defs><linearGradient id="${gid}">${stops}</linearGradient></defs>` +
+        `<g font-family="${FONT}" font-size="11" fill="#333">` +
+        `<text x="${x}" y="${y + 11}">${esc(legend.label)}</text>` +
+        `<text x="${x + 150}" y="${y + 11}" text-anchor="end">${esc(legend.min)}</text>` +
+        `<rect x="${x + 156}" y="${y + 3}" width="120" height="9" fill="url(#${gid})" stroke="#111" stroke-width="0.8"/>` +
+        `<text x="${x + 282}" y="${y + 11}">${esc(legend.max)}</text></g>`,
+    };
+  }
+  let cx = x;
+  let parts = '';
+  if (legend.label) {
+    parts += `<text x="${cx}" y="${y + 11}">${esc(legend.label)}</text>`;
+    cx += legend.label.length * 7 + 10;
+  }
+  for (const it of legend.items) {
+    const dash = it.line === 'dashed' ? ' stroke-dasharray="4 3"' : it.line === 'dotted' ? ' stroke-dasharray="1.5 3" stroke-linecap="round"' : '';
+    if (it.line === 'stub')
+      parts += `<line x1="${cx}" y1="${y + 12}" x2="${cx + 12}" y2="${y + 3}" stroke="${it.color}" stroke-width="1.4"/><circle cx="${cx + 12}" cy="${y + 3}" r="2.5" fill="${it.color}"/>`;
+    else if (it.line)
+      parts += `<line x1="${cx}" y1="${y + 7}" x2="${cx + 18}" y2="${y + 7}" stroke="${it.color}" stroke-width="2.4"${dash}/>`;
+    else parts += `<rect x="${cx}" y="${y + 2}" width="10" height="10" fill="${it.color}" stroke="#111" stroke-width="0.8"/>`;
+    cx += it.line ? 24 : 15;
+    parts += `<text x="${cx}" y="${y + 11}">${esc(it.label)}</text>`;
+    cx += it.label.length * 7 + 14;
+  }
+  return { height: 22, svg: `<g font-family="${FONT}" font-size="11" fill="#333">${parts}</g>` };
+}
+
+/**
+ * Lay drawings out in a row (scaled to a common height), with a heading, a title over each,
+ * and an optional legend line. Returns a standalone SVG.
+ */
+export function composeSheet(
+  parts: SheetPart[],
+  opts: { title: string; subtitle?: string; legends?: Legend[]; panelHeight?: number },
+): { text: string; width: number; height: number } {
+  const pad = 24;
+  const gap = 28;
+  const panelH = opts.panelHeight ?? Math.max(...parts.map((p) => p.svg.height));
+  const scaled = parts.map((p) => ({ ...p, w: (p.svg.width * panelH) / p.svg.height }));
+  const width = Math.round(pad * 2 + scaled.reduce((s, p) => s + p.w, 0) + gap * (parts.length - 1));
+  let y = pad;
+  let body = `<text x="${pad}" y="${y + 14}" font-family="${FONT}" font-size="16" fill="#e07a1f">${esc(opts.title)}</text>`;
+  y += 22;
+  if (opts.subtitle) {
+    body += `<text x="${pad}" y="${y + 11}" font-family="${FONT}" font-size="11" fill="#555">${esc(opts.subtitle)}</text>`;
+    y += 18;
+  }
+  y += 10;
+  let x = pad;
+  scaled.forEach((p, i) => {
+    body += `<text x="${x}" y="${y + 11}" font-family="${FONT}" font-size="12" fill="#111">${esc(p.title)}</text>`;
+    const inner = uniquifyIds(p.svg.text.replace(/^<\?xml[^>]*>\s*/, ''), `p${i}-`).replace(
+      /^<svg\b/,
+      `<svg x="${x}" y="${y + 18}" width="${p.w.toFixed(1)}" height="${panelH}"`,
+    );
+    // the inner svg had its own width/height attributes; the first occurrence wins, so drop the old ones
+    body += inner.replace(/(<svg[^>]*?)\swidth="\d+"\sheight="\d+"/, '$1');
+    x += p.w + gap;
+  });
+  y += 18 + panelH + 14;
+  for (const lg of opts.legends ?? []) {
+    const l = legendSvg(lg, pad, y);
+    body += l.svg;
+    y += l.height;
+  }
+  const height = Math.round(y + pad - 10);
+  const text =
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
+    `<rect width="${width}" height="${height}" fill="#fff"/>${body}</svg>`;
+  return { text, width, height };
 }

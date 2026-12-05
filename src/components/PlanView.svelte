@@ -24,7 +24,7 @@
   const scale = $derived(colourScale(p, store.analysis));
   // constant on-screen size: one unit = one screen pixel at the current zoom
   let box = $state({ w: 600, h: 400 });
-  const unit = $derived(Math.max(vp.w / box.w, vp.h / box.h));
+  const unit = $derived(store.exportPx ? Math.max(vp.w, vp.h) / store.exportPx : Math.max(vp.w / box.w, vp.h / box.h));
   const r = $derived(11 * unit);
   const accessLinks = $derived(p.links.filter((l) => l.kind === 'access'));
   const visualLinks = $derived(p.settings.visualLayer ? p.links.filter((l) => l.kind === 'visual') : []);

@@ -2,7 +2,9 @@
   import { onMount } from 'svelte';
   import { store, type Mode } from './lib/state.svelte';
   import { emptyProject, floorOf, imageOf, parseProject, serialiseProject, toCsv, ProjectError } from './lib/graph';
-  import { download, svgString, svgToPng, slug, readFile, imageSize } from './lib/exporting';
+  import { download, svgString, svgToPng, slug, readFile, imageSize, composeSheet, type SheetPart } from './lib/exporting';
+  import { colourLegend, linkLegend } from './lib/legends';
+  import { colourScale } from './lib/nodeStyle';
   import { t } from './lib/strings';
   import example from '../examples/casa-rio-frio.jgraph.json';
   import PlanView from './components/PlanView.svelte';
@@ -156,14 +158,76 @@
     closeMenus();
   }
 
+  const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null))));
+  const originText = () => t.sheetOrigin(a.origins.map((o) => store.label(o)).join(', ') || '–');
+  const scenarioName = () => (store.scenarios.length > 1 ? ` · ${store.scenarios.find((s) => s.id === store.activeScenarioId)?.name}` : '');
+
+  /** Every floor's plan side by side on one sheet, top floor first, with legends. */
+  async function exportAllFloors(png = false) {
+    closeMenus();
+    if (!planSvg) return;
+    const keep = store.activeFloor;
+    const parts: SheetPart[] = [];
+    store.exportPx = 450;
+    for (const f of [...p.floors].reverse()) {
+      store.activeFloor = f.id;
+      await frame();
+      planView.fit();
+      await frame();
+      parts.push({ svg: svgString(planSvg), title: f.name });
+    }
+    store.activeFloor = keep;
+    store.exportPx = null;
+    const sc = colourScale(p, a);
+    const sheet = composeSheet(parts, {
+      title: p.name + scenarioName(),
+      subtitle: originText(),
+      panelHeight: 520,
+      legends: [
+        colourLegend(p.settings.colourBy, p, sc.min, sc.max),
+        linkLegend({ floors: p.floors.length > 1, visual: p.settings.visualLayer }),
+      ],
+    });
+    const name = `${base()}-plans`;
+    if (png) download(`${name}.png`, await svgToPng(sheet.text, sheet.width, sheet.height));
+    else download(`${name}.svg`, sheet.text, 'image/svg+xml');
+  }
+
+  /** Summary measures for all spaces, each group and each floor (one column each). */
+  function exportSummary() {
+    closeMenus();
+    const s = store.summaries;
+    const pct = (x: number | null) => (x === null ? null : Math.round(x * 1000) / 10);
+    const rows: [string, (x: (typeof s)[number]) => unknown][] = [
+      ['spaces', (x) => x.spaces],
+      ['access_links', (x) => x.accessLinks],
+      ['max_depth_from_origins', (x) => x.maxDepth],
+      ['mean_md', (x) => x.meanMd],
+      ['mean_integration', (x) => x.meanIntegration],
+      ['type_a', (x) => x.types.A],
+      ['type_b', (x) => x.types.B],
+      ['type_c', (x) => x.types.C],
+      ['type_d', (x) => x.types.D],
+      ['visual_relations', (x) => x.visualRelations],
+      ['mean_visibility', (x) => x.meanVisibility],
+      ['spaces_with_view_outside', (x) => x.viewOutside],
+      ['view_outside_percent', (x) => pct(x.viewOutsideShare)],
+    ];
+    const header = ['measure', ...s.map((x) => (x.key === 'all' ? 'all spaces' : x.key.startsWith('floor:') ? `floor: ${x.name}` : `group: ${x.name}`))];
+    download(`${base()}-summary.csv`, toCsv(header, rows.map(([k, f]) => [k, ...s.map(f)])), 'text/csv');
+  }
+
   async function exportSvg(which: 'plan' | 'jgraph', png = false) {
     closeMenus();
     const el = which === 'plan' ? planSvg : jSvg;
     if (!el) return;
-    if (which === 'plan') planView.fit();
-    else jView.fit();
-    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    if (which === 'plan') {
+      store.exportPx = 450;
+      planView.fit();
+    } else jView.fit();
+    await frame();
     const s = svgString(el);
+    store.exportPx = null;
     const name = `${base()}-${which}`;
     if (png) download(`${name}.png`, await svgToPng(s.text, s.width, s.height));
     else download(`${name}.svg`, s.text, 'image/svg+xml');
@@ -322,12 +386,18 @@
         <details bind:this={exportMenu} class="menu">
           <summary>{t.exports}</summary>
           <div class="pop">
+            <span class="sec">{t.exportFigures}</span>
             <button onclick={() => exportSvg('jgraph')}>{t.exportJgraphSvg}</button>
             <button onclick={() => exportSvg('jgraph', true)}>{t.exportJgraphPng}</button>
             <button onclick={() => exportSvg('plan')}>{t.exportPlanSvg}</button>
             <button onclick={() => exportSvg('plan', true)}>{t.exportPlanPng}</button>
-            <hr />
+            {#if p.floors.length > 1}
+              <button onclick={() => exportAllFloors()}>{t.exportAllFloorsSvg}</button>
+              <button onclick={() => exportAllFloors(true)}>{t.exportAllFloorsPng}</button>
+            {/if}
+            <span class="sec">{t.exportData}</span>
             <button onclick={exportTable}>{t.exportTableCsv}</button>
+            <button onclick={exportSummary}>{t.exportSummaryCsv}</button>
             <button onclick={exportNodes}>{t.exportNodesCsv}</button>
             <button onclick={exportEdges}>{t.exportEdgesCsv}</button>
             <button onclick={exportJsonNoPlan}>{t.exportJson}</button>
@@ -543,6 +613,11 @@
   }
   .pop button:hover {
     background: #fdf1e6;
+  }
+  .pop .sec {
+    font: 11px var(--mono);
+    color: var(--accent);
+    padding: 6px 12px 2px;
   }
   .pop hr {
     border: 0;
