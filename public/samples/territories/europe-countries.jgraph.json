@@ -1,0 +1,824 @@
+{
+  "format": 1,
+  "name": "Europe: countries by land border",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Map",
+      "imageId": "map",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "AD",
+      "label": "AD",
+      "x": 424.8,
+      "y": 875.3,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "AL",
+      "label": "AL",
+      "x": 698.6,
+      "y": 902.3,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "AT",
+      "label": "AT",
+      "x": 620.6,
+      "y": 766.5,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "BA",
+      "label": "BA",
+      "x": 667.7,
+      "y": 846.9,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "BE",
+      "label": "BE",
+      "x": 472.7,
+      "y": 702.9,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "BG",
+      "label": "BG",
+      "x": 775.2,
+      "y": 871.4,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "BY",
+      "label": "BY",
+      "x": 816.5,
+      "y": 624.6,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "CH",
+      "label": "CH",
+      "x": 526.6,
+      "y": 786.3,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "CZ",
+      "label": "CZ",
+      "x": 631.9,
+      "y": 719.0,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "DE",
+      "label": "DE",
+      "x": 557.1,
+      "y": 689.4,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "DK",
+      "label": "DK",
+      "x": 539.1,
+      "y": 559.1,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "EE",
+      "label": "EE",
+      "x": 780.3,
+      "y": 494.1,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "ES",
+      "label": "ES",
+      "x": 349.6,
+      "y": 927.3,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "FI",
+      "label": "FI",
+      "x": 809.1,
+      "y": 294.9,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "FR",
+      "label": "FR",
+      "x": 434.0,
+      "y": 787.9,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "GB",
+      "label": "GB",
+      "x": 372.3,
+      "y": 609.1,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "GR",
+      "label": "GR",
+      "x": 725.4,
+      "y": 943.1,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "HR",
+      "label": "HR",
+      "x": 629.3,
+      "y": 830.2,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "HU",
+      "label": "HU",
+      "x": 685.5,
+      "y": 777.8,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "IE",
+      "label": "IE",
+      "x": 280.9,
+      "y": 632.3,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "IT",
+      "label": "IT",
+      "x": 589.7,
+      "y": 875.6,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "LI",
+      "label": "LI",
+      "x": 543.0,
+      "y": 778.2,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "LT",
+      "label": "LT",
+      "x": 760.4,
+      "y": 588.5,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "LU",
+      "label": "LU",
+      "x": 491.8,
+      "y": 719.0,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "LV",
+      "label": "LV",
+      "x": 763.8,
+      "y": 543.0,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "MC",
+      "label": "MC",
+      "x": 511.5,
+      "y": 850.6,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "MD",
+      "label": "MD",
+      "x": 829.7,
+      "y": 782.5,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "ME",
+      "label": "ME",
+      "x": 687.9,
+      "y": 871.8,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "MK",
+      "label": "MK",
+      "x": 724.3,
+      "y": 894.3,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "NL",
+      "label": "NL",
+      "x": 483.0,
+      "y": 665.2,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "NO",
+      "label": "NO",
+      "x": 584.6,
+      "y": 308.4,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "PL",
+      "label": "PL",
+      "x": 686.1,
+      "y": 669.0,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "PT",
+      "label": "PT",
+      "x": 278.0,
+      "y": 933.3,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "RO",
+      "label": "RO",
+      "x": 761.7,
+      "y": 804.4,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "RS",
+      "label": "RS",
+      "x": 713.5,
+      "y": 841.2,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "RU",
+      "label": "RU",
+      "x": 945.1,
+      "y": 560.1,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "SE",
+      "label": "SE",
+      "x": 623.1,
+      "y": 386.5,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "SI",
+      "label": "SI",
+      "x": 618.5,
+      "y": 800.2,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "SK",
+      "label": "SK",
+      "x": 693.2,
+      "y": 744.6,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "SM",
+      "label": "SM",
+      "x": 586.5,
+      "y": 846.6,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "UA",
+      "label": "UA",
+      "x": 863.0,
+      "y": 741.9,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "VA",
+      "label": "VA",
+      "x": 586.2,
+      "y": 888.0,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "XK",
+      "label": "XK",
+      "x": 711.9,
+      "y": 874.5,
+      "group": "g3",
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "AD",
+      "b": "ES",
+      "kind": "access"
+    },
+    {
+      "a": "AD",
+      "b": "FR",
+      "kind": "access"
+    },
+    {
+      "a": "AL",
+      "b": "GR",
+      "kind": "access"
+    },
+    {
+      "a": "AL",
+      "b": "ME",
+      "kind": "access"
+    },
+    {
+      "a": "AL",
+      "b": "MK",
+      "kind": "access"
+    },
+    {
+      "a": "AL",
+      "b": "XK",
+      "kind": "access"
+    },
+    {
+      "a": "AT",
+      "b": "CH",
+      "kind": "access"
+    },
+    {
+      "a": "AT",
+      "b": "CZ",
+      "kind": "access"
+    },
+    {
+      "a": "AT",
+      "b": "DE",
+      "kind": "access"
+    },
+    {
+      "a": "AT",
+      "b": "HU",
+      "kind": "access"
+    },
+    {
+      "a": "AT",
+      "b": "IT",
+      "kind": "access"
+    },
+    {
+      "a": "AT",
+      "b": "LI",
+      "kind": "access"
+    },
+    {
+      "a": "AT",
+      "b": "SI",
+      "kind": "access"
+    },
+    {
+      "a": "AT",
+      "b": "SK",
+      "kind": "access"
+    },
+    {
+      "a": "BA",
+      "b": "HR",
+      "kind": "access"
+    },
+    {
+      "a": "BA",
+      "b": "ME",
+      "kind": "access"
+    },
+    {
+      "a": "BA",
+      "b": "RS",
+      "kind": "access"
+    },
+    {
+      "a": "BE",
+      "b": "DE",
+      "kind": "access"
+    },
+    {
+      "a": "BE",
+      "b": "FR",
+      "kind": "access"
+    },
+    {
+      "a": "BE",
+      "b": "LU",
+      "kind": "access"
+    },
+    {
+      "a": "BE",
+      "b": "NL",
+      "kind": "access"
+    },
+    {
+      "a": "BG",
+      "b": "GR",
+      "kind": "access"
+    },
+    {
+      "a": "BG",
+      "b": "MK",
+      "kind": "access"
+    },
+    {
+      "a": "BG",
+      "b": "RO",
+      "kind": "access"
+    },
+    {
+      "a": "BG",
+      "b": "RS",
+      "kind": "access"
+    },
+    {
+      "a": "BY",
+      "b": "LT",
+      "kind": "access"
+    },
+    {
+      "a": "BY",
+      "b": "LV",
+      "kind": "access"
+    },
+    {
+      "a": "BY",
+      "b": "PL",
+      "kind": "access"
+    },
+    {
+      "a": "BY",
+      "b": "RU",
+      "kind": "access"
+    },
+    {
+      "a": "BY",
+      "b": "UA",
+      "kind": "access"
+    },
+    {
+      "a": "CH",
+      "b": "DE",
+      "kind": "access"
+    },
+    {
+      "a": "CH",
+      "b": "FR",
+      "kind": "access"
+    },
+    {
+      "a": "CH",
+      "b": "IT",
+      "kind": "access"
+    },
+    {
+      "a": "CH",
+      "b": "LI",
+      "kind": "access"
+    },
+    {
+      "a": "CZ",
+      "b": "DE",
+      "kind": "access"
+    },
+    {
+      "a": "CZ",
+      "b": "PL",
+      "kind": "access"
+    },
+    {
+      "a": "CZ",
+      "b": "SK",
+      "kind": "access"
+    },
+    {
+      "a": "DE",
+      "b": "DK",
+      "kind": "access"
+    },
+    {
+      "a": "DE",
+      "b": "FR",
+      "kind": "access"
+    },
+    {
+      "a": "DE",
+      "b": "LU",
+      "kind": "access"
+    },
+    {
+      "a": "DE",
+      "b": "NL",
+      "kind": "access"
+    },
+    {
+      "a": "DE",
+      "b": "PL",
+      "kind": "access"
+    },
+    {
+      "a": "EE",
+      "b": "LV",
+      "kind": "access"
+    },
+    {
+      "a": "EE",
+      "b": "RU",
+      "kind": "access"
+    },
+    {
+      "a": "ES",
+      "b": "FR",
+      "kind": "access"
+    },
+    {
+      "a": "ES",
+      "b": "PT",
+      "kind": "access"
+    },
+    {
+      "a": "FI",
+      "b": "NO",
+      "kind": "access"
+    },
+    {
+      "a": "FI",
+      "b": "RU",
+      "kind": "access"
+    },
+    {
+      "a": "FI",
+      "b": "SE",
+      "kind": "access"
+    },
+    {
+      "a": "FR",
+      "b": "IT",
+      "kind": "access"
+    },
+    {
+      "a": "FR",
+      "b": "LU",
+      "kind": "access"
+    },
+    {
+      "a": "FR",
+      "b": "MC",
+      "kind": "access"
+    },
+    {
+      "a": "GB",
+      "b": "IE",
+      "kind": "access"
+    },
+    {
+      "a": "GR",
+      "b": "MK",
+      "kind": "access"
+    },
+    {
+      "a": "HR",
+      "b": "HU",
+      "kind": "access"
+    },
+    {
+      "a": "HR",
+      "b": "ME",
+      "kind": "access"
+    },
+    {
+      "a": "HR",
+      "b": "RS",
+      "kind": "access"
+    },
+    {
+      "a": "HR",
+      "b": "SI",
+      "kind": "access"
+    },
+    {
+      "a": "HU",
+      "b": "RO",
+      "kind": "access"
+    },
+    {
+      "a": "HU",
+      "b": "RS",
+      "kind": "access"
+    },
+    {
+      "a": "HU",
+      "b": "SI",
+      "kind": "access"
+    },
+    {
+      "a": "HU",
+      "b": "SK",
+      "kind": "access"
+    },
+    {
+      "a": "HU",
+      "b": "UA",
+      "kind": "access"
+    },
+    {
+      "a": "IT",
+      "b": "SI",
+      "kind": "access"
+    },
+    {
+      "a": "IT",
+      "b": "SM",
+      "kind": "access"
+    },
+    {
+      "a": "IT",
+      "b": "VA",
+      "kind": "access"
+    },
+    {
+      "a": "LT",
+      "b": "LV",
+      "kind": "access"
+    },
+    {
+      "a": "LT",
+      "b": "PL",
+      "kind": "access"
+    },
+    {
+      "a": "LT",
+      "b": "RU",
+      "kind": "access"
+    },
+    {
+      "a": "LV",
+      "b": "RU",
+      "kind": "access"
+    },
+    {
+      "a": "MD",
+      "b": "RO",
+      "kind": "access"
+    },
+    {
+      "a": "MD",
+      "b": "UA",
+      "kind": "access"
+    },
+    {
+      "a": "ME",
+      "b": "RS",
+      "kind": "access"
+    },
+    {
+      "a": "ME",
+      "b": "XK",
+      "kind": "access"
+    },
+    {
+      "a": "MK",
+      "b": "RS",
+      "kind": "access"
+    },
+    {
+      "a": "MK",
+      "b": "XK",
+      "kind": "access"
+    },
+    {
+      "a": "NO",
+      "b": "RU",
+      "kind": "access"
+    },
+    {
+      "a": "NO",
+      "b": "SE",
+      "kind": "access"
+    },
+    {
+      "a": "PL",
+      "b": "RU",
+      "kind": "access"
+    },
+    {
+      "a": "PL",
+      "b": "SK",
+      "kind": "access"
+    },
+    {
+      "a": "PL",
+      "b": "UA",
+      "kind": "access"
+    },
+    {
+      "a": "RO",
+      "b": "RS",
+      "kind": "access"
+    },
+    {
+      "a": "RO",
+      "b": "UA",
+      "kind": "access"
+    },
+    {
+      "a": "RS",
+      "b": "XK",
+      "kind": "access"
+    },
+    {
+      "a": "RU",
+      "b": "UA",
+      "kind": "access"
+    },
+    {
+      "a": "SK",
+      "b": "UA",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Eastern Europe",
+      "color": "#e07a1f"
+    },
+    {
+      "id": "g2",
+      "name": "Northern Europe",
+      "color": "#3b6ea5"
+    },
+    {
+      "id": "g3",
+      "name": "Southern Europe",
+      "color": "#5a9a57"
+    },
+    {
+      "id": "g4",
+      "name": "Western Europe",
+      "color": "#a5486e"
+    }
+  ],
+  "origins": [
+    "DE"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.9,
+    "planVisible": true
+  }
+}

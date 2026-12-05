@@ -14,6 +14,12 @@
       "kind": "spatial",
       "color": "#2f6aa3",
       "description": "Ordinary flats, with the rooms and doors read from the plan."
+    },
+    {
+      "id": "territories",
+      "title": "Territories",
+      "kind": "spatial",
+      "color": "#8a6d3b"
     }
   ],
   "samples": [
@@ -1851,6 +1857,129 @@
       },
       "bounds": null,
       "projection": null
+    },
+    {
+      "id": "spain-communities",
+      "title": "Spain: autonomous communities by shared border",
+      "description": "The 15 mainland autonomous communities, linked where they share a land border. Labels are the ISO codes (MD Madrid, CT Cataluña, AN Andalucía…). Root: Madrid.",
+      "source": {
+        "name": "Natural Earth",
+        "url": "https://www.naturalearthdata.com/"
+      },
+      "licence": "LicenseRef-public-domain",
+      "attribution": "Map data: Natural Earth (public domain). Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "territories/spain-communities.png",
+          "width": 1100,
+          "height": 904
+        }
+      ],
+      "bounds": {
+        "west": -9.6,
+        "south": 35.8,
+        "east": 3.6,
+        "north": 44.0
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "territories/spain-communities.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "map",
+        "Spain",
+        "borders"
+      ],
+      "rootHint": null,
+      "category": "territories",
+      "project": "territories/spain-communities.jgraph.json",
+      "stats": {
+        "spaces": 15,
+        "links": 29,
+        "floors": 1
+      }
+    },
+    {
+      "id": "europe-countries",
+      "title": "Europe: countries by land border",
+      "description": "43 European countries (Natural Earth's list), linked where they share a land border. Labels are ISO codes. Root: Germany; pick any other with Pick origins. The UK and Ireland border each other but not the continent, so they form a separate part of the graph.",
+      "source": {
+        "name": "Natural Earth",
+        "url": "https://www.naturalearthdata.com/"
+      },
+      "licence": "LicenseRef-public-domain",
+      "attribution": "Map data: Natural Earth (public domain). Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "territories/europe-countries.png",
+          "width": 1100,
+          "height": 1067
+        }
+      ],
+      "bounds": {
+        "west": -25,
+        "south": 34,
+        "east": 45,
+        "north": 71.5
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "territories/europe-countries.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "map",
+        "Europe",
+        "borders"
+      ],
+      "rootHint": null,
+      "category": "territories",
+      "project": "territories/europe-countries.jgraph.json",
+      "stats": {
+        "spaces": 43,
+        "links": 86,
+        "floors": 1
+      }
+    },
+    {
+      "id": "spain-provinces",
+      "title": "Spain: provinces by shared border",
+      "description": "47 mainland provinces; two are linked when they share a land border. Labels are the ISO codes (M Madrid, B Barcelona, SE Sevilla…). Root: Madrid. Coloured by autonomous community.",
+      "source": {
+        "name": "Natural Earth",
+        "url": "https://www.naturalearthdata.com/"
+      },
+      "licence": "LicenseRef-public-domain",
+      "attribution": "Map data: Natural Earth (public domain). Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "territories/spain-provinces.png",
+          "width": 1100,
+          "height": 904
+        }
+      ],
+      "bounds": {
+        "west": -9.6,
+        "south": 35.8,
+        "east": 3.6,
+        "north": 44.0
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "territories/spain-provinces.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "map",
+        "Spain",
+        "borders"
+      ],
+      "rootHint": null,
+      "category": "territories",
+      "project": "territories/spain-provinces.jgraph.json",
+      "stats": {
+        "spaces": 47,
+        "links": 110,
+        "floors": 1
+      }
     }
   ]
 }

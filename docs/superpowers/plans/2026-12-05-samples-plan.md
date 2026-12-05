@@ -94,7 +94,16 @@ Greg (5 Dec): with 50 ResPlan flats, another set of dwellings adds little. Striv
   - lines as spaces, interchanges as links (depth = number of changes), placed at the mean position of each line's stations.
 - **Backgrounds:** our own render from Natural Earth (OSM water where needed), Web Mercator fitted to the network. London's station graph is ~270 spaces; if it's too dense, ship the Underground alone and say so.
 
-### PR 5: Territories (Spain first; reachable now via Natural Earth on GitHub)
+### PR 5: Territories (done: 3 samples)
+
+Built from Natural Earth on GitHub (public domain), regions as spaces and shared land borders as links:
+- Spain's 15 mainland autonomous communities (intermediate, root Madrid);
+- its 47 mainland provinces, coloured by community (advanced, root Madrid);
+- Europe's 43 countries with a land border (advanced, root Germany). The UK and Ireland form a separate part.
+
+Microstates count when they share a border; islands with no land border are listed in `PROVENANCE.md`.
+
+Original plan:
 
 Planned graph: **regions as spaces, shared land borders as links** (Spain's provinces, with Madrid as the root; Europe's countries), which works without OSM. Rail links from OSM can come later as a second variant.
 

@@ -17,7 +17,7 @@ test('sample library: gallery, start from the graph or blank, attribution everyw
 
   // categories: chips appear once there is more than one
   const chips = pg.locator('.chips:not(.levels) [role=tab]');
-  await expect(pg.locator('.chips:not(.levels) [role=tab]')).toHaveText(['All', 'Canon buildings 1', 'Everyday dwellings 50']);
+  await expect(pg.locator('.chips:not(.levels) [role=tab]')).toHaveText(['All', 'Canon buildings 1', 'Everyday dwellings 50', 'Territories 3']);
   await chips.filter({ hasText: 'Everyday dwellings' }).click();
   const flats = pg.locator('[data-sample^="resplan-"]');
   await expect(flats).toHaveCount(50);
@@ -40,6 +40,14 @@ test('sample library: gallery, start from the graph or blank, attribution everyw
   await expect(pg.locator('.plan-pane .attr')).toContainText('ResPlan');
   ok((await pg.locator('.notes').textContent())!.includes('exterior (default)'), 'flat starts from its exterior');
   await pg.locator('.table-pane .drawer').click();
+  await pg.goto(BASE + '#/samples');
+
+  // a map sample: regions by shared border, rooted at Madrid
+  await chips.filter({ hasText: 'Territories' }).click();
+  await pg.locator('[data-sample="spain-communities"]').getByRole('button', { name: 'Start from the graph' }).click();
+  await expect(pg).toHaveURL(/#\/app/);
+  await expect(pg.locator('.notes')).toContainText('Origin: MD');
+  await expect(pg.locator('.plan-pane .attr')).toContainText('Natural Earth');
   await pg.goto(BASE + '#/samples');
   await chips.filter({ hasText: 'All' }).click();
 

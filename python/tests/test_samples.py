@@ -56,3 +56,23 @@ def test_check_catches_stats_and_floor_image(library):
     _edit(library / "index.json", lambda d: d["samples"][0]["stats"].update(spaces=3))
     probs = common.check_library(library)
     assert any("unknown image ghost" in p for p in probs) and any("stats" in p for p in probs)
+
+
+def test_territory_border_rule():
+    shapely = pytest.importorskip("shapely")
+    from shapely.geometry import box
+
+    from samples.territories import shared_border
+
+    a, b = box(0, 0, 1, 1), box(1, 0, 2, 1)          # a whole side in common
+    c = box(1, 1, 2, 2)                              # touches a only at a corner
+    tiny = box(0.4, 1.0, 0.402, 1.002)               # a microstate on a's border
+    assert shared_border(a, b, 0.01)
+    assert not shared_border(a, c, 0.01)
+    assert shared_border(a, tiny, 0.01)
+
+
+def test_map_samples_have_bounds_and_projection():
+    idx = json.loads((common.SAMPLES / "index.json").read_text(encoding="utf-8"))
+    maps = [s for s in idx["samples"] if s["category"] == "territories"]
+    assert maps and all(s["projection"] == "EPSG:3857" and s["bounds"] for s in maps)
