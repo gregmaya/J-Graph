@@ -24,6 +24,7 @@ Everything runs in your browser. Plan images are never uploaded.
 | `#/app` | The tool. |
 | `#/example/casa-rio-frio` | The tool, with the example loaded. |
 | `#/methods` | Every formula and algorithm choice. |
+| `#/samples` | The sample library: plans to practise on, with or without a graph. |
 | `#/embed` | A small, view-only version for embedding (below). |
 
 ## Embedding
@@ -48,6 +49,7 @@ Everything runs in your browser. Plan images are never uploaded.
 | `notebooks/jgraph_walkthrough.ipynb` | Casa Río Frío walkthrough, runnable in [Colab](https://colab.research.google.com/github/gregmaya/J-Graph/blob/main/notebooks/jgraph_walkthrough.ipynb). |
 | `fixtures/` | Shared test graphs with expected values, generated independently from plain NetworkX by `fixtures/generate.py`; both the TypeScript and the Python tests check against them. |
 | `examples/` | The built-in example (two floors, two scenarios) and its plan image. |
+| `public/samples/`, `python/samples/` | The sample library and the scripts that build it ([docs/samples.md](docs/samples.md)). |
 | `tests/` | Unit tests (Vitest) and `tests/e2e/` browser tests (Playwright). |
 | `docs/file-format.md`, `docs/jgraph.schema.json` | The project file format, in words and as JSON Schema. |
 | `docs/ROADMAP.md` | What's left and what's next. |
@@ -72,6 +74,13 @@ Python companion:
 ```bash
 pip install -e "python[test]"
 pytest python
+```
+
+Sample library (build-time scripts; outputs are committed):
+
+```bash
+pip install -e "python[samples]"
+cd python && python -m samples build canon   # or: index, check
 ```
 
 CI (`.github/workflows/ci.yml`) runs the type check, unit tests, build, browser tests and Python tests on every push. Pushes to `main` deploy to GitHub Pages (`.github/workflows/pages.yml`).

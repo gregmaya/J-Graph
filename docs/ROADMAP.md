@@ -31,6 +31,10 @@ Roughly in priority order.
     - The browser tests were ported from scripts and still use fixed waits in places (`waitForTimeout`), and they type-check in non-strict mode (`tests/e2e/tsconfig.json`). Moving to Playwright's auto-waiting assertions would make them faster and sturdier.
     - Single-figure exports (J-graph or plan as SVG/PNG) are bare drawings by design; the sheets (all floors, comparison) carry titles and legends. A "with legend" option for single figures may be wanted.
 
+## Sample library
+
+In progress; plan in [`docs/superpowers/plans/2026-12-05-samples-plan.md`](superpowers/plans/2026-12-05-samples-plan.md). The format, the first sample (Casa Río Frío), the gallery and attribution are done. Next: everyday dwellings from ResPlan, then Swiss Dwellings, metros and territories.
+
 ## Pipeline (from the brief, still open)
 
 1. **Control and choice.**
