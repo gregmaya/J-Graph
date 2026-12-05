@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { store, type Mode } from './lib/state.svelte';
-  import { emptyProject, parseProject, serialiseProject, toCsv, ProjectError } from './lib/graph';
+  import { emptyProject, floorOf, imageOf, parseProject, serialiseProject, toCsv, ProjectError } from './lib/graph';
   import { download, svgString, svgToPng, slug, readFile, imageSize } from './lib/exporting';
   import { t } from './lib/strings';
   import example from '../examples/casa-rio-frio.jgraph.json';
@@ -19,6 +19,7 @@
   import ScenarioBar from './components/ScenarioBar.svelte';
   import CompareView from './components/CompareView.svelte';
   import HomePage from './components/HomePage.svelte';
+  import FloorBar from './components/FloorBar.svelte';
 
   type Route = 'home' | 'app' | 'methods';
   const routeOf = (h: string): Route => (h.startsWith('#/methods') ? 'methods' : h.startsWith('#/app') ? 'app' : 'home');
@@ -38,6 +39,7 @@
   const p = $derived(store.project);
   const a = $derived(store.analysis);
   const comps = $derived(a.components.length);
+  const curImg = $derived(imageOf(p, p.floors.find((f) => f.id === store.currentFloor())));
 
   function loadExample() {
     store.load(parseProject(JSON.stringify(example)));
@@ -127,17 +129,20 @@
     try {
       const image = await readFile(f, 'dataURL');
       const size = await imageSize(image);
-      store.edit((pp) => {
-        pp.plan = { image, ...size };
-        pp.settings.planVisible = true;
-        if (pp.name === 'Untitled') pp.name = f.name.replace(/\.[^.]+$/, '');
-      });
+      store.setFloorImage(store.currentFloor(), image, size.width, size.height);
+      if (p.name === 'Untitled') store.project.name = f.name.replace(/\.[^.]+$/, '');
     } catch {
       alert(t.imageError);
     }
   }
 
   const base = () => slug(p.name);
+  const fl = (n: (typeof p.nodes)[number]) => p.floors.find((f) => f.id === floorOf(p, n))?.name ?? '';
+  const vert = (l: (typeof p.links)[number]) => {
+    const a = p.nodes.find((n) => n.id === l.a);
+    const b = p.nodes.find((n) => n.id === l.b);
+    return !!a && !!b && floorOf(p, a) !== floorOf(p, b);
+  };
   function save() {
     download(`${base()}.jgraph.json`, serialiseProject($state.snapshot(p) as typeof p), 'application/json');
     closeMenus();
@@ -161,18 +166,18 @@
     const g = (id: string | null) => p.groups.find((x) => x.id === id)?.name ?? '';
     const rows = p.nodes.map((n) => {
       const m = a.nodes.get(n.id)!;
-      return [n.label, g(n.group), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0, m.depth, m.td, m.md, m.ra, m.rra, m.integration, m.type, store.visibility.count.get(n.id), store.visibility.viewOutside.get(n.id) ? 1 : 0];
+      return [n.label, g(n.group), fl(n), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0, m.depth, m.td, m.md, m.ra, m.rra, m.integration, m.type, store.visibility.count.get(n.id), store.visibility.viewOutside.get(n.id) ? 1 : 0];
     });
-    download(`${base()}-measures.csv`, toCsv(['space', 'group', 'exterior', 'origin', 'depth', 'td', 'md', 'ra', 'rra', 'integration', 'type', 'visibility', 'view_outside'], rows), 'text/csv');
+    download(`${base()}-measures.csv`, toCsv(['space', 'group', 'floor', 'exterior', 'origin', 'depth', 'td', 'md', 'ra', 'rra', 'integration', 'type', 'visibility', 'view_outside'], rows), 'text/csv');
   }
   function exportNodes() {
     closeMenus();
     const g = (id: string | null) => p.groups.find((x) => x.id === id)?.name ?? '';
-    download(`${base()}-nodes.csv`, toCsv(['id', 'label', 'x', 'y', 'group', 'exterior', 'origin'], p.nodes.map((n) => [n.id, n.label, n.x, n.y, g(n.group), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0])), 'text/csv');
+    download(`${base()}-nodes.csv`, toCsv(['id', 'label', 'x', 'y', 'floor', 'group', 'exterior', 'origin'], p.nodes.map((n) => [n.id, n.label, n.x, n.y, fl(n), g(n.group), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0])), 'text/csv');
   }
   function exportEdges() {
     closeMenus();
-    download(`${base()}-links.csv`, toCsv(['source', 'target', 'source_label', 'target_label', 'kind'], p.links.map((l) => [l.a, l.b, store.label(l.a), store.label(l.b), l.kind])), 'text/csv');
+    download(`${base()}-links.csv`, toCsv(['source', 'target', 'source_label', 'target_label', 'kind', 'vertical'], p.links.map((l) => [l.a, l.b, store.label(l.a), store.label(l.b), l.kind, vert(l) ? 1 : 0])), 'text/csv');
   }
   function exportJsonNoPlan() {
     closeMenus();
@@ -334,10 +339,10 @@
         </div>
         <div class="seg plan">
           <button onclick={() => imageInput.click()} title={t.planPrivate}>{t.loadPlan}</button>
-          {#if p.plan}
+          {#if curImg}
             <label><input type="checkbox" checked={p.settings.planVisible} onchange={(e) => store.edit((pp) => { pp.settings.planVisible = (e.target as HTMLInputElement).checked; })} /> {t.showPlan}</label>
             <label>{t.planOpacity} <input type="range" min="0.05" max="1" step="0.05" value={p.settings.planOpacity} oninput={(e) => (store.project.settings.planOpacity = +(e.target as HTMLInputElement).value)} /></label>
-            <button onclick={() => store.edit((pp) => { pp.plan = null; })}>{t.removePlan}</button>
+            <button onclick={() => store.useImage(store.currentFloor(), null)}>{t.removePlan}</button>
           {/if}
         </div>
         <span class="hint">{modeHint}</span>
@@ -367,9 +372,10 @@
             <button onclick={() => planView.fit()}>{t.fit}</button>
           </div>
         </div>
+        <FloorBar onloadimage={() => imageInput.click()} />
         <div class="canvas">
           <PlanView bind:this={planView} bind:svgEl={planSvg} />
-          {#if !p.nodes.length && !p.plan}
+          {#if !p.nodes.length && !curImg && p.floors.length === 1}
             <div class="empty">
               <p>{t.emptyHint}</p>
               <p>
@@ -393,6 +399,7 @@
                 <option value="group">{t.colourGroup}</option>
                 <option value="integration">{t.colourIntegration}</option>
                 <option value="depth">{t.colourDepth}</option>
+                {#if p.floors.length > 1}<option value="floor">{t.colourFloor}</option>{/if}
                 <option value="none">{t.colourNone}</option>
               </select>
             </label>

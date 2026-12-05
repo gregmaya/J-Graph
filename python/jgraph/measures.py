@@ -68,6 +68,7 @@ def measures(p: Project) -> dict:
                 "id": n,
                 "label": p.label(n),
                 "group": p.group_of(n),
+                "floor": p.floor_of(n),
                 "exterior": n == p.exterior,
                 "component": ci,
                 "component_size": k,

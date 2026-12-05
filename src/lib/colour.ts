@@ -34,3 +34,6 @@ export function diverging(t: number): string {
   const k = Math.abs(x);
   return '#' + end.map((v) => Math.round(255 + (v - 255) * k).toString(16).padStart(2, '0')).join('');
 }
+
+/** Floors, bottom to top: light to dark, distinct from the group palette. */
+export const FLOOR_PALETTE = ['#f2e3c9', '#c9d8e8', '#cfe3c6', '#e6cfd9', '#ddd5c4', '#d3cde6'];

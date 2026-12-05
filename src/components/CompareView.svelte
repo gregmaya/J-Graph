@@ -134,6 +134,13 @@
     <section class="pane plan">
       <div class="phd">
         <h3>{t.planView}</h3>
+        {#if store.project.floors.length > 1}
+          <span class="ftabs">
+            {#each [...store.project.floors].reverse() as fl (fl.id)}
+              <button class:on={fl.id === store.currentFloor()} onclick={() => (store.activeFloor = fl.id)}>{fl.name}</button>
+            {/each}
+          </span>
+        {/if}
         <span class="small muted"><span class="ln add"></span>{t.linkAdded} <span class="ln rem"></span>{t.linkRemoved}</span>
       </div>
       <div class="canvas"><ComparePlan a={pair.a} b={pair.b} comparison={cmp} nodeColour={colourPlan} /></div>
@@ -284,6 +291,16 @@
     position: relative;
     flex: 1;
     min-height: 0;
+  }
+  .ftabs {
+    display: flex;
+    gap: 3px;
+    margin-right: auto;
+  }
+  .ftabs button {
+    font: 11px var(--mono);
+    padding: 1px 6px;
+    border-color: #bbb;
   }
   .ln {
     display: inline-block;

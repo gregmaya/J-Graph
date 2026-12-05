@@ -4,8 +4,9 @@
   import { fmt } from '../lib/format';
   import { t } from '../lib/strings';
   import Help from './Help.svelte';
+  import { floorOf } from '../lib/graph';
 
-  type Col = 'label' | 'group' | 'depth' | 'td' | 'md' | 'ra' | 'rra' | 'integration' | 'type' | 'vis';
+  type Col = 'label' | 'group' | 'floor' | 'depth' | 'td' | 'md' | 'ra' | 'rra' | 'integration' | 'type' | 'vis';
   let sortBy = $state<Col>('label');
   let asc = $state(true);
 
@@ -23,6 +24,8 @@
           return r.n.label;
         case 'group':
           return groupName(r.n.group);
+        case 'floor':
+          return p.floors.findIndex((f) => f.id === floorOf(p, r.n));
         case 'type':
           return r.m.type;
         case 'vis':
@@ -63,6 +66,7 @@
   const cols: { c: Col; label: string; help?: string; num?: boolean }[] = $derived([
     { c: 'label', label: t.colLabel },
     { c: 'group', label: t.colGroup },
+    ...(p.floors.length > 1 ? [{ c: 'floor' as Col, label: t.floor }] : []),
     { c: 'depth', label: t.colDepth, help: 'depth', num: true },
     { c: 'td', label: t.colTD, num: true },
     { c: 'md', label: t.colMD, help: 'meandepth', num: true },
@@ -101,6 +105,7 @@
         >
           <td class="mono">{r.n.label}{r.n.exterior ? ' ' + t.exteriorRow : ''}</td>
           <td>{groupName(r.n.group)}</td>
+          {#if p.floors.length > 1}<td>{p.floors.find((f) => f.id === floorOf(p, r.n))?.name}</td>{/if}
           <td class="num">{fmt(r.m.depth)}</td>
           <td class="num">{r.m.td}</td>
           <td class="num">{fmt(r.m.md)}</td>

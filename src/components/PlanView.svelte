@@ -4,13 +4,22 @@
   import { Viewport, attachPanZoom, toSvg } from '../lib/viewport.svelte';
   import { colourScale, nodeFill, svgStyle } from '../lib/nodeStyle';
   import { inkOn } from '../lib/colour';
-  import type { GLink } from '../lib/graph';
+  import { floorOf, floorRect, imageOf, type Crop, type GLink, type GNode } from '../lib/graph';
 
   let { svgEl = $bindable() }: { svgEl?: SVGSVGElement } = $props();
 
   const vp = new Viewport();
   const p = $derived(store.project);
   const nodeById = $derived(new Map(p.nodes.map((n) => [n.id, n])));
+  const floorId = $derived(store.currentFloor());
+  const floor = $derived(p.floors.find((f) => f.id === floorId));
+  const img = $derived(imageOf(p, floor));
+  const rect = $derived(floorRect(p, floor));
+  const cropping = $derived(store.cropping === floorId && !!img);
+  const here = $derived(p.nodes.filter((n) => floorOf(p, n) === floorId));
+  const isHere = (n: GNode | undefined) => !!n && floorOf(p, n) === floorId;
+  const floorName = (n: GNode) => p.floors.find((f) => f.id === floorOf(p, n))?.name ?? '';
+  const clipId = `crop-${Math.random().toString(36).slice(2, 8)}`;
   const scale = $derived(colourScale(p, store.analysis));
   // constant on-screen size: one unit = one screen pixel at the current zoom
   let box = $state({ w: 600, h: 400 });
@@ -27,11 +36,12 @@
 
   export function fit() {
     // fit the plan and every space (spaces such as the exterior may sit off the image)
-    const xs = p.nodes.map((n) => n.x);
-    const ys = p.nodes.map((n) => n.y);
-    if (p.plan) xs.push(0, p.plan.width), ys.push(0, p.plan.height);
+    const xs = here.map((n) => n.x);
+    const ys = here.map((n) => n.y);
+    const r0 = cropping && img ? { x: 0, y: 0, w: img.width, h: img.height } : rect;
+    if (r0) xs.push(r0.x, r0.x + r0.w), ys.push(r0.y, r0.y + r0.h);
     if (!xs.length) return vp.set(0, 0, 1000, 700);
-    const pad = p.plan ? Math.max(p.plan.width, p.plan.height) * 0.03 : 60;
+    const pad = r0 ? Math.max(r0.w, r0.h) * 0.03 : 60;
     vp.fit(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), pad);
   }
   export function zoom(f: number) {
@@ -41,7 +51,7 @@
   // refit when the plan image changes or a different project loads
   let lastKey = '';
   $effect(() => {
-    const key = `${p.plan?.image.length ?? 0}:${p.plan?.width ?? 0}:${p.name}:${p.nodes.length === 0}`;
+    const key = `${floorId}:${img?.id ?? ''}:${JSON.stringify(floor?.crop ?? null)}:${cropping}:${p.name}:${here.length === 0}`;
     if (key !== lastKey) {
       lastKey = key;
       fit();
@@ -84,6 +94,7 @@
   }
 
   function move(e: PointerEvent) {
+    if (cropMove(e)) return;
     if (sbox) {
       const pt = toSvg(svgEl!, e.clientX, e.clientY);
       sbox.x1 = pt.x;
@@ -106,11 +117,15 @@
   }
 
   function up(e: PointerEvent) {
+    if (cropDrag) {
+      cropDrag = null;
+      return;
+    }
     if (sbox) {
       const [x0, x1] = [Math.min(sbox.x0, sbox.x1), Math.max(sbox.x0, sbox.x1)];
       const [y0, y1] = [Math.min(sbox.y0, sbox.y1), Math.max(sbox.y0, sbox.y1)];
       if (x1 - x0 > 2 * unit || y1 - y0 > 2 * unit) {
-        const ids = store.project.nodes.filter((n) => n.x >= x0 && n.x <= x1 && n.y >= y0 && n.y <= y1).map((n) => n.id);
+        const ids = here.filter((n) => n.x >= x0 && n.x <= x1 && n.y >= y0 && n.y <= y1).map((n) => n.id);
         store.selectMany(ids, true);
       }
       sbox = null;
@@ -158,6 +173,61 @@
     store.selectedLink = l;
   }
 
+  // --- crop editing ---------------------------------------------------------------
+  let cropDrag: { mode: 'move' | 'nw' | 'ne' | 'sw' | 'se'; start: { x: number; y: number }; c0: Crop } | null = null;
+  function cropDown(e: PointerEvent, mode: 'move' | 'nw' | 'ne' | 'sw' | 'se') {
+    e.stopPropagation();
+    if (!store.cropDraft) return;
+    cropDrag = { mode, start: toSvg(svgEl!, e.clientX, e.clientY), c0: { ...store.cropDraft } };
+    svgEl!.setPointerCapture(e.pointerId);
+  }
+  function cropMove(e: PointerEvent) {
+    if (!cropDrag || !img) return false;
+    const pt = toSvg(svgEl!, e.clientX, e.clientY);
+    const dx = pt.x - cropDrag.start.x;
+    const dy = pt.y - cropDrag.start.y;
+    const c = { ...cropDrag.c0 };
+    const m = cropDrag.mode;
+    if (m === 'move') {
+      c.x = Math.max(0, Math.min(img.width - c.w, c.x + dx));
+      c.y = Math.max(0, Math.min(img.height - c.h, c.y + dy));
+    } else {
+      let [x0, y0, x1, y1] = [c.x, c.y, c.x + c.w, c.y + c.h];
+      if (m.includes('w')) x0 += dx;
+      if (m.includes('e')) x1 += dx;
+      if (m.includes('n')) y0 += dy;
+      if (m.includes('s')) y1 += dy;
+      x0 = Math.max(0, Math.min(x0, x1 - 10));
+      y0 = Math.max(0, Math.min(y0, y1 - 10));
+      x1 = Math.min(img.width, Math.max(x1, x0 + 10));
+      y1 = Math.min(img.height, Math.max(y1, y0 + 10));
+      Object.assign(c, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+    }
+    store.cropDraft = c;
+    return true;
+  }
+
+  // links that leave this floor, fanned out per space so several stairs from one space don't overlap
+  const stubSlots = $derived.by(() => {
+    const per = new Map<string, string[]>();
+    for (const l of accessLinks) {
+      const a = nodeById.get(l.a);
+      const b = nodeById.get(l.b);
+      if (!a || !b || isHere(a) === isHere(b)) continue;
+      const from = isHere(a) ? a.id : b.id;
+      per.set(from, [...(per.get(from) ?? []), l.a + '|' + l.b]);
+    }
+    return per;
+  });
+  /** A short labelled stub for a link that leaves this floor (a stair or lift). */
+  function stub(n: GNode, key: string) {
+    const keys = stubSlots.get(n.id) ?? [key];
+    const k = keys.indexOf(key);
+    const ang = -Math.PI / 2 + (k - (keys.length - 1) / 2) * 0.7;
+    const len = (30 + 4 * keys.length) * unit;
+    return { x: n.x + Math.cos(ang) * len, y: n.y + Math.sin(ang) * len, left: Math.cos(ang) < -0.2 };
+  }
+
   function curve(a: { x: number; y: number }, b: { x: number; y: number }, bend = 0.18) {
     const mx = (a.x + b.x) / 2;
     const my = (a.y + b.y) / 2;
@@ -180,23 +250,51 @@
 >
   {@html `<style>${svgStyle}</style>`}
   <rect role="presentation" data-bg data-ui x="-100000" y="-100000" width="200000" height="200000" fill="#fff" onpointerdown={bgPointerDown} />
-  {#if p.plan && p.settings.planVisible}
+  {#if img && rect && (p.settings.planVisible || cropping)}
+    <defs>
+      <clipPath id={clipId}><rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} /></clipPath>
+    </defs>
     <image
-      href={p.plan.image}
+      href={img.image}
       x="0"
       y="0"
-      width={p.plan.width}
-      height={p.plan.height}
-      opacity={p.settings.planOpacity}
+      width={img.width}
+      height={img.height}
+      opacity={cropping ? 0.3 : p.settings.planOpacity}
+      clip-path={cropping ? undefined : `url(#${clipId})`}
       pointer-events="none"
     />
+  {/if}
+  {#if cropping && img && store.cropDraft}
+    {@const c = store.cropDraft}
+    <g data-ui>
+      <clipPath id={clipId + 'd'}><rect x={c.x} y={c.y} width={c.w} height={c.h} /></clipPath>
+      <image href={img.image} x="0" y="0" width={img.width} height={img.height} opacity="0.9" pointer-events="none" clip-path={`url(#${clipId}d)`} />
+      <rect role="presentation" x={c.x} y={c.y} width={c.w} height={c.h} fill="transparent" stroke="#e07a1f" stroke-width={2 * unit}
+        style="cursor: move" onpointerdown={(e) => cropDown(e, 'move')} />
+      {#each [['nw', c.x, c.y], ['ne', c.x + c.w, c.y], ['sw', c.x, c.y + c.h], ['se', c.x + c.w, c.y + c.h]] as [m, hx, hy] (m)}
+        <rect role="presentation" class="handle" data-handle={m} x={+hx - 6 * unit} y={+hy - 6 * unit} width={12 * unit} height={12 * unit}
+          fill="#fff" stroke="#e07a1f" stroke-width={2 * unit} style={`cursor: ${m}-resize`}
+          onpointerdown={(e) => cropDown(e, m as 'nw')} />
+      {/each}
+    </g>
   {/if}
 
   <g>
     {#each accessLinks as l (l.a + '|' + l.b)}
       {@const a = nodeById.get(l.a)}
       {@const b = nodeById.get(l.b)}
-      {#if a && b}
+      {#if a && b && isHere(a) !== isHere(b)}
+        {@const from = isHere(a) ? a : b}
+        {@const to = isHere(a) ? b : a}
+        {@const e = stub(from, l.a + '|' + l.b)}
+        {@const sel = store.selectedLink && sameLink(store.selectedLink, l)}
+        <g class="vert" role="presentation" onpointerdown={(ev) => linkDown(ev, l)}>
+          <line x1={from.x} y1={from.y} x2={e.x} y2={e.y} stroke={sel ? '#e07a1f' : '#111'} stroke-width={(sel ? 3 : 1.4) * unit} />
+          <circle cx={e.x} cy={e.y} r={3 * unit} fill="#111" />
+          <text x={e.x + (e.left ? -5 : 5) * unit} y={e.y} text-anchor={e.left ? 'end' : 'start'} font-size={9 * unit} dominant-baseline="central" fill="#111" paint-order="stroke" stroke="#fff" stroke-width={3 * unit}>↕ {floorName(to)} · {to.label}</text>
+        </g>
+      {:else if a && b && isHere(a) && isHere(b)}
         {@const sel = store.selectedLink && sameLink(store.selectedLink, l)}
         <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class="acc" stroke-width={(sel ? 3 : 1.2) * unit} stroke={sel ? '#e07a1f' : '#111'} />
         <line role="presentation" data-ui x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="transparent" stroke-width={10 * unit} onpointerdown={(e) => linkDown(e, l)} />
@@ -205,7 +303,7 @@
     {#each visualLinks as l (l.a + '|' + l.b + 'v')}
       {@const a = nodeById.get(l.a)}
       {@const b = nodeById.get(l.b)}
-      {#if a && b}
+      {#if a && b && isHere(a) && isHere(b)}
         {@const sel = store.selectedLink && sameLink(store.selectedLink, l)}
         <path d={curve(a, b)} class="vis" stroke-width={(sel ? 2.6 : 1.6) * unit} stroke={sel ? '#e07a1f' : '#111'} />
         <path role="presentation" data-ui d={curve(a, b)} fill="none" stroke="transparent" stroke-width={10 * unit} onpointerdown={(e) => linkDown(e, l)} />
@@ -221,7 +319,7 @@
   {/if}
 
   <g>
-    {#each p.nodes as n (n.id)}
+    {#each cropping ? [] : here as n (n.id)}
       {@const fill = nodeFill(p, store.analysis, scale, n.id)}
       {@const sel = selectedSet.has(n.id)}
       <g
@@ -273,7 +371,8 @@
   .adding {
     cursor: crosshair;
   }
-  .nd {
+  .nd,
+  .vert {
     cursor: pointer;
   }
 </style>

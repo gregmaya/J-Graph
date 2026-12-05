@@ -1,6 +1,6 @@
 /** Project document, `.jgraph.json` format 1. */
 export type LinkKind = 'access' | 'visual';
-export type ColourBy = 'group' | 'integration' | 'depth' | 'none';
+export type ColourBy = 'group' | 'integration' | 'depth' | 'floor' | 'none';
 
 export interface GNode {
   id: string;
@@ -9,6 +9,8 @@ export interface GNode {
   y: number;
   group: string | null;
   exterior?: boolean;
+  /** Floor id. Positions are in that floor's image pixels (uncropped). */
+  floor?: string;
 }
 
 export interface GLink {
@@ -23,6 +25,32 @@ export interface Group {
   color: string;
 }
 
+/** An image loaded once and shared by any number of floors. */
+export interface PlanImage {
+  id: string;
+  /** data: URL; it never leaves the browser. */
+  image: string;
+  width: number;
+  height: number;
+}
+
+export interface Crop {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** A floor: a plan (an image and a crop of it) on which spaces are placed. */
+export interface Floor {
+  id: string;
+  name: string;
+  imageId: string | null;
+  /** Part of the image shown; null = the whole image. Non-destructive. */
+  crop: Crop | null;
+}
+
+/** Legacy single plan (projects saved before floors). Read and converted to one floor. */
 export interface Plan {
   /** data: URL of the image; it never leaves the browser. */
   image: string;
@@ -53,7 +81,11 @@ export interface Scenario {
 export interface Project {
   format: 1;
   name: string;
+  /** Legacy; always null once loaded (converted into `images` and `floors`). */
   plan: Plan | null;
+  /** Shared by all scenarios: images and floors (bottom floor first). */
+  images: PlanImage[];
+  floors: Floor[];
   /** The active scenario's graph. Tools that know nothing of scenarios read these. */
   nodes: GNode[];
   links: GLink[];
@@ -95,6 +127,8 @@ export function emptyProject(name = 'Untitled'): Project {
     format: 1,
     name,
     plan: null,
+    images: [],
+    floors: [{ id: 'f1', name: 'Floor 1', imageId: null, crop: null }],
     nodes: [],
     links: [],
     groups: [],

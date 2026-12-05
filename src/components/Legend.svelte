@@ -1,14 +1,20 @@
 <script lang="ts">
   import { store } from '../lib/state.svelte';
   import { colourScale } from '../lib/nodeStyle';
-  import { viridisStops } from '../lib/colour';
+  import { viridisStops, FLOOR_PALETTE } from '../lib/colour';
   import { fmt } from '../lib/format';
   import { t } from '../lib/strings';
   const p = $derived(store.project);
   const s = $derived(colourScale(p, store.analysis));
 </script>
 
-{#if s.kind === 'group'}
+{#if s.kind === 'floor'}
+  <div class="legend">
+    {#each [...p.floors].reverse() as f (f.id)}
+      <span class="sw" style:background={FLOOR_PALETTE[p.floors.indexOf(f) % FLOOR_PALETTE.length]}></span>{f.name}
+    {/each}
+  </div>
+{:else if s.kind === 'group'}
   {#if p.groups.length}
     <div class="legend">
       {#each p.groups as g (g.id)}

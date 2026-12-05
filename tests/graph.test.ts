@@ -20,7 +20,7 @@ import {
 function proj(edges: [string, string][], extra: Partial<Project> = {}): Project {
   const p = emptyProject('t');
   const ids = new Set(edges.flat());
-  p.nodes = [...ids].map((id) => ({ id, label: id, x: 0, y: 0, group: null }));
+  p.nodes = [...ids].map((id) => ({ id, label: id, x: 0, y: 0, group: null, floor: 'f1' }));
   p.links = edges.map(([a, b]) => ({ a, b, kind: 'access' }) as GLink);
   return { ...p, ...extra };
 }

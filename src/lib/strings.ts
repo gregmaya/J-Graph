@@ -139,6 +139,33 @@ export const en = {
 
   close: 'Close',
 
+  // floors
+  floors: 'Floors',
+  floor: 'Floor',
+  addFloor: 'Add floor',
+  newFloorName: (n: number) => `Floor ${n}`,
+  renameFloor: 'Rename',
+  renameFloorPrompt: 'Floor name',
+  deleteFloor: 'Delete floor',
+  confirmDeleteFloor: (name: string, n: number) =>
+    n ? `Delete "${name}" and its ${n} spaces (in every scenario)? You can undo this.` : `Delete "${name}"? You can undo this.`,
+  floorUp: 'Move floor up',
+  floorDown: 'Move floor down',
+  image: 'Image',
+  noImage: 'No image',
+  imageN: (n: number) => `Image ${n}`,
+  loadNewImage: 'Load new image…',
+  crop: 'Crop',
+  cropHint: 'Drag the corners or the frame. The crop can be changed later.',
+  cropDone: 'Done',
+  cropReset: 'Whole image',
+  cropCancel: 'Cancel',
+  moveToFloor: 'Floor',
+  linkOtherFloor: 'Link to a space on another floor…',
+  verticalLinks: 'Stairs and lifts',
+  colourFloor: 'Floor',
+  floorsNote: 'Floors don’t change the graph: a stair or lift is an access link between spaces on different floors.',
+
   // home page
   home: 'Home',
   homeLead:

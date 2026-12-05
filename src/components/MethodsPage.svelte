@@ -95,6 +95,20 @@
     fewest crossings. Links between spaces in the same row are drawn as arcs.
   </p>
 
+  <h2>Floors</h2>
+  <p>
+    A building can have several floors, each with its own plan: an image and a crop of it, so two levels drawn side by
+    side on one sheet can share the image. The crop only changes what is shown; spaces keep their positions on the
+    drawing, so a floor can be re-cropped at any time.
+  </p>
+  <p>
+    Floors do not change the graph. A stair or a lift is an ordinary access link between two spaces on different
+    floors, so every measure (depth, MD, RA, RRA, integration and type) is computed on the whole building as one graph,
+    exactly as if it were drawn on one sheet. On each plan such a link is drawn as a short stub naming the space it
+    leads to. If a stair is a room in its own right, add it as a space. Per-floor summaries count the spaces on that
+    floor and the links within it; links between floors belong to neither.
+  </p>
+
   <h2>Comparing scenarios</h2>
   <p>
     A project can hold several scenarios: variants of the graph on the same plan, such as a design option with a door

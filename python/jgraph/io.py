@@ -24,6 +24,16 @@ class Project:
     def label(self, node_id: str) -> str:
         return next((n.get("label", node_id) for n in self.nodes if n["id"] == node_id), node_id)
 
+    @property
+    def floors(self) -> list:
+        """Floors, bottom first. Projects without floors have one."""
+        return (self.raw or {}).get("floors") or [{"id": "f1", "name": "Floor 1"}]
+
+    def floor_of(self, node_id: str) -> str:
+        ids = [f["id"] for f in self.floors]
+        fl = next((n.get("floor") for n in self.nodes if n["id"] == node_id), None)
+        return fl if fl in ids else ids[0]
+
     def group_of(self, node_id: str) -> Optional[str]:
         return next((n.get("group") for n in self.nodes if n["id"] == node_id), None)
 

@@ -20,7 +20,9 @@ export function scenarioProject(p: Project, s: Scenario): Project {
   return {
     format: 1,
     name: p.name,
-    plan: p.plan,
+    plan: null,
+    images: p.images,
+    floors: p.floors,
     nodes: s.nodes,
     links: s.links,
     groups: p.groups,

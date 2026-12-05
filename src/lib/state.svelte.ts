@@ -12,6 +12,10 @@ import {
   type LinkKind,
   type Project,
   type Scenario,
+  type Crop,
+  clampCrop,
+  floorOf,
+  parseProject,
 } from './graph';
 import { GROUP_PALETTE } from './colour';
 import { idbGet, idbSet } from './idb';
@@ -32,6 +36,26 @@ class Store {
   selectedLink = $state<GLink | null>(null);
   hovered = $state<string | null>(null);
   readonly = $state(false);
+  /** Floor shown in the plan view (not saved; the first floor on load). */
+  activeFloor = $state('f1');
+  /** Floor whose crop is being edited, if any. */
+  cropping = $state<string | null>(null);
+  cropDraft = $state<Crop | null>(null);
+
+  startCrop() {
+    const f = this.project.floors.find((x) => x.id === this.currentFloor());
+    const img = f && this.project.images.find((i) => i.id === f.imageId);
+    if (!f || !img) return;
+    this.cropDraft = f.crop ? { ...f.crop } : { x: 0, y: 0, w: img.width, h: img.height };
+    this.cropping = f.id;
+    this.mode = 'select';
+  }
+
+  finishCrop(apply: boolean) {
+    if (apply && this.cropping && this.cropDraft) this.setCrop(this.cropping, this.cropDraft);
+    this.cropping = null;
+    this.cropDraft = null;
+  }
   /** Bottom panels (measures table; plan and changes in the comparison). Collapsed by default, remembered. */
   bottomOpen = $state(readFlag('jgraph.bottomOpen'));
   compareBottomOpen = $state(readFlag('jgraph.compareBottomOpen'));
@@ -106,6 +130,8 @@ class Store {
   load(p: Project) {
     this.checkpoint();
     this.project = p;
+    this.activeFloor = p.floors[0]?.id ?? 'f1';
+    this.cropping = null;
     this.view = 'edit';
     this.compareA = this.compareB = p.activeScenario ?? BASE_ID;
     this.selected = [];
@@ -141,7 +167,7 @@ class Store {
     while (this.project.nodes.some((n) => n.id === id)) id = `n${this.nextId++}`;
     const label = this.nextLabel();
     this.edit((p) => {
-      p.nodes.push({ id, label, x, y, group: null });
+      p.nodes.push({ id, label, x, y, group: null, floor: this.currentFloor() });
     });
     this.selected = [id];
     this.selectedLink = null;
@@ -315,6 +341,121 @@ class Store {
     if (this.scenarios.length < 2) this.view = 'edit';
   }
 
+  // --- floors -------------------------------------------------------------------
+  currentFloor() {
+    const fl = this.project.floors;
+    return fl.some((f) => f.id === this.activeFloor) ? this.activeFloor : (fl[0]?.id ?? 'f1');
+  }
+
+  addFloor(name: string) {
+    let i = this.project.floors.length + 1;
+    let id = `f${i}`;
+    while (this.project.floors.some((f) => f.id === id)) id = `f${++i}`;
+    // a new floor starts on the same image as the current one (re-crop it), or none
+    const cur = this.project.floors.find((f) => f.id === this.currentFloor());
+    this.edit((p) => {
+      p.floors.push({ id, name, imageId: cur?.imageId ?? null, crop: null });
+    });
+    this.activeFloor = id;
+    return id;
+  }
+
+  renameFloor(id: string, name: string) {
+    if (!name.trim()) return;
+    this.edit((p) => {
+      const f = p.floors.find((x) => x.id === id);
+      if (f) f.name = name.trim();
+    });
+  }
+
+  /** Spaces on a floor, in every scenario. */
+  spacesOnFloor(id: string) {
+    let n = 0;
+    for (const s of this.scenarios) n += s.nodes.filter((x) => floorOf(this.project, x) === id).length;
+    return n;
+  }
+
+  /** Delete a floor and, in every scenario, its spaces and their links. */
+  deleteFloor(id: string) {
+    if (this.project.floors.length < 2) return;
+    this.edit((p) => {
+      const strip = (g: { nodes: typeof p.nodes; links: typeof p.links; origins: string[] }) => {
+        const gone = new Set(g.nodes.filter((n) => floorOf(p, n) === id).map((n) => n.id));
+        g.nodes = g.nodes.filter((n) => !gone.has(n.id));
+        g.links = g.links.filter((l) => !gone.has(l.a) && !gone.has(l.b));
+        g.origins = g.origins.filter((o) => !gone.has(o));
+      };
+      strip(p);
+      for (const sc of p.scenarios ?? []) if (sc.id !== p.activeScenario) strip(sc);
+      p.floors = p.floors.filter((f) => f.id !== id);
+      this.dropUnusedImages(p);
+    });
+    if (this.activeFloor === id) this.activeFloor = this.project.floors[0].id;
+    this.pruneSelection();
+  }
+
+  /** Move a floor up (towards the top of the building) or down. */
+  moveFloor(id: string, dir: 1 | -1) {
+    const i = this.project.floors.findIndex((f) => f.id === id);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= this.project.floors.length) return;
+    this.edit((p) => {
+      const [f] = p.floors.splice(i, 1);
+      p.floors.splice(j, 0, f);
+    });
+  }
+
+  /** Give a floor a newly loaded image (its crop is reset). */
+  setFloorImage(floorId: string, image: string, width: number, height: number) {
+    this.edit((p) => {
+      let iid = 'img1';
+      for (let i = 1; p.images.some((x) => x.id === iid); i++) iid = `img${i + 1}`;
+      p.images.push({ id: iid, image, width, height });
+      const f = p.floors.find((x) => x.id === floorId);
+      if (f) {
+        f.imageId = iid;
+        f.crop = null;
+      }
+      p.settings.planVisible = true;
+      this.dropUnusedImages(p);
+    });
+  }
+
+  /** Point a floor at an image already in the project (e.g. another drawing on the same sheet). */
+  useImage(floorId: string, imageId: string | null) {
+    this.edit((p) => {
+      const f = p.floors.find((x) => x.id === floorId);
+      if (f) {
+        f.imageId = imageId;
+        f.crop = null;
+      }
+      this.dropUnusedImages(p);
+    });
+  }
+
+  setCrop(floorId: string, crop: Crop | null) {
+    const f = this.project.floors.find((x) => x.id === floorId);
+    const img = f && this.project.images.find((i) => i.id === f.imageId);
+    if (!f || !img) return;
+    const c = crop && clampCrop(crop, img);
+    this.edit((p) => {
+      const ff = p.floors.find((x) => x.id === floorId)!;
+      ff.crop = c && c.x === 0 && c.y === 0 && c.w === img.width && c.h === img.height ? null : c;
+    });
+  }
+
+  private dropUnusedImages(p: Project) {
+    const used = new Set(p.floors.map((f) => f.imageId).filter(Boolean));
+    p.images = p.images.filter((i) => used.has(i.id));
+  }
+
+  moveToFloor(ids: string[], floorId: string) {
+    const set = new Set(ids);
+    this.edit((p) => {
+      for (const n of p.nodes) if (set.has(n.id)) n.floor = floorId;
+    });
+  }
+
   // --- groups and selection ---------------------------------------------------
   assignGroup(ids: string[], gid: string | null) {
     if (!ids.length) return;
@@ -345,7 +486,9 @@ class Store {
     try {
       const saved = await idbGet<Project>(AUTOSAVE_KEY);
       if (saved && saved.format === 1) {
-        this.project = saved;
+        // older autosaves predate floors: run them through the parser to convert
+        this.project = saved.floors ? saved : parseProject(JSON.stringify(saved));
+        this.activeFloor = this.project.floors[0]?.id ?? 'f1';
         this.syncNextId();
         return true;
       }

@@ -1,6 +1,7 @@
 import type { Analysis } from './measures';
 import type { Visibility } from './visibility';
 import type { Project, SpaceType } from './types';
+import { floorOf } from './floors';
 
 export interface Summary {
   key: string; // 'all' or group id or 'none'
@@ -67,6 +68,15 @@ export function summaries(p: Project, a: Analysis, v: Visibility): Summary[] {
       const inN = new Set(none.map((n) => n.id));
       const links = p.links.filter((l) => l.kind === 'access' && inN.has(l.a) && inN.has(l.b)).length;
       out.push(make('none', 'No group', [...inN], links));
+    }
+  }
+  // the same per floor, top floor first; a stair counts on neither floor's own links
+  if (p.floors?.length > 1) {
+    for (const f of [...p.floors].reverse()) {
+      const ids = spaces.filter((n) => floorOf(p, n) === f.id).map((n) => n.id);
+      const inF = new Set(ids);
+      const links = p.links.filter((l) => l.kind === 'access' && inF.has(l.a) && inF.has(l.b)).length;
+      out.push(make(`floor:${f.id}`, f.name, ids, links));
     }
   }
   return out;

@@ -4,7 +4,7 @@
   import { Viewport, attachPanZoom } from '../lib/viewport.svelte';
   import { inkOn } from '../lib/colour';
   import { svgStyle } from '../lib/nodeStyle';
-  import type { Project, Comparison } from '../lib/graph';
+  import { floorOf, floorRect, imageOf, type Project, type Comparison, type GNode } from '../lib/graph';
 
   let {
     a,
@@ -17,22 +17,28 @@
   const vp = new Viewport();
   let size = $state({ w: 600, h: 400 });
   const unit = $derived(Math.max(vp.w / size.w, vp.h / size.h));
-  const plan = $derived(b.plan);
+  const floorId = $derived(store.currentFloor());
+  const floor = $derived(b.floors.find((f) => f.id === floorId));
+  const img = $derived(imageOf(b, floor));
+  const rect = $derived(floorRect(b, floor));
+  const clipId = `cmpcrop-${Math.random().toString(36).slice(2, 8)}`;
+  const here = (n: GNode | undefined) => !!n && floorOf(b, n) === floorId;
   const pos = $derived(new Map([...a.nodes, ...b.nodes].map((n) => [n.id, n])));
   const removedIds = $derived(new Set(comparison.rows.filter((r) => r.status === 'removed').map((r) => r.id)));
   const selectedSet = $derived(new Set(store.selected));
 
   export function fit() {
-    const all = [...a.nodes, ...b.nodes];
+    const all = [...a.nodes, ...b.nodes].filter(here);
     const xs = all.map((n) => n.x);
     const ys = all.map((n) => n.y);
-    if (plan) xs.push(0, plan.width), ys.push(0, plan.height);
+    if (rect) xs.push(rect.x, rect.x + rect.w), ys.push(rect.y, rect.y + rect.h);
     if (!xs.length) return vp.set(0, 0, 1000, 700);
-    vp.fit(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), plan ? Math.max(plan.width, plan.height) * 0.03 : 60);
+    vp.fit(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), rect ? Math.max(rect.w, rect.h) * 0.03 : 60);
   }
   $effect(() => {
     void a;
     void b;
+    void floorId;
     fit();
   });
 
@@ -52,13 +58,14 @@
 <svg bind:this={svgEl} class="view" viewBox={vp.viewBox} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plan: changes between scenarios">
   {@html `<style>${svgStyle}</style>`}
   <rect role="presentation" data-bg data-ui x="-100000" y="-100000" width="200000" height="200000" fill="#fff" onpointerdown={() => (store.selected = [])} />
-  {#if plan && b.settings.planVisible}
-    <image href={plan.image} x="0" y="0" width={plan.width} height={plan.height} opacity={b.settings.planOpacity} pointer-events="none" />
+  {#if img && rect && b.settings.planVisible}
+    <defs><clipPath id={clipId}><rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} /></clipPath></defs>
+    <image href={img.image} x="0" y="0" width={img.width} height={img.height} opacity={b.settings.planOpacity} clip-path={`url(#${clipId})`} pointer-events="none" />
   {/if}
   {#each b.links.filter((l) => l.kind === 'access') as l (l.a + '|' + l.b)}
     {@const p = pos.get(l.a)}
     {@const q = pos.get(l.b)}
-    {#if p && q}
+    {#if p && q && here(p) && here(q)}
       {@const added = comparison.linksAdded.some(([x, y]) => (x === l.a && y === l.b) || (x === l.b && y === l.a))}
       <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={added ? '#e07a1f' : '#111'} stroke-width={(added ? 3 : 1.1) * unit} />
     {/if}
@@ -66,11 +73,11 @@
   {#each comparison.linksRemoved as [x, y] (x + '|' + y)}
     {@const p = pos.get(x)}
     {@const q = pos.get(y)}
-    {#if p && q}
+    {#if p && q && here(p) && here(q)}
       <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#3b6ea5" stroke-width={2 * unit} stroke-dasharray={`${5 * unit} ${4 * unit}`} />
     {/if}
   {/each}
-  {#each [...b.nodes, ...a.nodes.filter((n) => removedIds.has(n.id))] as n (n.id)}
+  {#each [...b.nodes, ...a.nodes.filter((n) => removedIds.has(n.id))].filter(here) as n (n.id)}
     {@const removed = removedIds.has(n.id)}
     {@const fill = n.exterior ? '#111111' : removed ? '#ffffff' : nodeColour(n.id)}
     <g

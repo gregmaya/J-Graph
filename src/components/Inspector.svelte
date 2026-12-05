@@ -3,11 +3,21 @@
   import { fmt } from '../lib/format';
   import { t } from '../lib/strings';
   import Help from './Help.svelte';
+  import { floorOf } from '../lib/graph';
 
   const p = $derived(store.project);
   const one = $derived(store.selected.length === 1 ? p.nodes.find((n) => n.id === store.selected[0]) : undefined);
   const m = $derived(one ? store.analysis.nodes.get(one.id) : undefined);
-  const nbrs = $derived(one ? [...(store.analysis.adj.get(one.id) ?? [])].map((id) => store.label(id)).sort() : []);
+  const nbrs = $derived(
+    one
+      ? [...(store.analysis.adj.get(one.id) ?? [])]
+          .map((id) => {
+            const n = p.nodes.find((x) => x.id === id);
+            return n && p.floors.length > 1 && floorOf(p, n) !== floorOf(p, one) ? `${n.label}↕` : store.label(id);
+          })
+          .sort()
+      : [],
+  );
 
   let labelDraft = $state('');
   $effect(() => {
@@ -26,6 +36,28 @@
       const n = pp.nodes.find((x) => x.id === id);
       if (n) n.label = v;
     });
+  }
+
+  const many = $derived(p.floors.length > 1);
+  const floorName = (id: string) => p.floors.find((f) => f.id === id)?.name ?? '';
+  // spaces on other floors that this one could be linked to (a stair or a lift)
+  const otherFloorSpaces = $derived(
+    one && many
+      ? p.floors
+          .filter((f) => f.id !== floorOf(p, one))
+          .map((f) => ({ f, nodes: p.nodes.filter((n) => floorOf(p, n) === f.id && !store.hasLink(one.id, n.id, 'access')) }))
+          .filter((x) => x.nodes.length)
+      : [],
+  );
+  function linkAcross(e: Event) {
+    const el = e.target as HTMLSelectElement;
+    if (one && el.value) store.addLink(one.id, el.value, 'access');
+    el.selectedIndex = 0;
+  }
+  function setFloor(e: Event) {
+    const v = (e.target as HTMLSelectElement).value;
+    store.moveToFloor([...store.selected], v);
+    store.activeFloor = v;
   }
 
   function setGroup(e: Event) {
@@ -65,6 +97,27 @@
         {/each}
       </select>
     </div>
+    {#if many}
+      <div class="row">
+        <label for="flr">{t.moveToFloor}</label>
+        <select id="flr" value={floorOf(p, one)} onchange={setFloor} disabled={store.readonly}>
+          {#each [...p.floors].reverse() as f (f.id)}<option value={f.id}>{f.name}</option>{/each}
+        </select>
+      </div>
+      {#if !store.readonly && otherFloorSpaces.length}
+        <div class="row">
+          <label for="lnk">↕</label>
+          <select id="lnk" onchange={linkAcross}>
+            <option value="" disabled selected>{t.linkOtherFloor}</option>
+            {#each otherFloorSpaces as g (g.f.id)}
+              <optgroup label={g.f.name}>
+                {#each g.nodes as n (n.id)}<option value={n.id}>{n.label}</option>{/each}
+              </optgroup>
+            {/each}
+          </select>
+        </div>
+      {/if}
+    {/if}
     <div class="row checks">
       <label><input type="checkbox" checked={!!one.exterior} disabled={store.readonly} onchange={(e) => store.setExterior(one.id, (e.target as HTMLInputElement).checked)} /> {t.isExterior}</label>
       <label><input type="checkbox" checked={store.isOrigin(one.id)} onchange={() => store.toggleOrigin(one.id)} /> {t.isOrigin}</label>
@@ -92,6 +145,12 @@
           {#if p.settings.visualLayer}
             <button onclick={() => store.toggleLinkSelected('visual')}>{t.visualSelected}</button>
           {/if}
+        {/if}
+        {#if many}
+          <select aria-label={t.moveToFloor} onchange={setFloor}>
+            <option value="" disabled selected>{t.moveToFloor}…</option>
+            {#each [...p.floors].reverse() as f (f.id)}<option value={f.id}>{f.name}</option>{/each}
+          </select>
         {/if}
         <select aria-label={t.assignTo} onchange={setGroup}>
           <option value="" disabled selected>{t.assignTo}</option>

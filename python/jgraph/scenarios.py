@@ -28,6 +28,7 @@ def scenarios(p: Project) -> list:
             groups=p.groups,
             origins=p.origins if active else s.get("origins", []),
             settings=p.settings,
+            raw={"floors": p.raw.get("floors")} if p.raw.get("floors") else {},
         ))
     return out
 

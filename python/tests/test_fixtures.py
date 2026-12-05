@@ -88,3 +88,20 @@ def test_compare_scenarios():
 def test_project_without_scenarios_has_one():
     p = jgraph.load(Path(__file__).resolve().parents[2] / "fixtures" / "ring.json")
     assert len(jgraph.scenarios(p)) == 1
+
+
+def test_floors_in_the_example():
+    p = jgraph.load(Path(__file__).resolve().parents[2] / "examples" / "casa-rio-frio.jgraph.json")
+    t = jgraph.measures(p)
+    assert [f["id"] for f in p.floors] == ["main", "upper"]
+    assert sorted(n for n, m in t.items() if m["floor"] == "upper") == ["R", "S", "T"]
+    up = jgraph.summary(p, t, floor="upper")
+    assert up["spaces"] == 3 and up["access_links"] == 2  # R-S, R-T; the stairs B-R, D-R are on neither floor
+    # floors change nothing in the measures
+    assert jgraph.mean_depth_from_origins(p, t) == pytest.approx(2.8)
+
+
+def test_scenarios_keep_floors():
+    p = jgraph.load(Path(__file__).resolve().parents[2] / "examples" / "casa-rio-frio.jgraph.json")
+    for s in jgraph.scenarios(p):
+        assert s.floor_of("R") == "upper" and s.floor_of("B") == "main"

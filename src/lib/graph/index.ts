@@ -9,3 +9,4 @@ export * from './project';
 export * from './csv';
 export * from './scenarios';
 export * from './compare';
+export * from './floors';

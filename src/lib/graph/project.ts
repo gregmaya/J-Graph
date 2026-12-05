@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, type GLink, type GNode, type Project, type Scenario } from './types';
+import { DEFAULT_SETTINGS, type Crop, type Floor, type GLink, type GNode, type PlanImage, type Project, type Scenario } from './types';
 
 export class ProjectError extends Error {}
 
@@ -9,7 +9,7 @@ interface Graph {
 }
 
 /** Validate one graph: unique ids, no dangling links; drops self-links and duplicates. */
-function parseGraph(raw: any, groupIds: Set<string>): Graph {
+function parseGraph(raw: any, groupIds: Set<string>, floorIds: string[]): Graph {
   if (!Array.isArray(raw?.nodes) || !Array.isArray(raw?.links)) throw new ProjectError('bad-shape');
   const ids = new Set<string>();
   let seenExterior = false;
@@ -24,6 +24,7 @@ function parseGraph(raw: any, groupIds: Set<string>): Graph {
       x: Number(n.x) || 0,
       y: Number(n.y) || 0,
       group: group && groupIds.has(group) ? group : null,
+      floor: n.floor != null && floorIds.includes(String(n.floor)) ? String(n.floor) : floorIds[0],
     };
     if (n.exterior && !seenExterior) {
       node.exterior = true;
@@ -65,15 +66,43 @@ export function parseProject(text: string): Project {
     ? raw.groups.map((g: any) => ({ id: String(g.id), name: String(g.name ?? g.id), color: String(g.color ?? '#888888') }))
     : [];
   const groupIds = new Set<string>(groups.map((g: any) => g.id));
-  const top = parseGraph(raw, groupIds);
-  const plan =
-    raw.plan && typeof raw.plan.image === 'string' && raw.plan.image.startsWith('data:image/')
-      ? { image: raw.plan.image, width: Number(raw.plan.width) || 1000, height: Number(raw.plan.height) || 1000 }
-      : null;
+  const isImage = (x: any) => typeof x === 'string' && x.startsWith('data:image/');
+
+  // images and floors; a legacy single `plan` becomes one image and one floor
+  const images: PlanImage[] = [];
+  if (Array.isArray(raw.images)) {
+    for (const im of raw.images) {
+      const id = String(im?.id ?? '');
+      if (!id || !isImage(im.image) || images.some((x) => x.id === id)) continue;
+      images.push({ id, image: im.image, width: Number(im.width) || 1000, height: Number(im.height) || 1000 });
+    }
+  }
+  let floors: Floor[] = [];
+  if (Array.isArray(raw.floors)) {
+    for (const [i, fl] of raw.floors.entries()) {
+      let id = String(fl?.id ?? `f${i + 1}`);
+      while (floors.some((x) => x.id === id)) id += '_';
+      const imageId = fl?.imageId != null && images.some((x) => x.id === String(fl.imageId)) ? String(fl.imageId) : null;
+      floors.push({ id, name: String(fl?.name ?? `Floor ${i + 1}`), imageId, crop: parseCrop(fl?.crop) });
+    }
+  }
+  if (!floors.length) {
+    let imageId: string | null = null;
+    if (raw.plan && isImage(raw.plan.image)) {
+      imageId = 'img1';
+      images.push({ id: imageId, image: raw.plan.image, width: Number(raw.plan.width) || 1000, height: Number(raw.plan.height) || 1000 });
+    }
+    floors = [{ id: 'f1', name: 'Floor 1', imageId, crop: null }];
+  }
+  const floorIds = floors.map((f) => f.id);
+
+  const top = parseGraph(raw, groupIds, floorIds);
   const p: Project = {
     format: 1,
     name: String(raw.name ?? 'Untitled'),
-    plan,
+    plan: null,
+    images,
+    floors,
     ...top,
     groups,
     settings: { ...DEFAULT_SETTINGS, ...(raw.settings ?? {}) },
@@ -85,7 +114,7 @@ export function parseProject(text: string): Project {
       let id = String(s.id ?? `s${i + 1}`);
       while (seen.has(id)) id += '_';
       seen.add(id);
-      return { id, name: String(s.name ?? id), ...parseGraph(s, groupIds) };
+      return { id, name: String(s.name ?? id), ...parseGraph(s, groupIds, floorIds) };
     });
     const active = scenarios.some((s) => s.id === raw.activeScenario) ? String(raw.activeScenario) : scenarios[0].id;
     // the top-level graph is the active scenario's
@@ -93,6 +122,13 @@ export function parseProject(text: string): Project {
     p.activeScenario = active;
   }
   return p;
+}
+
+function parseCrop(c: any): Crop | null {
+  if (!c || typeof c !== 'object') return null;
+  const [x, y, w, h] = [c.x, c.y, c.w, c.h].map(Number);
+  if (![x, y, w, h].every(Number.isFinite) || w <= 0 || h <= 0) return null;
+  return { x, y, w, h };
 }
 
 /** Serialise, with the active scenario's entry brought up to date from the top-level graph. */
