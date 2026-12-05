@@ -123,7 +123,7 @@ test('builds a graph by hand: spaces, links, exterior, undo/redo, origins, group
   const planPng = await grab('Export', 'Plan view as PNG');
   ok(fs.statSync(planPng).size > 1000, 'plan PNG export');
   const csv = fs.readFileSync(await grab('Export', 'Measures table (CSV)'), 'utf8');
-  ok(csv.split('\r\n')[0].startsWith('space,group,floor,exterior,origin,depth'), 'measures CSV');
+  ok(csv.split('\r\n')[0].startsWith('space,name,group,floor,exterior,origin,depth'), 'measures CSV');
   ok(fs.readFileSync(await grab('Export', 'Links (CSV)'), 'utf8').split('\r\n').length === 7, 'links CSV (5 links + header)');
   const saved = await grab('File', 'Save project (.jgraph.json)');
   const proj = JSON.parse(fs.readFileSync(saved, 'utf8'));

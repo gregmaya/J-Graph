@@ -253,6 +253,7 @@ export const en = {
     ['Concept, method and design', 'Greg Maya'],
     ['Example', 'Casa en Río Frío, Rogelio Salmona (2000). Plans: Fundación Rogelio Salmona.'],
     ['Sample plans', 'Everyday dwellings: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0, redrawn for J-Graph.'],
+    ['Sample networks', 'Metro networks: Wikidata (CC0), drawn for J-Graph.'],
     ['Sample maps', 'Territories: Natural Earth (public domain); Denmark: geoBoundaries (public domain); Madrid: Ayuntamiento de Madrid open data (CC BY 4.0). Drawn for J-Graph.'],
     ['Licence', 'MIT. Source code, Python companion and notebook on GitHub.'],
   ] as [string, string][],

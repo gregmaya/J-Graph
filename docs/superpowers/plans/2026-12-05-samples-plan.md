@@ -110,6 +110,18 @@ Candidates, by what they teach and where the data comes from:
 
 Recommendation: start with **Denmark's bridges and ferries as scenarios** (no new data source, and it shows comparison at work: Funen and Jutland join the Zealand graph once the Great Belt and Little Belt bridges count), then **metros, lines-as-spaces first**, once `query.wikidata.org` is allowed. Airline networks are possible, but the routes are 2014's.
 
+### Transport networks: metros (built 5 Dec)
+
+Greg (5 Dec): allow Wikidata; no Denmark bridges. Built by `python/samples/metros.py`:
+- **Five networks**, Glasgow (beginner: a 15-station ring), Mexico City, Madrid, London and Paris, each read two ways: **stations** (depth = stops from a central station) and **lines** (depth = changes, the lines at that station are the origins).
+- **Lines listed by hand** per network (Wikidata ids), so national rail sharing London's stations, Madrid's light rail and Paris lines 15–18 (not open) stay out. Links are Wikidata's *adjacent station* along a listed line.
+- **Closed stations** (a closure date) are skipped, except a short hand list of stations that are open but whose old platforms closed (Charles de Gaulle–Étoile, Gare de Lyon, Charing Cross). Stations with a future opening date are skipped. Each build lists what it skipped in `PROVENANCE.metros.md`.
+- **Snapshots**: each city's query result is saved and pinned by SHA-256 (`python -m samples fetch metros` takes a new one; the query service was rate-limited to one request a minute, so the fetch is paced).
+- Station names are long, so labels are short codes and the full name goes in the new optional node `name` (hover, inspector, table, CSV).
+- Graphs over 50 spaces now carry a notice that the drawing gets crowded while the measures stay exact.
+
+The original plan:
+
 ### PR 4: Metro systems (Madrid, London, Paris, Mexico City; open question 3)
 
 - **Data:** Wikidata (CC0) for stations, lines (P81) and adjacency (P197); OSM only where coordinates are missing, which makes the sample ODbL.

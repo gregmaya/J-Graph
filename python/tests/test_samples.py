@@ -143,3 +143,60 @@ def test_denmark_sample_crossings():
     assert ("FCA", "MID") in vis and ("FCA", "MID") not in acc   # the Little Belt is water
     assert ("STR", "THI") in acc                                  # Thyholm joins Thy by land
     assert len(s["groups"]) == 5
+
+
+def _snap(rows):
+    """A tiny Wikidata-like snapshot: (station, name, lines, [(adjacent, line)], closed, opened)."""
+    out = []
+    for i, (st, name, lines, adj, *rest) in enumerate(rows):
+        closed = rest[0] if rest else False
+        opened = rest[1] if len(rest) > 1 else None
+        base = {"st": {"value": f"http://www.wikidata.org/entity/{st}"}, "stLabel": {"value": name},
+                "coord": {"value": f"Point({i * 0.01} 40.0)"}}
+        if closed:
+            base["closed"] = {"value": "1990-01-01T00:00:00Z"}
+        if opened:
+            base["opened"] = {"value": opened}
+        for line in lines:
+            out.append({**base, "line": {"value": f"http://www.wikidata.org/entity/{line}"}})
+        for a, line in adj:
+            row = {**base, "adj": {"value": f"http://www.wikidata.org/entity/{a}"}}
+            if line:
+                row["adjLine"] = {"value": f"http://www.wikidata.org/entity/{line}"}
+            out.append(row)
+    return {"stations": out, "lines": []}
+
+
+def test_metro_network_rules():
+    from samples.metros import network
+
+    snap = _snap([
+        ("A", "Alpha tube station", ["L1"], [("B", "L1"), ("R", "RAIL")]),
+        ("B", "Beta", ["L1", "L2"], [("A", None), ("C", "L2"), ("G", "L1")]),
+        ("C", "Gamma", ["L2"], [("B", "L2"), ("F", "L2")]),
+        ("R", "Rail only", ["RAIL"], [("A", "RAIL")]),            # national rail: not a listed line
+        ("G", "Ghost", ["L1"], [("B", "L1")], True),               # closed
+        ("E", "Etoile", ["L2"], [("C", "L2")], True),              # closure date, but open (listed)
+        ("F", "Future", ["L2"], [("C", "L2")], False, "2030-01-01T00:00:00Z"),
+    ])
+    snap["stations"].append({"st": {"value": "http://www.wikidata.org/entity/C"}, "stLabel": {"value": "Gamma"},
+                             "coord": {"value": "Point(0.02 40.0)"},
+                             "adj": {"value": "http://www.wikidata.org/entity/E"},
+                             "adjLine": {"value": "http://www.wikidata.org/entity/L2"}})
+    net = network(snap, {"L1": "1", "L2": "2"}, reopened=("E",), today="2026-12-05")
+    assert set(net["stations"]) == {"A", "B", "C", "E"}
+    assert net["stations"]["A"]["name"] == "Alpha"
+    assert set(net["links"]) == {("A", "B"), ("B", "C"), ("C", "E")}
+    assert net["links"][("A", "B")] == {"L1"}      # no qualifier: the line both serve
+    assert net["report"]["closed"] == ["Ghost"] and net["report"]["not_yet_open"] == ["Future"]
+
+
+def test_metro_short_labels_are_unique():
+    from samples.metros import short_labels
+
+    names = {str(i): n for i, n in enumerate(["Sol", "Sevilla", "Santo Domingo", "San Bernardo", "Santiago Bernabéu",
+                                              "Plaza de España", "Plaza de Castilla", "Ópera", "Opañel", "Oporto"])}
+    labels = short_labels(names)
+    assert len(set(labels.values())) == len(names)
+    assert all(2 <= len(l) <= 4 and l.isalnum() and l.isupper() for l in labels.values())
+    assert labels["0"] == "SOL" and labels["7"] == "OPE"

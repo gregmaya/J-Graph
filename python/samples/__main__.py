@@ -1,13 +1,20 @@
-"""python -m samples build <category> | index | check"""
+"""python -m samples build <adapter>… | index | check | fetch metros"""
 import sys
 
 from . import common
 
 ADAPTERS = {"canon": "samples.canon", "dwellings": "samples.resplan", "territories": "samples.territories", "madrid": "samples.madrid",
-            "denmark": "samples.denmark"}
+            "denmark": "samples.denmark", "metros": "samples.metros"}
 
 
 def main(argv: list[str]) -> int:
+    if argv[:2] == ["fetch", "metros"]:
+        from . import metros
+
+        for city, sha in metros.fetch().items():
+            print(f"{city}: {sha}")
+        print("review the snapshots, then update metros.PINS")
+        return 0
     if not argv or argv[0] not in {"build", "index", "check"}:
         print(__doc__)
         return 2

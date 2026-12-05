@@ -19,7 +19,8 @@ CATEGORIES = {
               "description": "Well-known buildings, redrawn as diagrams, with a graph to start from."},
     "dwellings": {"id": "dwellings", "title": "Everyday dwellings", "kind": "spatial", "color": "#2f6aa3",
                   "description": "Ordinary flats, with the rooms and doors read from the plan."},
-    "metro": {"id": "metro", "title": "Metro systems", "kind": "spatial", "color": "#3c8a4e"},
+    "transport": {"id": "transport", "title": "Transport networks", "kind": "spatial", "color": "#3c8a4e",
+                  "description": "Metro networks: stations as spaces (depth = stops), or lines as spaces (depth = changes)."},
     "territories": {"id": "territories", "title": "Territories", "kind": "spatial", "color": "#8a6d3b"},
 }
 
