@@ -1,0 +1,439 @@
+{
+  "format": 1,
+  "name": "Madrid Metro: lines",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Map",
+      "imageId": "map",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1",
+      "label": "1",
+      "name": "línea 1 del Metro de Madrid",
+      "x": 895.5,
+      "y": 835.3,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "name": "línea 2 del Metro de Madrid",
+      "x": 865.1,
+      "y": 594.5,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "name": "línea 3 del Metro de Madrid",
+      "x": 559.7,
+      "y": 992.3,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "name": "línea 4 del Metro de Madrid",
+      "x": 761.9,
+      "y": 403.0,
+      "floor": "f1",
+      "group": "l4"
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "name": "línea 5 del Metro de Madrid",
+      "x": 910.4,
+      "y": 466.7,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "name": "línea 6 del Metro de Madrid",
+      "x": 468.5,
+      "y": 712.8,
+      "floor": "f1",
+      "group": "l6"
+    },
+    {
+      "id": "7",
+      "label": "7",
+      "name": "línea 7 del Metro de Madrid",
+      "x": 1092.6,
+      "y": 597.1,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "8",
+      "label": "8",
+      "name": "línea 8 del Metro de Madrid",
+      "x": 957.1,
+      "y": 427.6,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "9",
+      "label": "9",
+      "name": "línea 9 del Metro de Madrid",
+      "x": 1315.0,
+      "y": 1049.0,
+      "floor": "f1",
+      "group": "l9"
+    },
+    {
+      "id": "10",
+      "label": "10",
+      "name": "línea 10 del Metro de Madrid",
+      "x": 842.8,
+      "y": 79.6,
+      "floor": "f1",
+      "group": "l10"
+    },
+    {
+      "id": "11",
+      "label": "11",
+      "name": "línea 11 del Metro de Madrid",
+      "x": 364.0,
+      "y": 843.2,
+      "floor": "f1",
+      "group": "l11"
+    },
+    {
+      "id": "12",
+      "label": "12",
+      "name": "línea 12 del Metro de Madrid",
+      "x": 85.0,
+      "y": 999.9,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "R",
+      "label": "R",
+      "name": "Ramal",
+      "x": 533.5,
+      "y": 603.6,
+      "floor": "f1",
+      "group": "lR"
+    }
+  ],
+  "links": [
+    {
+      "a": "1",
+      "b": "10",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "11",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "2",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "12",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "12",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "6",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "6",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "6",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "6",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "7",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "8",
+      "b": "9",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "l1",
+      "name": "Line 1",
+      "color": "#30A3DC"
+    },
+    {
+      "id": "l2",
+      "name": "Line 2",
+      "color": "#CD031D"
+    },
+    {
+      "id": "l3",
+      "name": "Line 3",
+      "color": "#FFE114"
+    },
+    {
+      "id": "l4",
+      "name": "Line 4",
+      "color": "#944248"
+    },
+    {
+      "id": "l5",
+      "name": "Line 5",
+      "color": "#96BF0D"
+    },
+    {
+      "id": "l6",
+      "name": "Line 6",
+      "color": "#A0A5A7"
+    },
+    {
+      "id": "l7",
+      "name": "Line 7",
+      "color": "#FAA64A"
+    },
+    {
+      "id": "l8",
+      "name": "Line 8",
+      "color": "#F27CA2"
+    },
+    {
+      "id": "l9",
+      "name": "Line 9",
+      "color": "#A93094"
+    },
+    {
+      "id": "l10",
+      "name": "Line 10",
+      "color": "#084594"
+    },
+    {
+      "id": "l11",
+      "name": "Line 11",
+      "color": "#008B43"
+    },
+    {
+      "id": "l12",
+      "name": "Line 12",
+      "color": "#A49A00"
+    },
+    {
+      "id": "lR",
+      "name": "Line R",
+      "color": "#0E4A97"
+    }
+  ],
+  "origins": [
+    "1",
+    "2",
+    "3"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.9,
+    "planVisible": true
+  }
+}

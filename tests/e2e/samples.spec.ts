@@ -22,8 +22,8 @@ test('sample library: in-tool panel, start from the graph or blank, attribution 
   await pg.getByRole('button', { name: /Browse all samples/ }).click();
   await expect(pg).toHaveURL(/#\/app/);
   await expect(panel).toBeVisible();
-  await expect(panel.locator('.chips [role=tab]')).toHaveText(['All', 'Canon buildings', 'Everyday dwellings', 'Territories']);
-  await expect(panel.locator('h3')).toHaveCount(3);
+  await expect(panel.locator('.chips [role=tab]')).toHaveText(['All', 'Canon buildings', 'Everyday dwellings', 'Transport networks', 'Territories']);
+  await expect(panel.locator('h3')).toHaveCount(4);
 
   // preview a sample: stats, thumbnail, attribution
   await row('casa-rio-frio').click();
@@ -117,4 +117,19 @@ test('large graphs say the drawing may be crowded, small ones do not', async ({ 
   page.on('dialog', (d) => d.accept());
   await expect(page.locator('.plan-pane .attr')).toContainText('Salmona');
   await expect(page.locator('[data-large]')).toHaveCount(0);
+});
+
+test('metro samples: stations carry their full names; lines start from the root station', async ({ page }) => {
+  const errs = trackErrors(page);
+  await page.goto(BASE + '#/app/sample/metro-madrid-stations');
+  await expect(page.locator('.plan-pane .attr')).toContainText('Wikidata');
+  await expect(page.locator('[data-large]')).toContainText('242 spaces');
+  await page.locator('.table-pane .drawer').click();
+  await expect(page.locator('tbody tr[data-row]')).toHaveCount(242);
+  await expect(page.locator('tbody .nm', { hasText: /^Sol$/ })).toHaveCount(1);
+  await expect(page.locator('.notes')).toContainText('Origin: SOL');
+  page.on('dialog', (d) => d.accept());
+  await page.goto(BASE + '#/app/sample/metro-madrid-lines');
+  await expect(page.locator('.notes')).toContainText('3 origins'); // lines 1, 2 and 3 meet at Sol
+  expect(errs).toEqual([]);
 });

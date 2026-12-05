@@ -50,6 +50,7 @@ CITIES = {
     },
     "madrid": {
         "title": "Madrid Metro", "network": "Q191987", "lang": "es", "root": "Sol", "root_id": "Q1766008",
+        "open_despite_closure_date": ["Q19950924"],  # Chamartín (a closure date from its 1998 rebuild)
         "lines": {"Q1826675": "1", "Q1826679": "2", "Q1826673": "3", "Q1826677": "4", "Q1568028": "5",
                   "Q514227": "6", "Q1826683": "7", "Q1475527": "8", "Q1759707": "9", "Q1760090": "10",
                   "Q608251": "11", "Q1558864": "12", "Q1496137": "R"},
@@ -72,8 +73,10 @@ CITIES = {
     },
 }
 
-# snapshots (data/metros/<city>.json), reviewed before pinning
-PINS: dict[str, str] = {}
+# snapshots (data/metros/<city>.json), reviewed before pinning; only pinned cities are built
+PINS: dict[str, str] = {
+    "madrid": "efb49800589598edf851cfd46773953e00746d33383fe28c5c04d6a5eeae0d70",
+}
 
 API = "https://www.wikidata.org/w/api.php"
 
@@ -194,7 +197,7 @@ def fetch(data: Path = DATA, cities=None) -> dict[str, str]:
 
 
 def check_inputs(data: Path = DATA) -> None:
-    for city in CITIES:
+    for city in PINS:
         p = data / f"{city}.json"
         if not p.is_file():
             raise SystemExit(f"missing {p}: run `python -m samples fetch metros`")
@@ -454,7 +457,7 @@ def build(data: Path = DATA) -> list[dict]:
     out = SAMPLES / CATEGORY
     out.mkdir(parents=True, exist_ok=True)
     records, notes = [], []
-    for city in CITIES:
+    for city in [c for c in CITIES if c in PINS]:  # only reviewed, pinned snapshots are built
         snap = json.loads((data / f"{city}.json").read_text("utf-8"))
         r, n = build_city(city, snap, out)
         records += r

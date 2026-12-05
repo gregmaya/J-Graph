@@ -16,6 +16,13 @@
       "description": "Ordinary flats, with the rooms and doors read from the plan."
     },
     {
+      "id": "transport",
+      "title": "Transport networks",
+      "kind": "spatial",
+      "color": "#3c8a4e",
+      "description": "Metro networks: stations as spaces (depth = stops), or lines as spaces (depth = changes)."
+    },
+    {
       "id": "territories",
       "title": "Territories",
       "kind": "spatial",
@@ -1857,6 +1864,90 @@
       },
       "bounds": null,
       "projection": null
+    },
+    {
+      "id": "metro-madrid-lines",
+      "title": "Madrid Metro: lines and changes",
+      "description": "The 13 lines as spaces, linked where they share a station; depth = number of changes from the lines at Sol (the origins). Each line sits at its station farthest from the centre, usually a terminus. A topological reading, like axial lines for streets.",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/"
+      },
+      "licence": "CC0-1.0",
+      "attribution": "Network: Wikidata (CC0), snapshot of 2026-12-05. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "transport/metro-madrid.png",
+          "width": 1400,
+          "height": 1208
+        }
+      ],
+      "bounds": {
+        "west": -3.8937704,
+        "south": 40.269304000000005,
+        "east": -3.4283296,
+        "north": 40.572896
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "transport/metro-madrid-lines.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "transport",
+        "metro",
+        "madrid",
+        "lines"
+      ],
+      "rootHint": null,
+      "category": "transport",
+      "project": "transport/metro-madrid-lines.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 45,
+        "floors": 1
+      }
+    },
+    {
+      "id": "metro-madrid-stations",
+      "title": "Madrid Metro: stations",
+      "description": "242 stations, linked to the next station along each line; depth = stops from Sol (SOL, the root). Coloured by line; the 41 interchanges in black. Labels are short codes; hover a space, or see the table, for the station's name.",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/"
+      },
+      "licence": "CC0-1.0",
+      "attribution": "Network: Wikidata (CC0), snapshot of 2026-12-05. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "transport/metro-madrid.png",
+          "width": 1400,
+          "height": 1208
+        }
+      ],
+      "bounds": {
+        "west": -3.8937704,
+        "south": 40.269304000000005,
+        "east": -3.4283296,
+        "north": 40.572896
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "transport/metro-madrid-stations.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "transport",
+        "metro",
+        "madrid",
+        "stations"
+      ],
+      "rootHint": null,
+      "category": "transport",
+      "project": "transport/metro-madrid-stations.jgraph.json",
+      "stats": {
+        "spaces": 242,
+        "links": 277,
+        "floors": 1
+      }
     },
     {
       "id": "spain-communities",
