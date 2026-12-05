@@ -1,0 +1,138 @@
+/**
+ * Every piece of interface text lives here, so a Spanish file can follow
+ * (es.ts with the same keys). Keep sentences short and plain.
+ */
+export const en = {
+  appTitle: 'J-Graph',
+  tagline: 'Access graphs and justified graphs for building plans',
+
+  // file menu
+  file: 'File',
+  newProject: 'New project',
+  openProject: 'Open project…',
+  saveProject: 'Save project (.jgraph.json)',
+  loadExample: 'Example: Casa Río Frío',
+  exports: 'Export',
+  exportPlanSvg: 'Plan view as SVG',
+  exportPlanPng: 'Plan view as PNG',
+  exportJgraphSvg: 'J-graph as SVG',
+  exportJgraphPng: 'J-graph as PNG',
+  exportTableCsv: 'Measures table (CSV)',
+  exportNodesCsv: 'Nodes (CSV)',
+  exportEdgesCsv: 'Links (CSV)',
+  exportJson: 'Graph for Python (.jgraph.json)',
+  confirmNew: 'Start a new project? The current one is kept only if you have saved it.',
+  openError: 'This file could not be opened as a J-Graph project.',
+  imageError: 'This image could not be read. Use PNG, JPEG or WebP.',
+  methods: 'Methods',
+  references: 'References',
+  back: 'Back to the tool',
+  projectName: 'Project name',
+
+  // editor
+  modeSelect: 'Select',
+  modeSelectHint: 'Select and move spaces (S). Shift-click to pick several. Drag the background to pan.',
+  modeAdd: 'Add space',
+  modeAddHint: 'Click on the plan to place a space (A).',
+  modeLink: 'Access link',
+  modeLinkHint: 'Drag from one space to another to link them (L). Or select two spaces and press L.',
+  modeVisual: 'Visual link',
+  modeVisualHint: 'Drag between two spaces that see each other (V). Or select two and press V.',
+  undo: 'Undo',
+  redo: 'Redo',
+  deleteSel: 'Delete',
+  fit: 'Fit',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  loadPlan: 'Load plan image…',
+  removePlan: 'Remove plan',
+  planOpacity: 'Plan opacity',
+  showPlan: 'Show plan',
+  planPrivate: 'The image stays on this computer. Nothing is uploaded.',
+  planView: 'Plan',
+  jgraphView: 'J-graph',
+  tableView: 'Table',
+  infoView: 'Summary',
+  emptyHint: 'Load a plan image and click to place spaces, or start from the example.',
+  editOnDesktop: 'Viewing only on small screens. Build graphs on a desktop.',
+
+  // inspector
+  space: 'Space',
+  label: 'Label',
+  group: 'Group',
+  noGroup: 'No group',
+  isExterior: 'Exterior',
+  isOrigin: 'Origin',
+  link: 'Link',
+  unlink: 'Unlink',
+  nothingSelected: 'Select a space in the plan, the J-graph or the table.',
+  nSelected: (n: number) => `${n} spaces selected`,
+  linkSelected: 'Link (L)',
+  visualSelected: 'Visual link (V)',
+  selectedLink: (a: string, b: string, kind: string) => `${kind === 'visual' ? 'Visual' : 'Access'} link ${a}–${b}`,
+
+  // J-graph
+  pickOrigins: 'Pick origins',
+  pickOriginsHint: 'Click spaces to add or remove them as origins.',
+  colourBy: 'Colour by',
+  colourGroup: 'Group',
+  colourIntegration: 'Integration',
+  colourDepth: 'Depth',
+  noOrigin: 'Choose an origin: mark a space as exterior, or use "Pick origins".',
+  defaultOrigin: 'Origin: the exterior (default).',
+  oneOrigin: (l: string) => `Origin: ${l}.`,
+  multiOrigin: (n: number) =>
+    `${n} origins. Depth is the distance to the nearest origin. This extends the classic J-graph, which has a single root.`,
+  disconnected: (n: number) =>
+    `The graph has ${n} separate parts. Measures are computed within each part; spaces that cannot be reached from the origins are greyed out.`,
+  depthAxis: 'depth',
+  unreachableRow: 'not reachable',
+  allVisual: 'All visual relations',
+  allVisualHint: 'Only the visual links, in the J-graph layout.',
+
+  // groups
+  groups: 'Groups',
+  addGroup: 'Add group',
+  newGroupName: (n: number) => `Group ${n}`,
+  removeGroup: 'Remove group',
+
+  // measures
+  measures: 'Measures',
+  colLabel: 'Space',
+  colGroup: 'Group',
+  colDepth: 'Depth',
+  colTD: 'TD',
+  colMD: 'MD',
+  colRA: 'RA',
+  colRRA: 'RRA',
+  colInt: 'Integration',
+  colType: 'Type',
+  colVis: 'Sees',
+  na: 'n/a',
+  exteriorRow: '(exterior)',
+  summary: 'Summary',
+  sumSpaces: 'Spaces',
+  sumLinks: 'Access links',
+  sumMaxDepth: 'Max depth from origins',
+  sumMeanMd: 'Mean MD',
+  sumMeanInt: 'Mean integration',
+  sumTypes: 'Types A / B / C / D',
+  sumExteriorNote: 'The exterior is not counted in summaries.',
+  allSpaces: 'All spaces',
+
+  // visual layer
+  visualLayer: 'Visual links',
+  experimental: 'Experimental',
+  visualOn: 'Show visual links layer',
+  countSelf: 'Count itself',
+  visualNote: 'Visual links never change the access measures or the layout.',
+  visRelations: 'Visual relations',
+  visAverage: 'Average per space',
+  visOutside: 'Spaces with a view outside',
+  visOutsideShare: 'Share with a view outside',
+
+  close: 'Close',
+};
+
+export type Strings = typeof en;
+export const t: Strings = en;

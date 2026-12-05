@@ -1,0 +1,663 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { store, type Mode } from './lib/state.svelte';
+  import { emptyProject, parseProject, serialiseProject, toCsv, ProjectError } from './lib/graph';
+  import { download, svgString, svgToPng, slug, readFile, imageSize } from './lib/exporting';
+  import { t } from './lib/strings';
+  import example from '../examples/casa-rio-frio.jgraph.json';
+  import PlanView from './components/PlanView.svelte';
+  import JGraphView from './components/JGraphView.svelte';
+  import Inspector from './components/Inspector.svelte';
+  import GroupsPanel from './components/GroupsPanel.svelte';
+  import MeasuresTable from './components/MeasuresTable.svelte';
+  import SummaryPanel from './components/SummaryPanel.svelte';
+  import VisualPanel from './components/VisualPanel.svelte';
+  import Legend from './components/Legend.svelte';
+  import Help from './components/Help.svelte';
+  import MethodsPage from './components/MethodsPage.svelte';
+  import ReferencesPanel from './components/ReferencesPanel.svelte';
+
+  let route = $state(location.hash.startsWith('#/methods') ? 'methods' : 'app');
+  let tab = $state<'plan' | 'jgraph' | 'table' | 'info'>('plan');
+  let showRefs = $state(false);
+  let ready = $state(false);
+  let planSvg = $state<SVGSVGElement>();
+  let jSvg = $state<SVGSVGElement>();
+  let planView = $state<PlanView>()!;
+  let jView = $state<JGraphView>()!;
+  let fileMenu = $state<HTMLDetailsElement>();
+  let exportMenu = $state<HTMLDetailsElement>();
+  let projectInput = $state<HTMLInputElement>()!;
+  let imageInput = $state<HTMLInputElement>()!;
+
+  const p = $derived(store.project);
+  const a = $derived(store.analysis);
+  const comps = $derived(a.components.length);
+
+  function loadExample() {
+    store.load(parseProject(JSON.stringify(example)));
+    closeMenus();
+  }
+
+  function onHash() {
+    const h = location.hash;
+    if (h.startsWith('#/example/') || h.startsWith('#example=')) {
+      loadExample();
+      history.replaceState(null, '', '#/');
+      route = 'app';
+      return;
+    }
+    route = h.startsWith('#/methods') ? 'methods' : 'app';
+    if (route === 'methods') window.scrollTo(0, 0);
+  }
+
+  onMount(() => {
+    const mq = window.matchMedia('(max-width: 760px)');
+    const setRO = () => {
+      store.readonly = mq.matches;
+      if (mq.matches) {
+        store.mode = 'select';
+      }
+    };
+    setRO();
+    mq.addEventListener('change', setRO);
+    store.restore().then(() => {
+      ready = true;
+      onHash();
+    });
+    window.addEventListener('hashchange', onHash);
+    return () => {
+      mq.removeEventListener('change', setRO);
+      window.removeEventListener('hashchange', onHash);
+    };
+  });
+
+  // autosave, debounced
+  let timer: ReturnType<typeof setTimeout>;
+  $effect(() => {
+    if (!ready) return;
+    $state.snapshot(store.project);
+    clearTimeout(timer);
+    timer = setTimeout(() => store.save(), 400);
+  });
+
+  function closeMenus() {
+    fileMenu?.removeAttribute('open');
+    exportMenu?.removeAttribute('open');
+  }
+
+  function newProject() {
+    closeMenus();
+    if (p.nodes.length && !confirm(t.confirmNew)) return;
+    store.load(emptyProject());
+  }
+
+  async function openProject(e: Event) {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    (e.target as HTMLInputElement).value = '';
+    if (!f) return;
+    try {
+      store.load(parseProject(await readFile(f, 'text')));
+    } catch (err) {
+      alert(t.openError + (err instanceof ProjectError ? ` (${err.message})` : ''));
+    }
+  }
+
+  async function loadPlan(e: Event) {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    (e.target as HTMLInputElement).value = '';
+    if (!f) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) {
+      alert(t.imageError);
+      return;
+    }
+    try {
+      const image = await readFile(f, 'dataURL');
+      const size = await imageSize(image);
+      store.edit((pp) => {
+        pp.plan = { image, ...size };
+        pp.settings.planVisible = true;
+        if (pp.name === 'Untitled') pp.name = f.name.replace(/\.[^.]+$/, '');
+      });
+    } catch {
+      alert(t.imageError);
+    }
+  }
+
+  const base = () => slug(p.name);
+  function save() {
+    download(`${base()}.jgraph.json`, serialiseProject($state.snapshot(p) as typeof p), 'application/json');
+    closeMenus();
+  }
+
+  async function exportSvg(which: 'plan' | 'jgraph', png = false) {
+    closeMenus();
+    const el = which === 'plan' ? planSvg : jSvg;
+    if (!el) return;
+    if (which === 'plan') planView.fit();
+    else jView.fit();
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    const s = svgString(el);
+    const name = `${base()}-${which}`;
+    if (png) download(`${name}.png`, await svgToPng(s.text, s.width, s.height));
+    else download(`${name}.svg`, s.text, 'image/svg+xml');
+  }
+
+  function exportTable() {
+    closeMenus();
+    const g = (id: string | null) => p.groups.find((x) => x.id === id)?.name ?? '';
+    const rows = p.nodes.map((n) => {
+      const m = a.nodes.get(n.id)!;
+      return [n.label, g(n.group), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0, m.depth, m.td, m.md, m.ra, m.rra, m.integration, m.type, store.visibility.count.get(n.id), store.visibility.viewOutside.get(n.id) ? 1 : 0];
+    });
+    download(`${base()}-measures.csv`, toCsv(['space', 'group', 'exterior', 'origin', 'depth', 'td', 'md', 'ra', 'rra', 'integration', 'type', 'visibility', 'view_outside'], rows), 'text/csv');
+  }
+  function exportNodes() {
+    closeMenus();
+    const g = (id: string | null) => p.groups.find((x) => x.id === id)?.name ?? '';
+    download(`${base()}-nodes.csv`, toCsv(['id', 'label', 'x', 'y', 'group', 'exterior', 'origin'], p.nodes.map((n) => [n.id, n.label, n.x, n.y, g(n.group), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0])), 'text/csv');
+  }
+  function exportEdges() {
+    closeMenus();
+    download(`${base()}-links.csv`, toCsv(['source', 'target', 'source_label', 'target_label', 'kind'], p.links.map((l) => [l.a, l.b, store.label(l.a), store.label(l.b), l.kind])), 'text/csv');
+  }
+  function exportJsonNoPlan() {
+    closeMenus();
+    const snap = $state.snapshot(p) as typeof p;
+    download(`${base()}.graph.jgraph.json`, serialiseProject({ ...snap, plan: null }), 'application/json');
+  }
+
+  function setMode(m: Mode) {
+    store.mode = m;
+    store.pickOrigins = false;
+  }
+
+  function onKey(e: KeyboardEvent) {
+    const el = e.target as HTMLElement;
+    const typing =
+      el.closest('textarea, select, [contenteditable]') ||
+      (el instanceof HTMLInputElement && !['checkbox', 'radio', 'range', 'color', 'button'].includes(el.type));
+    if (typing) return;
+    const mod = e.metaKey || e.ctrlKey;
+    if (mod && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      if (e.shiftKey) store.redo();
+      else store.undo();
+      return;
+    }
+    if (mod && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      store.redo();
+      return;
+    }
+    if (mod) return;
+    if (e.key === 'Escape') {
+      store.selected = [];
+      store.selectedLink = null;
+      store.pickOrigins = false;
+      return;
+    }
+    if (store.readonly) return;
+    switch (e.key.toLowerCase()) {
+      case 'delete':
+      case 'backspace':
+        e.preventDefault();
+        store.deleteSelection();
+        break;
+      case 's':
+        setMode('select');
+        break;
+      case 'a':
+        setMode('add');
+        break;
+      case 'l':
+        if (store.selected.length === 2) store.toggleLinkSelected('access');
+        else setMode('link');
+        break;
+      case 'v':
+        if (!p.settings.visualLayer) break;
+        if (store.selected.length === 2) store.toggleLinkSelected('visual');
+        else setMode('visual');
+        break;
+      case 'o':
+        if (store.selected.length === 1) store.toggleOrigin(store.selected[0]);
+        break;
+    }
+  }
+
+  const modeHint = $derived(
+    store.mode === 'add' ? t.modeAddHint : store.mode === 'link' ? t.modeLinkHint : store.mode === 'visual' ? t.modeVisualHint : t.modeSelectHint,
+  );
+  const originNote = $derived.by(() => {
+    if (!a.origins.length) return t.noOrigin;
+    if (a.usedDefaultOrigin) return t.defaultOrigin;
+    if (a.origins.length === 1) return t.oneOrigin(store.label(a.origins[0]));
+    return t.multiOrigin(a.origins.length);
+  });
+</script>
+
+<svelte:window onkeydown={onKey} />
+
+{#if route === 'methods'}
+  <MethodsPage />
+{:else}
+  <div class="app" data-tab={tab}>
+    <header class="top">
+      <h1><a href="#/">{t.appTitle}</a></h1>
+      <input class="pname" value={p.name} aria-label={t.projectName} disabled={store.readonly} onchange={(e) => { const v = (e.target as HTMLInputElement).value.trim() || 'Untitled'; store.edit((pp) => { pp.name = v; }); }} />
+      <nav>
+        <details bind:this={fileMenu} class="menu">
+          <summary>{t.file}</summary>
+          <div class="pop">
+            <button onclick={newProject}>{t.newProject}</button>
+            <button onclick={() => { closeMenus(); projectInput.click(); }}>{t.openProject}</button>
+            <button onclick={save}>{t.saveProject}</button>
+            <hr />
+            <button onclick={loadExample}>{t.loadExample}</button>
+          </div>
+        </details>
+        <details bind:this={exportMenu} class="menu">
+          <summary>{t.exports}</summary>
+          <div class="pop">
+            <button onclick={() => exportSvg('jgraph')}>{t.exportJgraphSvg}</button>
+            <button onclick={() => exportSvg('jgraph', true)}>{t.exportJgraphPng}</button>
+            <button onclick={() => exportSvg('plan')}>{t.exportPlanSvg}</button>
+            <button onclick={() => exportSvg('plan', true)}>{t.exportPlanPng}</button>
+            <hr />
+            <button onclick={exportTable}>{t.exportTableCsv}</button>
+            <button onclick={exportNodes}>{t.exportNodesCsv}</button>
+            <button onclick={exportEdges}>{t.exportEdgesCsv}</button>
+            <button onclick={exportJsonNoPlan}>{t.exportJson}</button>
+          </div>
+        </details>
+        <a href="#/methods">{t.methods}</a>
+        <button class="link" onclick={() => (showRefs = !showRefs)}>{t.references}</button>
+      </nav>
+      <input bind:this={projectInput} type="file" accept=".json,application/json" hidden onchange={openProject} />
+      <input bind:this={imageInput} type="file" accept="image/png,image/jpeg,image/webp" hidden onchange={loadPlan} />
+    </header>
+
+    {#if !store.readonly}
+      <div class="toolbar" role="toolbar">
+        <div class="seg">
+          <button class:on={store.mode === 'select' && !store.pickOrigins} onclick={() => setMode('select')} title="S">{t.modeSelect}</button>
+          <button class:on={store.mode === 'add' && !store.pickOrigins} onclick={() => setMode('add')} title="A">{t.modeAdd}</button>
+          <button class:on={store.mode === 'link' && !store.pickOrigins} onclick={() => setMode('link')} title="L">{t.modeLink}</button>
+          {#if p.settings.visualLayer}
+            <button class:on={store.mode === 'visual' && !store.pickOrigins} class="vis" onclick={() => setMode('visual')} title="V">{t.modeVisual}</button>
+          {/if}
+        </div>
+        <div class="seg">
+          <button onclick={() => store.undo()} disabled={!store.canUndo} title="Ctrl/⌘ Z">{t.undo}</button>
+          <button onclick={() => store.redo()} disabled={!store.canRedo} title="Ctrl/⌘ Shift Z">{t.redo}</button>
+          <button onclick={() => store.deleteSelection()} disabled={!store.selected.length && !store.selectedLink} title="Delete">{t.deleteSel}</button>
+        </div>
+        <div class="seg plan">
+          <button onclick={() => imageInput.click()} title={t.planPrivate}>{t.loadPlan}</button>
+          {#if p.plan}
+            <label><input type="checkbox" checked={p.settings.planVisible} onchange={(e) => store.edit((pp) => { pp.settings.planVisible = (e.target as HTMLInputElement).checked; })} /> {t.showPlan}</label>
+            <label>{t.planOpacity} <input type="range" min="0.05" max="1" step="0.05" value={p.settings.planOpacity} oninput={(e) => (store.project.settings.planOpacity = +(e.target as HTMLInputElement).value)} /></label>
+            <button onclick={() => store.edit((pp) => { pp.plan = null; })}>{t.removePlan}</button>
+          {/if}
+        </div>
+        <span class="hint">{modeHint}</span>
+      </div>
+    {:else}
+      <p class="ro-note">{t.editOnDesktop}</p>
+    {/if}
+
+    <nav class="tabs" aria-label="Views">
+      <button class:on={tab === 'plan'} onclick={() => (tab = 'plan')}>{t.planView}</button>
+      <button class:on={tab === 'jgraph'} onclick={() => (tab = 'jgraph')}>{t.jgraphView}</button>
+      <button class:on={tab === 'table'} onclick={() => (tab = 'table')}>{t.tableView}</button>
+      <button class:on={tab === 'info'} onclick={() => (tab = 'info')}>{t.infoView}</button>
+    </nav>
+
+    <main class="grid">
+      <section class="pane plan-pane">
+        <div class="pane-hd">
+          <h2>{t.planView}</h2>
+          <div class="ctl">
+            <button onclick={() => planView.zoom(0.8)} aria-label={t.zoomIn}>+</button>
+            <button onclick={() => planView.zoom(1.25)} aria-label={t.zoomOut}>−</button>
+            <button onclick={() => planView.fit()}>{t.fit}</button>
+          </div>
+        </div>
+        <div class="canvas">
+          <PlanView bind:this={planView} bind:svgEl={planSvg} />
+          {#if !p.nodes.length && !p.plan}
+            <div class="empty">
+              <p>{t.emptyHint}</p>
+              <p>
+                {#if !store.readonly}<button onclick={() => imageInput.click()}>{t.loadPlan}</button>{/if}
+                <button onclick={loadExample}>{t.loadExample}</button>
+              </p>
+              <p class="muted small">{t.planPrivate}</p>
+            </div>
+          {/if}
+        </div>
+      </section>
+
+      <section class="pane j-pane">
+        <div class="pane-hd">
+          <h2>{t.jgraphView}<Help topic="jgraph" /></h2>
+          <div class="ctl">
+            <button class:on={store.pickOrigins} onclick={() => (store.pickOrigins = !store.pickOrigins)} title={t.pickOriginsHint}>{t.pickOrigins}</button>
+            <Help topic="origins" />
+            <label>{t.colourBy}
+              <select value={p.settings.colourBy} onchange={(e) => store.edit((pp) => { pp.settings.colourBy = (e.target as HTMLSelectElement).value as typeof pp.settings.colourBy; })}>
+                <option value="group">{t.colourGroup}</option>
+                <option value="integration">{t.colourIntegration}</option>
+                <option value="depth">{t.colourDepth}</option>
+              </select>
+            </label>
+            <button onclick={() => jView.zoom(0.8)} aria-label={t.zoomIn}>+</button>
+            <button onclick={() => jView.zoom(1.25)} aria-label={t.zoomOut}>−</button>
+            <button onclick={() => jView.fit()}>{t.fit}</button>
+          </div>
+        </div>
+        <div class="notes">
+          <span class:warn={!a.origins.length} class:ext={a.origins.length > 1}>{originNote}</span>
+          {#if comps > 1}<span class="warn">{t.disconnected(comps)}</span>{/if}
+          {#if store.pickOrigins}<span class="pick">{t.pickOriginsHint}</span>{/if}
+          <Legend />
+        </div>
+        <div class="canvas">
+          <JGraphView bind:this={jView} bind:svgEl={jSvg} />
+        </div>
+      </section>
+
+      <section class="pane table-pane">
+        <div class="pane-hd"><h2>{t.measures}</h2></div>
+        <div class="table-wrap"><MeasuresTable /></div>
+      </section>
+
+      <aside class="side">
+        <Inspector />
+        <SummaryPanel />
+        <GroupsPanel />
+        <VisualPanel />
+      </aside>
+    </main>
+  </div>
+  {#if showRefs}<ReferencesPanel onclose={() => (showRefs = false)} />{/if}
+{/if}
+
+<style>
+  .app {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 14px;
+    border-bottom: 1px solid #111;
+  }
+  h1 {
+    margin: 0;
+    font: 18px var(--mono);
+    letter-spacing: 0.02em;
+  }
+  h1 a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .pname {
+    border: 0;
+    border-bottom: 1px dashed #bbb;
+    font: 14px var(--mono);
+    min-width: 0;
+    flex: 1;
+    max-width: 360px;
+    background: transparent;
+  }
+  .top nav {
+    margin-left: auto;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 13px;
+  }
+  .menu {
+    position: relative;
+  }
+  .menu summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu summary::after {
+    content: ' ▾';
+    font-size: 10px;
+  }
+  .pop {
+    position: absolute;
+    right: 0;
+    top: 22px;
+    z-index: 30;
+    background: #fff;
+    border: 1px solid #111;
+    display: flex;
+    flex-direction: column;
+    min-width: 230px;
+    padding: 4px 0;
+    box-shadow: 3px 3px 0 #0001;
+  }
+  .pop button {
+    border: 0;
+    background: none;
+    text-align: left;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .pop button:hover {
+    background: #fdf1e6;
+  }
+  .pop hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 4px 0;
+  }
+  .link {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 14px;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .seg {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .seg label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .hint {
+    color: #777;
+    font-size: 12px;
+    flex: 1;
+    min-width: 200px;
+  }
+  .ro-note {
+    margin: 0;
+    padding: 4px 14px;
+    font-size: 12px;
+    color: #777;
+    border-bottom: 1px solid #eee;
+  }
+  .grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 310px;
+    grid-template-rows: 1fr minmax(160px, 32%);
+    grid-template-areas: 'plan j side' 'table table side';
+  }
+  .pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    border-right: 1px solid #ddd;
+  }
+  .plan-pane {
+    grid-area: plan;
+  }
+  .j-pane {
+    grid-area: j;
+  }
+  .table-pane {
+    grid-area: table;
+    border-top: 1px solid #ddd;
+  }
+  .side {
+    grid-area: side;
+    overflow: auto;
+    border-left: 1px solid #111;
+    padding: 0 12px 20px;
+  }
+  .pane-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pane-hd h2 {
+    margin: 0;
+  }
+  .ctl {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .ctl label {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 0 10px 4px;
+    font-size: 12px;
+    color: #444;
+    align-items: center;
+  }
+  .notes .warn {
+    color: #a23b00;
+  }
+  .notes .ext {
+    color: #111;
+    border-left: 2px solid var(--accent);
+    padding-left: 6px;
+  }
+  .notes .pick {
+    color: var(--accent);
+  }
+  .canvas {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+  .table-wrap {
+    flex: 1;
+    min-height: 0;
+  }
+  .empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    pointer-events: none;
+    font-size: 14px;
+  }
+  .empty button {
+    pointer-events: auto;
+  }
+  .tabs {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .top {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pname {
+      order: 3;
+      flex-basis: 100%;
+      max-width: none;
+    }
+    .top nav {
+      gap: 10px;
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #111;
+    }
+    .tabs button {
+      flex: 1;
+      border: 0;
+      background: none;
+      padding: 8px 0;
+      font-size: 13px;
+      border-bottom: 2px solid transparent;
+    }
+    .tabs button.on,
+    .tabs button.on:hover {
+      background: none;
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+    .grid {
+      display: block;
+      position: relative;
+    }
+    .pane,
+    .side {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border: 0;
+    }
+    .app[data-tab='plan'] .plan-pane,
+    .app[data-tab='jgraph'] .j-pane,
+    .app[data-tab='table'] .table-pane {
+      display: flex;
+    }
+    .app[data-tab='info'] .side {
+      display: block;
+    }
+  }
+</style>

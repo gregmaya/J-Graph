@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { analyse, parseProject, summaries, visibility } from '../src/lib/graph';
 
-const dir = join(__dirname, '..', 'fixtures');
-const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+const dir = join(import.meta.dirname, '..', 'fixtures');
+const files: string[] = readdirSync(dir).filter((f: string) => f.endsWith('.json'));
 
 const close = (actual: number | null, expected: number | string | null) => {
   if (expected === null) return expect(actual).toBeNull();
@@ -13,7 +13,7 @@ const close = (actual: number | null, expected: number | string | null) => {
   expect(actual!).toBeCloseTo(expected as number, 5);
 };
 
-describe.each(files)('fixture %s', (file) => {
+describe.each(files)('fixture %s', (file: string) => {
   const fx = JSON.parse(readFileSync(join(dir, file), 'utf8'));
   const p = parseProject(JSON.stringify(fx.project));
   const a = analyse(p);

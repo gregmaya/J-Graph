@@ -1,0 +1,76 @@
+:root {
+  --accent: #e07a1f;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #111;
+  background: #fff;
+  font-family: var(--sans);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: #111;
+}
+button,
+select,
+input {
+  font: inherit;
+  font-size: 12.5px;
+  color: #111;
+}
+button {
+  border: 1px solid #111;
+  background: #fff;
+  padding: 3px 9px;
+  cursor: pointer;
+  border-radius: 0;
+}
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button.on {
+  background: #111;
+  color: #fff;
+}
+button.on:hover {
+  color: #fff;
+  background: var(--accent);
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+select,
+input:not([type]),
+input[type='text'] {
+  border: 1px solid #bbb;
+  padding: 2px 4px;
+  background: #fff;
+  border-radius: 0;
+}
+h2 {
+  font-family: var(--mono);
+  font-weight: normal;
+  font-size: 13px;
+  color: var(--accent);
+  margin: 14px 0 6px;
+}
+.panel {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+.muted {
+  color: #777;
+}
+.small {
+  font-size: 11.5px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

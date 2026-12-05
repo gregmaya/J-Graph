@@ -24,7 +24,7 @@ export function jLayout(adj: Adj, depth: Map<string, number | null>, sweeps = 8)
   const order = new Map<string, number>();
   const byDepth = [...depth.entries()].filter(([, d]) => d !== null) as [string, number][];
   const row0 = byDepth.filter(([, d]) => d === 0).map(([id]) => id);
-  rows[0] = row0;
+  if (maxD >= 0) rows[0] = row0;
   row0.forEach((id, i) => order.set(id, i));
   for (let d = 1; d <= maxD; d++) {
     const ids = byDepth.filter(([, dd]) => dd === d).map(([id]) => id);

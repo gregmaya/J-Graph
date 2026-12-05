@@ -1,0 +1,298 @@
+{
+  "format": 1,
+  "name": "Casa Río Frío (Rogelio Salmona)",
+  "plan": null,
+  "nodes": [
+    {
+      "id": "M",
+      "label": "M",
+      "x": 920,
+      "y": 620,
+      "group": null
+    },
+    {
+      "id": "L",
+      "label": "L",
+      "x": 838,
+      "y": 568,
+      "group": null
+    },
+    {
+      "id": "K",
+      "label": "K",
+      "x": 729,
+      "y": 499,
+      "group": null
+    },
+    {
+      "id": "Q",
+      "label": "Q",
+      "x": 587,
+      "y": 414,
+      "group": null
+    },
+    {
+      "id": "O",
+      "label": "O",
+      "x": 493,
+      "y": 464,
+      "group": null
+    },
+    {
+      "id": "P",
+      "label": "P",
+      "x": 619,
+      "y": 467,
+      "group": null
+    },
+    {
+      "id": "N",
+      "label": "N",
+      "x": 741,
+      "y": 418,
+      "group": null
+    },
+    {
+      "id": "C",
+      "label": "C",
+      "x": 432,
+      "y": 299,
+      "group": null
+    },
+    {
+      "id": "E",
+      "label": "E",
+      "x": 374,
+      "y": 350,
+      "group": null
+    },
+    {
+      "id": "T",
+      "label": "T",
+      "x": 576,
+      "y": 80,
+      "group": null
+    },
+    {
+      "id": "R",
+      "label": "R",
+      "x": 534,
+      "y": 147,
+      "group": null
+    },
+    {
+      "id": "S",
+      "label": "S",
+      "x": 681,
+      "y": 110,
+      "group": null
+    },
+    {
+      "id": "J",
+      "label": "J",
+      "x": 356,
+      "y": 252,
+      "group": null
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "x": 464,
+      "y": 215,
+      "group": null
+    },
+    {
+      "id": "F",
+      "label": "F",
+      "x": 230,
+      "y": 264,
+      "group": null
+    },
+    {
+      "id": "A",
+      "label": "A",
+      "x": 374,
+      "y": 156,
+      "group": null
+    },
+    {
+      "id": "D",
+      "label": "D",
+      "x": 368,
+      "y": 204,
+      "group": null
+    },
+    {
+      "id": "G",
+      "label": "G",
+      "x": 80,
+      "y": 240,
+      "group": null
+    },
+    {
+      "id": "H",
+      "label": "H",
+      "x": 183,
+      "y": 193,
+      "group": null
+    },
+    {
+      "id": "I",
+      "label": "I",
+      "x": 129,
+      "y": 211,
+      "group": null
+    },
+    {
+      "id": "X",
+      "label": "X",
+      "x": 243,
+      "y": 169,
+      "group": null,
+      "exterior": true
+    }
+  ],
+  "links": [
+    {
+      "a": "M",
+      "b": "L",
+      "kind": "access"
+    },
+    {
+      "a": "L",
+      "b": "K",
+      "kind": "access"
+    },
+    {
+      "a": "K",
+      "b": "Q",
+      "kind": "access"
+    },
+    {
+      "a": "O",
+      "b": "Q",
+      "kind": "access"
+    },
+    {
+      "a": "Q",
+      "b": "P",
+      "kind": "access"
+    },
+    {
+      "a": "N",
+      "b": "Q",
+      "kind": "access"
+    },
+    {
+      "a": "Q",
+      "b": "C",
+      "kind": "access"
+    },
+    {
+      "a": "C",
+      "b": "E",
+      "kind": "access"
+    },
+    {
+      "a": "T",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "S",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "J",
+      "b": "B",
+      "kind": "access"
+    },
+    {
+      "a": "J",
+      "b": "F",
+      "kind": "access"
+    },
+    {
+      "a": "B",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "B",
+      "b": "C",
+      "kind": "access"
+    },
+    {
+      "a": "B",
+      "b": "A",
+      "kind": "access"
+    },
+    {
+      "a": "R",
+      "b": "D",
+      "kind": "access"
+    },
+    {
+      "a": "C",
+      "b": "D",
+      "kind": "access"
+    },
+    {
+      "a": "C",
+      "b": "F",
+      "kind": "access"
+    },
+    {
+      "a": "G",
+      "b": "H",
+      "kind": "access"
+    },
+    {
+      "a": "G",
+      "b": "F",
+      "kind": "access"
+    },
+    {
+      "a": "F",
+      "b": "I",
+      "kind": "access"
+    },
+    {
+      "a": "A",
+      "b": "X",
+      "kind": "access"
+    },
+    {
+      "a": "D",
+      "b": "H",
+      "kind": "access"
+    },
+    {
+      "a": "D",
+      "b": "X",
+      "kind": "access"
+    },
+    {
+      "a": "H",
+      "b": "X",
+      "kind": "access"
+    },
+    {
+      "a": "I",
+      "b": "X",
+      "kind": "access"
+    }
+  ],
+  "groups": [],
+  "origins": [
+    "X"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "integration",
+    "planOpacity": 0.45,
+    "planVisible": true
+  }
+}
