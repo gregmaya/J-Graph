@@ -21,7 +21,7 @@ test('sample library: gallery, start from the graph or blank, attribution everyw
   await expect(pg.locator('tbody tr[data-row]')).toHaveCount(0); // drawer closed
   await pg.locator('.table-pane .drawer').click();
   await expect(pg.locator('tbody tr[data-row]')).toHaveCount(21);
-  await expect(pg.locator('.plan-pane .attr')).toContainText('Plans from Greg Maya');
+  await expect(pg.locator('.plan-pane .attr')).toContainText('Fundación Rogelio Salmona');
   ok((await pg.locator('.bar [role=tab]').count()) === 2, 'scenarios come with the graph');
 
   // exports carry the attribution
@@ -30,8 +30,8 @@ test('sample library: gallery, start from the graph or blank, attribution everyw
     const [d] = await Promise.all([pg.waitForEvent('download'), pg.getByRole('button', { name, exact: true }).click()]);
     return fs.readFileSync((await d.path())!, 'utf8');
   };
-  ok((await grab('J-graph as SVG')).includes('Plans from Greg Maya'), 'J-graph SVG footer');
-  ok((await grab('All floors, one sheet (SVG)')).includes('Plans from Greg Maya'), 'sheet footer');
+  ok((await grab('J-graph as SVG')).includes('Fundación Rogelio Salmona'), 'J-graph SVG footer');
+  ok((await grab('All floors, one sheet (SVG)')).includes('Fundación Rogelio Salmona'), 'sheet footer');
   const csv = await grab('Measures table (CSV)');
   ok(csv.startsWith('# Source: Casa en Río Frío') && csv.split('\r\n')[1].startsWith('space,'), 'CSV source line, then the header');
   await pg.locator('header summary:has-text("File")').click();
@@ -48,7 +48,7 @@ test('sample library: gallery, start from the graph or blank, attribution everyw
   ok((await pg.locator('.floors [role=tab]').count()) === 2, 'blank start keeps both floors');
   ok(await pg.locator('svg[aria-label="Plan view"] image').count() === 1, 'and the plan image');
   ok((await pg.locator('.bar [role=tab]').count()) === 1, 'and no scenarios');
-  await expect(pg.locator('.plan-pane .attr')).toContainText('Plans from Greg Maya');
+  await expect(pg.locator('.plan-pane .attr')).toContainText('Fundación Rogelio Salmona');
 
   // a new project drops the attribution
   await pg.locator('header summary:has-text("File")').click();

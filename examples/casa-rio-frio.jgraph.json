@@ -958,5 +958,13 @@
       ]
     }
   ],
-  "activeScenario": "base"
+  "activeScenario": "base",
+  "attribution": {
+    "text": "Casa en Río Frío, Rogelio Salmona (2000). Plans: Fundación Rogelio Salmona.",
+    "licence": "LicenseRef-fundacion-rogelio-salmona",
+    "source": {
+      "name": "Fundación Rogelio Salmona"
+    },
+    "title": "Casa Río Frío, Rogelio Salmona (2000)"
+  }
 }

@@ -240,7 +240,7 @@ export const en = {
   creditsTitle: 'Credits',
   credits: [
     ['Concept, method and design', 'Greg Maya'],
-    ['Example', 'Casa en Río Frío, Rogelio Salmona (2000). Plans from Greg Maya’s 2019 workshop material.'],
+    ['Example', 'Casa en Río Frío, Rogelio Salmona (2000). Plans: Fundación Rogelio Salmona.'],
     ['Licence', 'MIT. Source code, Python companion and notebook on GitHub.'],
   ] as [string, string][],
   portfolio: 'Greg Maya’s portfolio',

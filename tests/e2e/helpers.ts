@@ -14,3 +14,6 @@ export function trackErrors(pg: Page): string[] {
   pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   return errs;
 }
+
+/** CSV text without its leading "# Source: …" comment line(s), as pandas reads it with comment="#". */
+export const csvBody = (csv: string) => csv.split('\r\n').filter((l) => !l.startsWith('#')).join('\r\n');

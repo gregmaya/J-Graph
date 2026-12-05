@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, ok } from './helpers';
+import { BASE, csvBody, ok } from './helpers';
 
 test('groups for several spaces, scenarios and their comparison', async ({ browser }) => {
   const out = test.info().outputDir + '/';
@@ -92,7 +92,7 @@ test('groups for several spaces, scenarios and their comparison', async ({ brows
   await pg.screenshot({ path: out + '09-compare.png' });
   await pg.locator('.cmp summary:has-text("Export")').click();
   const [d] = await Promise.all([pg.waitForEvent('download'), pg.getByRole('button', { name: 'Changes per space (CSV)' }).click()]);
-  const csv = fs.readFileSync(await d.path(), 'utf8');
+  const csv = csvBody(fs.readFileSync(await d.path(), 'utf8'));
   ok(csv.startsWith('space,change,exterior,type_a') && csv.split('\r\n').length === 24, 'comparison CSV');
 
   // save and reopen keeps scenarios

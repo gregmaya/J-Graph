@@ -29,7 +29,7 @@ Details: [`docs/samples.md`](../../samples.md), [`docs/samples.schema.json`](../
 
 ## Still open (for Greg)
 
-1. **Licence for the Casa Río Frío plans.** The sample uses a placeholder id, `LicenseRef-courtesy-greg-maya`, with the attribution "Casa en Río Frío, Rogelio Salmona (2000). Plans from Greg Maya's 2019 workshop material." Greg to confirm the wording and terms.
+1. ~~Licence for the Casa Río Frío plans~~ — settled: credited to the Fundación Rogelio Salmona (`LicenseRef-fundacion-rogelio-salmona`), in the sample, the main example and the home page.
 2. **ResPlan's data file is a Python "pickle".** Opening a pickle can run any code its author put in it, so it's like running a program downloaded from the internet, and this environment's safety check stopped me from opening it. When we get to ResPlan, Greg chooses:
    - (a) let it be opened here, in a throwaway folder, only the exact file we checked (its SHA-256 starts `f718de88…`);
    - (b) run the conversion on his own computer;

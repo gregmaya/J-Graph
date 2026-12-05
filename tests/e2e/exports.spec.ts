@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, ok } from './helpers';
+import { BASE, csvBody, ok } from './helpers';
 
 test('every export: sheets, PNGs and CSVs', async ({ browser }) => {
   const out = test.info().outputDir + '/';
@@ -29,7 +29,7 @@ test('every export: sheets, PNGs and CSVs', async ({ browser }) => {
   const pngAll = await grab(M, 'All floors, one sheet (PNG)');
   ok(fs.readFileSync(pngAll).slice(1, 4).toString() === 'PNG' && fs.statSync(pngAll).size > 50000, 'all-floors PNG ' + fs.statSync(pngAll).size);
   const sum = fs.readFileSync(await grab(M, 'Summary: all, groups, floors (CSV)'), 'utf8');
-  ok(sum.split('\r\n')[0] === 'measure,all spaces,group: patios,group: terraces,group: private,group: public (indoor),floor: Upper level,floor: Main level', 'summary CSV columns');
+  ok(sum.startsWith('# Source: Casa en Río Frío') && csvBody(sum).split('\r\n')[0] === 'measure,all spaces,group: patios,group: terraces,group: private,group: public (indoor),floor: Upper level,floor: Main level', 'summary CSV columns');
   ok(sum.includes('mean_md,3.085'), 'summary CSV values');
   // comparison
   await pg.getByRole('button', { name: 'Compare', exact: true }).click();
@@ -43,9 +43,9 @@ test('every export: sheets, PNGs and CSVs', async ({ browser }) => {
   ok(await pg.locator('.cmp .drawer').getAttribute('aria-expanded') === 'false', 'drawer state restored after export');
   await grab(C, 'Plan with changes, all floors (PNG)');
   const cs = fs.readFileSync(await grab(C, 'Summary A, B and B − A (CSV)'), 'utf8');
-  ok(cs.startsWith('measure,a: Base,b: no exterior,b_minus_a,size_independent') && cs.includes('meanIntegration'), 'comparison summary CSV');
+  ok(csvBody(cs).startsWith('measure,a: Base,b: no exterior,b_minus_a,size_independent') && cs.includes('meanIntegration'), 'comparison summary CSV');
   const ct = fs.readFileSync(await grab(C, 'Changes per space (CSV)'), 'utf8');
-  ok(ct.startsWith('space,change'), 'changes per space CSV');
+  ok(csvBody(ct).startsWith('space,change'), 'changes per space CSV');
   expect(errs).toEqual([]);
   
 });

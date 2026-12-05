@@ -16,10 +16,10 @@ CASA_RIO_FRIO = {
     "id": "casa-rio-frio",
     "title": "Casa Río Frío, Rogelio Salmona (2000)",
     "description": "Cota, Colombia. Two levels and two scenarios: the house as built, and without its exterior.",
-    "source": {"name": "Greg Maya, J-graph workshop (2019)", "url": "https://gregmaya.github.io/portfolio/"},
-    # placeholder until Greg confirms the terms for the plan drawings
-    "licence": "LicenseRef-courtesy-greg-maya",
-    "attribution": "Casa en Río Frío, Rogelio Salmona (2000). Plans from Greg Maya’s 2019 workshop material.",
+    # the plan drawings are credited to the Salmona Foundation
+    "source": {"name": "Fundación Rogelio Salmona"},
+    "licence": "LicenseRef-fundacion-rogelio-salmona",
+    "attribution": "Casa en Río Frío, Rogelio Salmona (2000). Plans: Fundación Rogelio Salmona.",
     "level": "intermediate",
     "tags": ["house", "two floors", "scenarios"],
     "rootHint": None,
