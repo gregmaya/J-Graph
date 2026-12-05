@@ -11,12 +11,14 @@
     onnew,
     onopen,
     oncontinue,
+    onsamples,
   }: {
     saved: { name: string; spaces: number } | null;
     onexample: () => void;
     onnew: () => void;
     onopen: () => void;
     oncontinue: () => void;
+    onsamples: () => void;
   } = $props();
 
   const REPO = 'https://github.com/gregmaya/J-Graph';
@@ -58,6 +60,10 @@
         <button class="choice" onclick={onnew}>
           <span class="c-title">{t.startNew}</span>
           <span class="c-note">{t.startNewNote}</span>
+        </button>
+        <button class="choice" onclick={onsamples}>
+          <span class="c-title">{t.startSample}</span>
+          <span class="c-note">{t.startSampleNote}</span>
         </button>
         <button class="link" onclick={onopen}>{t.openFile}</button>
       </div>

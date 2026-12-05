@@ -185,6 +185,28 @@ export const en = {
   colourFloor: 'Floor',
   floorsNote: 'Floors don’t change the graph: a stair or lift is an access link between spaces on different floors.',
 
+  // sample library
+  samples: 'Samples',
+  loadSampleMenu: 'Load a sample…',
+  startSample: 'Start from a sample',
+  startSampleNote: 'Plans to practise on, with or without a graph',
+  samplesTitle: 'Sample library',
+  samplesLead:
+    'Plans to practise on. Where a sample comes with a graph, it is one reading of the plan, there to save time: start from it, or start blank and draw your own.',
+  allCategories: 'All',
+  withGraph: 'graph included',
+  drawYourself: 'draw it yourself',
+  startFromGraph: 'Start from the graph',
+  startBlank: 'Start blank',
+  sampleStats: (s: number, l: number, f: number) =>
+    `${s} spaces · ${l} links${f > 1 ? ` · ${f} floors` : ''}`,
+  samplesLoading: 'Loading the library…',
+  samplesError: 'The sample library could not be loaded.',
+  sampleLoadError: 'This sample could not be loaded.',
+  confirmReplace: 'Replace the current project with this sample? The current one is kept only if you have saved it.',
+  planCredit: 'Plan',
+  sourceLink: 'source',
+
   // embed
   openFull: 'Open in J-Graph',
 

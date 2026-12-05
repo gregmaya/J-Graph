@@ -1,3 +1,5 @@
+import type { Attribution } from './graph';
+
 /** Downloads and figure export. Everything happens in the browser. */
 export function download(name: string, data: Blob | string, type = 'text/plain') {
   const blob = typeof data === 'string' ? new Blob([data], { type }) : data;
@@ -164,7 +166,7 @@ function legendSvg(legend: Legend, x: number, y: number): { svg: string; height:
  */
 export function composeSheet(
   parts: SheetPart[],
-  opts: { title: string; subtitle?: string; legends?: Legend[]; panelHeight?: number },
+  opts: { title: string; subtitle?: string; legends?: Legend[]; panelHeight?: number; footer?: string },
 ): { text: string; width: number; height: number } {
   const pad = 24;
   const gap = 28;
@@ -196,10 +198,47 @@ export function composeSheet(
     body += l.svg;
     y += l.height;
   }
+  if (opts.footer) {
+    body += `<text x="${pad}" y="${y + 12}" font-family="${FONT}" font-size="11" fill="#555">${esc(opts.footer)}</text>`;
+    y += 20;
+  }
   const height = Math.round(y + pad - 10);
   const text =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
+    (opts.footer ? `<metadata>${esc(opts.footer)}</metadata>` : '') +
     `<rect width="${width}" height="${height}" fill="#fff"/>${body}</svg>`;
   return { text, width, height };
+}
+
+// --- attribution in exports ------------------------------------------------------------
+
+
+/** One line for figures and CSVs: "Plan: … (CC-BY-4.0) https://…". */
+export function attributionLine(a: Attribution | undefined): string {
+  if (!a) return '';
+  const lic = a.licence && !a.text.includes(a.licence) ? ` (${a.licence})` : '';
+  return `${a.text}${lic}${a.source?.url ? ` ${a.source.url}` : ''}`;
+}
+
+/** CSV with a first comment line naming the source (read with comment="#" in pandas or R). */
+export function csvWithSource(csv: string, a: Attribution | undefined): string {
+  const line = attributionLine(a);
+  return line ? `# Source: ${line.replace(/[\r\n]+/g, ' ')}\r\n${csv}` : csv;
+}
+
+/** A figure with a footer line below it (and the text in <metadata>), for single exports. */
+export function withFooter(svg: { text: string; width: number; height: number }, footer: string) {
+  if (!footer) return svg;
+  const pad = Math.max(8, Math.round(svg.width / 80));
+  const fs = Math.max(9, Math.round(svg.width / 70));
+  const h = svg.height + fs + pad * 2;
+  const inner = svg.text.replace(/^<\?xml[^>]*>\s*/, '');
+  const text =
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${svg.width}" height="${h}" viewBox="0 0 ${svg.width} ${h}">` +
+    `<metadata>${esc(footer)}</metadata><rect width="${svg.width}" height="${h}" fill="#fff"/>` +
+    inner +
+    `<text x="${pad}" y="${svg.height + pad + fs * 0.8}" font-family="${FONT}" font-size="${fs}" fill="#555">${esc(footer)}</text></svg>`;
+  return { text, width: svg.width, height: h };
 }

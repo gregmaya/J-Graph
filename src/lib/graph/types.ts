@@ -25,6 +25,17 @@ export interface Group {
   color: string;
 }
 
+export interface Attribution {
+  /** The line shown to people, e.g. "ResPlan (Agour et al.), CC BY 4.0". */
+  text: string;
+  /** SPDX-style licence id, e.g. CC-BY-4.0. */
+  licence?: string;
+  source?: { name: string; url?: string };
+  /** Id of the sample in the library, if the project started from one. */
+  sample?: string;
+  title?: string;
+}
+
 /** An image loaded once and shared by any number of floors. */
 export interface PlanImage {
   id: string;
@@ -95,6 +106,8 @@ export interface Project {
   /** Optional. All scenarios; the entry for `activeScenario` mirrors the top-level graph. */
   scenarios?: Scenario[];
   activeScenario?: string;
+  /** Where the plan (and any provided graph) came from; shown under the plan and in every export. */
+  attribution?: Attribution;
 }
 
 export const DEFAULT_SETTINGS: Settings = {

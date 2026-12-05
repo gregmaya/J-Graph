@@ -5,7 +5,7 @@
   import { diverging, viridisStops } from '../lib/colour';
   import { nodeFill, sharedScale } from '../lib/nodeStyle';
   import { fmt } from '../lib/format';
-  import { download, slug, svgString, svgToPng, composeSheet, type SheetPart } from '../lib/exporting';
+  import { download, slug, svgString, svgToPng, composeSheet, type SheetPart, attributionLine, csvWithSource } from '../lib/exporting';
   import { colourLegend, linkLegend } from '../lib/legends';
   import { t } from '../lib/strings';
   import JGraphView from './JGraphView.svelte';
@@ -13,6 +13,7 @@
   import CompareTable from './CompareTable.svelte';
   import CompareSummary from './CompareSummary.svelte';
   import Help from './Help.svelte';
+  import AttributionLine from './AttributionLine.svelte';
 
   let { tab = 'jgraph' }: { tab?: string } = $props();
 
@@ -97,7 +98,7 @@
         { svg: svgString(svgA), title: `A · ${nameA}` },
         { svg: svgString(svgB), title: `B · ${nameB}` },
       ],
-      { title: `${store.project.name}: ${nameA} vs ${nameB}`, subtitle: changeLine(), legends: [legends()[0]] },
+      { title: `${store.project.name}: ${nameA} vs ${nameB}`, subtitle: changeLine(), legends: [legends()[0]], footer: attributionLine(store.project.attribution) },
     );
     await save(sheet, `${fileBase()}-jgraphs`, png);
   }
@@ -126,6 +127,7 @@
       subtitle: changeLine(),
       panelHeight: 520,
       legends: legends(),
+      footer: attributionLine(store.project.attribution),
     });
     await save(sheet, `${fileBase()}-plans`, png);
   }
@@ -139,7 +141,7 @@
       r.a === null || r.b === null ? null : r.b - r.a,
       r.sizeNormalised ? 1 : 0,
     ]);
-    download(`${fileBase()}-summary.csv`, toCsv(['measure', `a: ${nameA}`, `b: ${nameB}`, 'b_minus_a', 'size_independent'], rows), 'text/csv');
+    download(`${fileBase()}-summary.csv`, csvWithSource(toCsv(['measure', `a: ${nameA}`, `b: ${nameB}`, 'b_minus_a', 'size_independent'], rows), store.project.attribution), 'text/csv');
   }
 
   function exportCsv() {
@@ -152,7 +154,7 @@
     ]);
     download(
       `${slug(store.project.name)}-${slug(nameA)}-vs-${slug(nameB)}.csv`,
-      toCsv(['space', 'change', 'exterior', 'type_a', 'type_b', 'depth_a', 'depth_b', 'depth_delta', 'integration_a', 'integration_b', 'integration_delta', 'int_rank_a', 'int_rank_b', 'int_rank_delta'], rows),
+      csvWithSource(toCsv(['space', 'change', 'exterior', 'type_a', 'type_b', 'depth_a', 'depth_b', 'depth_delta', 'integration_a', 'integration_b', 'integration_delta', 'int_rank_a', 'int_rank_b', 'int_rank_delta'], rows), store.project.attribution),
       'text/csv',
     );
   }
@@ -235,6 +237,7 @@
         <span class="small muted"><span class="ln add"></span>{t.linkAdded} <span class="ln rem"></span>{t.linkRemoved}</span>
       </div>
       <div class="canvas"><ComparePlan bind:this={planC} bind:svgEl={svgP} a={pair.a} b={pair.b} comparison={cmp} nodeColour={colourPlan} /></div>
+      <AttributionLine />
     </section>
     <section class="pane table"><CompareTable rows={cmp.rows} /></section>
     <aside class="side"><CompareSummary rows={cmp.summary} {nameA} {nameB} /></aside>

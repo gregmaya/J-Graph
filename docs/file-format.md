@@ -27,6 +27,7 @@ The machine-readable version of this page is [`jgraph.schema.json`](jgraph.schem
 | `settings` | Settings | View settings (colouring, visual-link layer, plan opacity). |
 | `scenarios` | [Scenario] | Optional. All scenarios, the active one included. |
 | `activeScenario` | string | Id of the scenario whose graph is at the top level. |
+| `attribution` | Attribution | Optional. Source and licence of the plan, for projects started from the [sample library](samples.md). |
 | `plan` | null \| LegacyPlan | Legacy. Always written as `null`; see *Older files* below. |
 
 ## Node (a space)
@@ -82,6 +83,20 @@ Undirected. `kind` is `"access"` (walkable; the only kind used by the measures) 
 | `countSelf` | boolean: each space counts itself as visible | `false` |
 | `planOpacity` | 0–1 | `0.45` |
 | `planVisible` | boolean | `true` |
+
+## Attribution
+
+```json
+"attribution": {
+  "text": "ResPlan (Agour et al.), CC BY 4.0",
+  "licence": "CC-BY-4.0",
+  "source": { "name": "ResPlan", "url": "https://github.com/m-agour/ResPlan" },
+  "sample": "resplan-03141",
+  "title": "Three-bedroom flat"
+}
+```
+
+Set when a project starts from a library sample, and kept through saves, so a drawing made over someone else's plan stays credited. `text` (required) is shown under the plan and added to every export: a footer on SVG and PNG figures, and a first line `# Source: …` in CSV files (read them with `comment="#"` in pandas or R). `source.url` must be `http(s)`.
 
 ## Scenarios
 

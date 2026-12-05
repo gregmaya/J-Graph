@@ -1,0 +1,30 @@
+"""python -m samples build <category> | index | check"""
+import sys
+
+from . import common
+
+ADAPTERS = {"canon": "samples.canon"}
+
+
+def main(argv: list[str]) -> int:
+    if not argv or argv[0] not in {"build", "index", "check"}:
+        print(__doc__)
+        return 2
+    if argv[0] == "build":
+        import importlib
+
+        for cat in argv[1:] or list(ADAPTERS):
+            recs = importlib.import_module(ADAPTERS[cat]).build()
+            print(f"{cat}: {len(recs)} samples")
+        print("wrote", common.build_index())
+    elif argv[0] == "index":
+        print("wrote", common.build_index())
+    problems = common.check_library()
+    for p in problems:
+        print("PROBLEM:", p)
+    print("library OK" if not problems else f"{len(problems)} problems")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

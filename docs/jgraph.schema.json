@@ -21,10 +21,29 @@
     "origins": { "type": "array", "items": { "type": "string" }, "description": "Node ids. Empty = the exterior, if any." },
     "settings": { "$ref": "#/$defs/settings" },
     "scenarios": { "type": "array", "items": { "$ref": "#/$defs/scenario" }, "minItems": 1 },
-    "activeScenario": { "type": "string" }
+    "activeScenario": { "type": "string" },
+    "attribution": { "$ref": "#/$defs/attribution" }
   },
   "$defs": {
     "dataImage": { "type": "string", "pattern": "^data:image/" },
+    "attribution": {
+      "type": "object",
+      "description": "Where the plan (and any provided graph) came from. Shown under the plan and in every export.",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "licence": { "type": "string", "description": "SPDX-style id, e.g. CC-BY-4.0." },
+        "source": {
+          "type": "object",
+          "required": ["name"],
+          "additionalProperties": false,
+          "properties": { "name": { "type": "string" }, "url": { "type": "string", "pattern": "^https?://" } }
+        },
+        "sample": { "type": "string", "description": "Id of the library sample the project started from." },
+        "title": { "type": "string" }
+      }
+    },
     "legacyPlan": {
       "type": "object",
       "required": ["image"],

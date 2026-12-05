@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gregmaya.github.io/J-Graph/samples.schema.json",
+  "title": "J-Graph sample library manifest (public/samples/index.json)",
+  "description": "Written by the build-time adapters in python/samples. Paths are relative to public/samples/. Each sample's project is a .jgraph.json (see jgraph.schema.json) whose floors refer to the images listed here by id.",
+  "type": "object",
+  "required": ["version", "categories", "samples"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "categories": { "type": "array", "items": { "$ref": "#/$defs/category" } },
+    "samples": { "type": "array", "items": { "$ref": "#/$defs/sample" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "path": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._/-]*$", "not": { "pattern": "\\.\\." } },
+    "category": {
+      "type": "object",
+      "required": ["id", "title", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "kind": { "enum": ["spatial", "relational"], "description": "Relational samples have no background." },
+        "description": { "type": "string" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["id", "path", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "path": { "$ref": "#/$defs/path", "description": "PNG, JPEG or WebP." },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "required": ["west", "south", "east", "north"],
+      "additionalProperties": false,
+      "description": "Degrees (WGS 84) covered by the background, for map samples.",
+      "properties": {
+        "west": { "type": "number", "minimum": -180, "maximum": 180 },
+        "south": { "type": "number", "minimum": -90, "maximum": 90 },
+        "east": { "type": "number", "minimum": -180, "maximum": 180 },
+        "north": { "type": "number", "minimum": -90, "maximum": 90 }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "required": ["id", "category", "title", "source", "licence", "attribution", "project", "images", "thumbnail", "stats"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "category": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "source": {
+          "type": "object",
+          "required": ["name"],
+          "additionalProperties": false,
+          "properties": { "name": { "type": "string" }, "url": { "type": "string", "pattern": "^https?://" } }
+        },
+        "licence": { "type": "string", "description": "SPDX-style id, or LicenseRef-… for terms described in attribution." },
+        "attribution": { "type": "string", "minLength": 1, "description": "The line shown under the plan and in exports." },
+        "project": { "$ref": "#/$defs/path", "description": "A .jgraph.json. With no spaces, the sample is background only (draw it yourself)." },
+        "images": { "type": "array", "items": { "$ref": "#/$defs/image" } },
+        "bounds": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/bounds" }] },
+        "projection": { "enum": [null, "EPSG:3857"], "description": "How bounds map to image pixels (Web Mercator, fitted to bounds)." },
+        "thumbnail": { "$ref": "#/$defs/path" },
+        "stats": {
+          "type": "object",
+          "required": ["spaces", "links", "floors"],
+          "additionalProperties": false,
+          "properties": {
+            "spaces": { "type": "integer", "minimum": 0 },
+            "links": { "type": "integer", "minimum": 0 },
+            "floors": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "level": { "enum": ["beginner", "intermediate", "advanced"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "rootHint": { "type": ["string", "null"], "description": "For samples without spaces: where a J-graph would naturally start." }
+      }
+    }
+  }
+}

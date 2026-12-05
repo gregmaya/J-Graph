@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { store, type Mode } from './lib/state.svelte';
   import { emptyProject, floorOf, imageOf, parseProject, serialiseProject, toCsv, ProjectError } from './lib/graph';
-  import { download, svgString, svgToPng, slug, readFile, imageSize, composeSheet, type SheetPart } from './lib/exporting';
+  import { download, svgString, svgToPng, slug, readFile, imageSize, composeSheet, type SheetPart, attributionLine, csvWithSource, withFooter } from './lib/exporting';
   import { colourLegend, linkLegend } from './lib/legends';
   import { colourScale } from './lib/nodeStyle';
   import { t } from './lib/strings';
@@ -21,12 +21,22 @@
   import ScenarioBar from './components/ScenarioBar.svelte';
   import CompareView from './components/CompareView.svelte';
   import HomePage from './components/HomePage.svelte';
+  import SampleGallery from './components/SampleGallery.svelte';
+  import AttributionLine from './components/AttributionLine.svelte';
   import SpaceCard from './components/SpaceCard.svelte';
   import FloorBar from './components/FloorBar.svelte';
 
-  type Route = 'home' | 'app' | 'methods' | 'embed';
+  type Route = 'home' | 'app' | 'methods' | 'embed' | 'samples';
   const routeOf = (h: string): Route =>
-    h.startsWith('#/methods') ? 'methods' : h.startsWith('#/app') ? 'app' : h.startsWith('#/embed') ? 'embed' : 'home';
+    h.startsWith('#/methods')
+      ? 'methods'
+      : h.startsWith('#/app')
+        ? 'app'
+        : h.startsWith('#/embed')
+          ? 'embed'
+          : h.startsWith('#/samples')
+            ? 'samples'
+            : 'home';
   /** Embed mode (#/embed): a compact, view-only J-Graph on the example. It never reads or writes the saved project. */
   const embedAtStart = location.hash.startsWith('#/embed');
   let route = $state<Route>(routeOf(location.hash));
@@ -201,6 +211,7 @@
       title: p.name + scenarioName(),
       subtitle: originText(),
       panelHeight: 520,
+      footer: attributionLine(p.attribution),
       legends: [
         colourLegend(p.settings.colourBy, p, sc.min, sc.max),
         linkLegend({ floors: p.floors.length > 1, visual: p.settings.visualLayer }),
@@ -232,7 +243,7 @@
       ['view_outside_percent', (x) => pct(x.viewOutsideShare)],
     ];
     const header = ['measure', ...s.map((x) => (x.key === 'all' ? 'all spaces' : x.key.startsWith('floor:') ? `floor: ${x.name}` : `group: ${x.name}`))];
-    download(`${base()}-summary.csv`, toCsv(header, rows.map(([k, f]) => [k, ...s.map(f)])), 'text/csv');
+    download(`${base()}-summary.csv`, csvWithSource(toCsv(header, rows.map(([k, f]) => [k, ...s.map(f)])), p.attribution), 'text/csv');
   }
 
   async function exportSvg(which: 'plan' | 'jgraph', png = false) {
@@ -244,7 +255,7 @@
       planView.fit();
     } else jView.fit();
     await frame();
-    const s = svgString(el);
+    const s = withFooter(svgString(el), attributionLine(p.attribution));
     store.exportPx = null;
     const name = `${base()}-${which}`;
     if (png) download(`${name}.png`, await svgToPng(s.text, s.width, s.height));
@@ -258,16 +269,16 @@
       const m = a.nodes.get(n.id)!;
       return [n.label, g(n.group), fl(n), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0, m.depth, m.td, m.md, m.ra, m.rra, m.integration, m.type, store.visibility.count.get(n.id), store.visibility.viewOutside.get(n.id) ? 1 : 0];
     });
-    download(`${base()}-measures.csv`, toCsv(['space', 'group', 'floor', 'exterior', 'origin', 'depth', 'td', 'md', 'ra', 'rra', 'integration', 'type', 'visibility', 'view_outside'], rows), 'text/csv');
+    download(`${base()}-measures.csv`, csvWithSource(toCsv(['space', 'group', 'floor', 'exterior', 'origin', 'depth', 'td', 'md', 'ra', 'rra', 'integration', 'type', 'visibility', 'view_outside'], rows), p.attribution), 'text/csv');
   }
   function exportNodes() {
     closeMenus();
     const g = (id: string | null) => p.groups.find((x) => x.id === id)?.name ?? '';
-    download(`${base()}-nodes.csv`, toCsv(['id', 'label', 'x', 'y', 'floor', 'group', 'exterior', 'origin'], p.nodes.map((n) => [n.id, n.label, n.x, n.y, fl(n), g(n.group), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0])), 'text/csv');
+    download(`${base()}-nodes.csv`, csvWithSource(toCsv(['id', 'label', 'x', 'y', 'floor', 'group', 'exterior', 'origin'], p.nodes.map((n) => [n.id, n.label, n.x, n.y, fl(n), g(n.group), n.exterior ? 1 : 0, store.isOrigin(n.id) ? 1 : 0])), p.attribution), 'text/csv');
   }
   function exportEdges() {
     closeMenus();
-    download(`${base()}-links.csv`, toCsv(['source', 'target', 'source_label', 'target_label', 'kind', 'vertical'], p.links.map((l) => [l.a, l.b, store.label(l.a), store.label(l.b), l.kind, vert(l) ? 1 : 0])), 'text/csv');
+    download(`${base()}-links.csv`, csvWithSource(toCsv(['source', 'target', 'source_label', 'target_label', 'kind', 'vertical'], p.links.map((l) => [l.a, l.b, store.label(l.a), store.label(l.b), l.kind, vert(l) ? 1 : 0])), p.attribution), 'text/csv');
   }
   function exportJsonNoPlan() {
     closeMenus();
@@ -365,6 +376,14 @@
 
 {#if route === 'methods'}
   <MethodsPage />
+{:else if route === 'samples'}
+  <SampleGallery
+    onload={(proj) => {
+      if (p.nodes.length && !confirm(t.confirmReplace)) return;
+      store.load(proj);
+      go('#/app');
+    }}
+  />
 {:else if route === 'home'}
   {#if ready}
     <HomePage
@@ -383,6 +402,7 @@
         projectInput.click();
       }}
       oncontinue={() => go('#/app')}
+      onsamples={() => (location.hash = '#/samples')}
     />
   {/if}
 {:else}
@@ -406,6 +426,7 @@
             <button onclick={save}>{t.saveProject}</button>
             <hr />
             <button onclick={loadExample}>{t.loadExample}</button>
+            <button onclick={() => { closeMenus(); location.hash = '#/samples'; }}>{t.loadSampleMenu}</button>
           </div>
         </details>
         <details bind:this={exportMenu} class="menu">
@@ -505,6 +526,7 @@
             </div>
           {/if}
         </div>
+        <AttributionLine />
       </section>
 
       <section class="pane j-pane">

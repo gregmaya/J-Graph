@@ -109,3 +109,19 @@ describe('clampCrop', () => {
     expect(clampCrop({ x: 100, y: 100, w: -50, h: -20 }, { width: 800, height: 400 })).toEqual({ x: 50, y: 80, w: 50, h: 20 });
   });
 });
+
+describe('attribution', () => {
+  it('round-trips and drops unsafe urls', () => {
+    const p = parseProject(
+      JSON.stringify({
+        format: 1,
+        nodes: [],
+        links: [],
+        attribution: { text: 'ResPlan, CC BY 4.0', licence: 'CC-BY-4.0', source: { name: 'ResPlan', url: 'javascript:alert(1)' }, sample: 'x' },
+      }),
+    );
+    expect(p.attribution).toEqual({ text: 'ResPlan, CC BY 4.0', licence: 'CC-BY-4.0', source: { name: 'ResPlan' }, sample: 'x' });
+    expect(parseProject(serialiseProject(p)).attribution).toEqual(p.attribution);
+    expect(parseProject(JSON.stringify({ format: 1, nodes: [], links: [], attribution: { text: '' } })).attribution).toBeUndefined();
+  });
+});

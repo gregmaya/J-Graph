@@ -1,0 +1,955 @@
+{
+  "format": 1,
+  "name": "Casa Río Frío (Rogelio Salmona)",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "main",
+      "name": "Main level",
+      "imageId": "sheet",
+      "crop": {
+        "x": 15,
+        "y": 28,
+        "w": 340,
+        "h": 435
+      }
+    },
+    {
+      "id": "upper",
+      "name": "Upper level",
+      "imageId": "sheet",
+      "crop": {
+        "x": 358,
+        "y": 0,
+        "w": 408,
+        "h": 487
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "M",
+      "label": "M",
+      "x": 54,
+      "y": 298,
+      "group": "g3",
+      "floor": "main"
+    },
+    {
+      "id": "L",
+      "label": "L",
+      "x": 69,
+      "y": 274,
+      "group": "g3",
+      "floor": "main"
+    },
+    {
+      "id": "K",
+      "label": "K",
+      "x": 63,
+      "y": 235,
+      "group": "g3",
+      "floor": "main"
+    },
+    {
+      "id": "Q",
+      "label": "Q",
+      "x": 121,
+      "y": 278,
+      "group": "g3",
+      "floor": "main"
+    },
+    {
+      "id": "O",
+      "label": "O",
+      "x": 92,
+      "y": 356,
+      "group": "g3",
+      "floor": "main"
+    },
+    {
+      "id": "P",
+      "label": "P",
+      "x": 137,
+      "y": 359,
+      "group": "g3",
+      "floor": "main"
+    },
+    {
+      "id": "N",
+      "label": "N",
+      "x": 84,
+      "y": 300,
+      "group": "g3",
+      "floor": "main"
+    },
+    {
+      "id": "C",
+      "label": "C",
+      "x": 130,
+      "y": 186,
+      "group": "g4",
+      "floor": "main"
+    },
+    {
+      "id": "E",
+      "label": "E",
+      "x": 69,
+      "y": 192,
+      "group": "g4",
+      "floor": "main"
+    },
+    {
+      "id": "T",
+      "label": "T",
+      "x": 580,
+      "y": 166,
+      "group": "g2",
+      "floor": "upper"
+    },
+    {
+      "id": "R",
+      "label": "R",
+      "x": 436,
+      "y": 184,
+      "group": "g2",
+      "floor": "upper"
+    },
+    {
+      "id": "S",
+      "label": "S",
+      "x": 439,
+      "y": 293,
+      "group": "g2",
+      "floor": "upper"
+    },
+    {
+      "id": "J",
+      "label": "J",
+      "x": 289,
+      "y": 247,
+      "group": "g1",
+      "floor": "main"
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "x": 207,
+      "y": 241,
+      "group": "g1",
+      "floor": "main"
+    },
+    {
+      "id": "F",
+      "label": "F",
+      "x": 190,
+      "y": 166,
+      "group": "g4",
+      "floor": "main"
+    },
+    {
+      "id": "A",
+      "label": "A",
+      "x": 274,
+      "y": 375,
+      "group": "g1",
+      "floor": "main"
+    },
+    {
+      "id": "D",
+      "label": "D",
+      "x": 74,
+      "y": 125,
+      "group": "g1",
+      "floor": "main"
+    },
+    {
+      "id": "G",
+      "label": "G",
+      "x": 192,
+      "y": 117,
+      "group": "g4",
+      "floor": "main"
+    },
+    {
+      "id": "H",
+      "label": "H",
+      "x": 199,
+      "y": 69,
+      "group": "g1",
+      "floor": "main"
+    },
+    {
+      "id": "I",
+      "label": "I",
+      "x": 293,
+      "y": 101,
+      "group": "g1",
+      "floor": "main"
+    },
+    {
+      "id": "X",
+      "label": "X",
+      "x": -64,
+      "y": 205,
+      "group": null,
+      "exterior": true,
+      "floor": "main"
+    }
+  ],
+  "links": [
+    {
+      "a": "M",
+      "b": "L",
+      "kind": "access"
+    },
+    {
+      "a": "L",
+      "b": "K",
+      "kind": "access"
+    },
+    {
+      "a": "K",
+      "b": "Q",
+      "kind": "access"
+    },
+    {
+      "a": "O",
+      "b": "Q",
+      "kind": "access"
+    },
+    {
+      "a": "Q",
+      "b": "P",
+      "kind": "access"
+    },
+    {
+      "a": "N",
+      "b": "Q",
+      "kind": "access"
+    },
+    {
+      "a": "Q",
+      "b": "C",
+      "kind": "access"
+    },
+    {
+      "a": "C",
+      "b": "E",
+      "kind": "access"
+    },
+    {
+      "a": "T",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "S",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "J",
+      "b": "B",
+      "kind": "access"
+    },
+    {
+      "a": "J",
+      "b": "F",
+      "kind": "access"
+    },
+    {
+      "a": "B",
+      "b": "R",
+      "kind": "access"
+    },
+    {
+      "a": "B",
+      "b": "C",
+      "kind": "access"
+    },
+    {
+      "a": "B",
+      "b": "A",
+      "kind": "access"
+    },
+    {
+      "a": "R",
+      "b": "D",
+      "kind": "access"
+    },
+    {
+      "a": "C",
+      "b": "D",
+      "kind": "access"
+    },
+    {
+      "a": "C",
+      "b": "F",
+      "kind": "access"
+    },
+    {
+      "a": "G",
+      "b": "H",
+      "kind": "access"
+    },
+    {
+      "a": "G",
+      "b": "F",
+      "kind": "access"
+    },
+    {
+      "a": "F",
+      "b": "I",
+      "kind": "access"
+    },
+    {
+      "a": "A",
+      "b": "X",
+      "kind": "access"
+    },
+    {
+      "a": "D",
+      "b": "H",
+      "kind": "access"
+    },
+    {
+      "a": "D",
+      "b": "X",
+      "kind": "access"
+    },
+    {
+      "a": "H",
+      "b": "X",
+      "kind": "access"
+    },
+    {
+      "a": "I",
+      "b": "X",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "patios",
+      "color": "#e07a1f"
+    },
+    {
+      "id": "g2",
+      "name": "terraces",
+      "color": "#3b6ea5"
+    },
+    {
+      "id": "g3",
+      "name": "private",
+      "color": "#5a9a57"
+    },
+    {
+      "id": "g4",
+      "name": "public (indoor)",
+      "color": "#a5486e"
+    }
+  ],
+  "origins": [],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.6,
+    "planVisible": true
+  },
+  "scenarios": [
+    {
+      "id": "base",
+      "name": "Base",
+      "nodes": [
+        {
+          "id": "M",
+          "label": "M",
+          "x": 54,
+          "y": 298,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "L",
+          "label": "L",
+          "x": 69,
+          "y": 274,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 63,
+          "y": 235,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "Q",
+          "label": "Q",
+          "x": 121,
+          "y": 278,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "O",
+          "label": "O",
+          "x": 92,
+          "y": 356,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "x": 137,
+          "y": 359,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 84,
+          "y": 300,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "C",
+          "label": "C",
+          "x": 130,
+          "y": 186,
+          "group": "g4",
+          "floor": "main"
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 69,
+          "y": 192,
+          "group": "g4",
+          "floor": "main"
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "x": 580,
+          "y": 166,
+          "group": "g2",
+          "floor": "upper"
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "x": 436,
+          "y": 184,
+          "group": "g2",
+          "floor": "upper"
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "x": 439,
+          "y": 293,
+          "group": "g2",
+          "floor": "upper"
+        },
+        {
+          "id": "J",
+          "label": "J",
+          "x": 289,
+          "y": 247,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "x": 207,
+          "y": 241,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "x": 190,
+          "y": 166,
+          "group": "g4",
+          "floor": "main"
+        },
+        {
+          "id": "A",
+          "label": "A",
+          "x": 274,
+          "y": 375,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 74,
+          "y": 125,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 192,
+          "y": 117,
+          "group": "g4",
+          "floor": "main"
+        },
+        {
+          "id": "H",
+          "label": "H",
+          "x": 199,
+          "y": 69,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "I",
+          "label": "I",
+          "x": 293,
+          "y": 101,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "X",
+          "label": "X",
+          "x": -64,
+          "y": 205,
+          "group": null,
+          "exterior": true,
+          "floor": "main"
+        }
+      ],
+      "links": [
+        {
+          "a": "M",
+          "b": "L",
+          "kind": "access"
+        },
+        {
+          "a": "L",
+          "b": "K",
+          "kind": "access"
+        },
+        {
+          "a": "K",
+          "b": "Q",
+          "kind": "access"
+        },
+        {
+          "a": "O",
+          "b": "Q",
+          "kind": "access"
+        },
+        {
+          "a": "Q",
+          "b": "P",
+          "kind": "access"
+        },
+        {
+          "a": "N",
+          "b": "Q",
+          "kind": "access"
+        },
+        {
+          "a": "Q",
+          "b": "C",
+          "kind": "access"
+        },
+        {
+          "a": "C",
+          "b": "E",
+          "kind": "access"
+        },
+        {
+          "a": "T",
+          "b": "R",
+          "kind": "access"
+        },
+        {
+          "a": "S",
+          "b": "R",
+          "kind": "access"
+        },
+        {
+          "a": "J",
+          "b": "B",
+          "kind": "access"
+        },
+        {
+          "a": "J",
+          "b": "F",
+          "kind": "access"
+        },
+        {
+          "a": "B",
+          "b": "R",
+          "kind": "access"
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "kind": "access"
+        },
+        {
+          "a": "B",
+          "b": "A",
+          "kind": "access"
+        },
+        {
+          "a": "R",
+          "b": "D",
+          "kind": "access"
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "kind": "access"
+        },
+        {
+          "a": "C",
+          "b": "F",
+          "kind": "access"
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "kind": "access"
+        },
+        {
+          "a": "G",
+          "b": "F",
+          "kind": "access"
+        },
+        {
+          "a": "F",
+          "b": "I",
+          "kind": "access"
+        },
+        {
+          "a": "A",
+          "b": "X",
+          "kind": "access"
+        },
+        {
+          "a": "D",
+          "b": "H",
+          "kind": "access"
+        },
+        {
+          "a": "D",
+          "b": "X",
+          "kind": "access"
+        },
+        {
+          "a": "H",
+          "b": "X",
+          "kind": "access"
+        },
+        {
+          "a": "I",
+          "b": "X",
+          "kind": "access"
+        }
+      ],
+      "origins": []
+    },
+    {
+      "id": "s2",
+      "name": "no exterior",
+      "nodes": [
+        {
+          "id": "M",
+          "label": "M",
+          "x": 54,
+          "y": 298,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "L",
+          "label": "L",
+          "x": 69,
+          "y": 274,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "K",
+          "label": "K",
+          "x": 63,
+          "y": 235,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "Q",
+          "label": "Q",
+          "x": 121,
+          "y": 278,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "O",
+          "label": "O",
+          "x": 92,
+          "y": 356,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "P",
+          "label": "P",
+          "x": 137,
+          "y": 359,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 84,
+          "y": 300,
+          "group": "g3",
+          "floor": "main"
+        },
+        {
+          "id": "C",
+          "label": "C",
+          "x": 130,
+          "y": 186,
+          "group": "g4",
+          "floor": "main"
+        },
+        {
+          "id": "E",
+          "label": "E",
+          "x": 69,
+          "y": 192,
+          "group": "g4",
+          "floor": "main"
+        },
+        {
+          "id": "T",
+          "label": "T",
+          "x": 580,
+          "y": 166,
+          "group": "g2",
+          "floor": "upper"
+        },
+        {
+          "id": "R",
+          "label": "R",
+          "x": 436,
+          "y": 184,
+          "group": "g2",
+          "floor": "upper"
+        },
+        {
+          "id": "S",
+          "label": "S",
+          "x": 439,
+          "y": 293,
+          "group": "g2",
+          "floor": "upper"
+        },
+        {
+          "id": "J",
+          "label": "J",
+          "x": 289,
+          "y": 247,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "x": 207,
+          "y": 241,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "F",
+          "label": "F",
+          "x": 190,
+          "y": 166,
+          "group": "g4",
+          "floor": "main"
+        },
+        {
+          "id": "A",
+          "label": "A",
+          "x": 274,
+          "y": 375,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "x": 74,
+          "y": 125,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "G",
+          "label": "G",
+          "x": 192,
+          "y": 117,
+          "group": "g4",
+          "floor": "main"
+        },
+        {
+          "id": "H",
+          "label": "H",
+          "x": 199,
+          "y": 69,
+          "group": "g1",
+          "floor": "main"
+        },
+        {
+          "id": "I",
+          "label": "I",
+          "x": 293,
+          "y": 101,
+          "group": "g1",
+          "floor": "main"
+        }
+      ],
+      "links": [
+        {
+          "a": "M",
+          "b": "L",
+          "kind": "access"
+        },
+        {
+          "a": "L",
+          "b": "K",
+          "kind": "access"
+        },
+        {
+          "a": "K",
+          "b": "Q",
+          "kind": "access"
+        },
+        {
+          "a": "O",
+          "b": "Q",
+          "kind": "access"
+        },
+        {
+          "a": "Q",
+          "b": "P",
+          "kind": "access"
+        },
+        {
+          "a": "N",
+          "b": "Q",
+          "kind": "access"
+        },
+        {
+          "a": "Q",
+          "b": "C",
+          "kind": "access"
+        },
+        {
+          "a": "C",
+          "b": "E",
+          "kind": "access"
+        },
+        {
+          "a": "T",
+          "b": "R",
+          "kind": "access"
+        },
+        {
+          "a": "S",
+          "b": "R",
+          "kind": "access"
+        },
+        {
+          "a": "J",
+          "b": "B",
+          "kind": "access"
+        },
+        {
+          "a": "J",
+          "b": "F",
+          "kind": "access"
+        },
+        {
+          "a": "B",
+          "b": "R",
+          "kind": "access"
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "kind": "access"
+        },
+        {
+          "a": "B",
+          "b": "A",
+          "kind": "access"
+        },
+        {
+          "a": "R",
+          "b": "D",
+          "kind": "access"
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "kind": "access"
+        },
+        {
+          "a": "C",
+          "b": "F",
+          "kind": "access"
+        },
+        {
+          "a": "G",
+          "b": "H",
+          "kind": "access"
+        },
+        {
+          "a": "G",
+          "b": "F",
+          "kind": "access"
+        },
+        {
+          "a": "F",
+          "b": "I",
+          "kind": "access"
+        },
+        {
+          "a": "D",
+          "b": "H",
+          "kind": "access"
+        }
+      ],
+      "origins": [
+        "A"
+      ]
+    }
+  ],
+  "activeScenario": "base"
+}

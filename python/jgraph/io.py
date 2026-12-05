@@ -25,6 +25,11 @@ class Project:
         return next((n.get("label", node_id) for n in self.nodes if n["id"] == node_id), node_id)
 
     @property
+    def attribution(self) -> Optional[dict]:
+        """Source and licence of the plan, if the project came from the sample library."""
+        return (self.raw or {}).get("attribution")
+
+    @property
     def floors(self) -> list:
         """Floors, bottom first. Projects without floors have one."""
         return (self.raw or {}).get("floors") or [{"id": "f1", "name": "Floor 1"}]

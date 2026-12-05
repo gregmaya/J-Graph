@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, type Crop, type Floor, type GLink, type GNode, type PlanImage, type Project, type Scenario } from './types';
+import { DEFAULT_SETTINGS, type Attribution, type Crop, type Floor, type GLink, type GNode, type PlanImage, type Project, type Scenario } from './types';
 
 export class ProjectError extends Error {}
 
@@ -108,6 +108,9 @@ export function parseProject(text: string): Project {
     settings: { ...DEFAULT_SETTINGS, ...(raw.settings ?? {}) },
   };
 
+  const at = parseAttribution(raw.attribution);
+  if (at) p.attribution = at;
+
   if (Array.isArray(raw.scenarios) && raw.scenarios.length) {
     const seen = new Set<string>();
     const scenarios: Scenario[] = raw.scenarios.map((s: any, i: number) => {
@@ -122,6 +125,22 @@ export function parseProject(text: string): Project {
     p.activeScenario = active;
   }
   return p;
+}
+
+const httpUrl = (u: unknown) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : undefined);
+
+function parseAttribution(a: any): Attribution | null {
+  if (!a || typeof a !== 'object' || typeof a.text !== 'string' || !a.text.trim()) return null;
+  const out: Attribution = { text: a.text.trim() };
+  if (typeof a.licence === 'string') out.licence = a.licence;
+  if (a.source && typeof a.source.name === 'string') {
+    out.source = { name: a.source.name };
+    const url = httpUrl(a.source.url);
+    if (url) out.source.url = url;
+  }
+  if (typeof a.sample === 'string') out.sample = a.sample;
+  if (typeof a.title === 'string') out.title = a.title;
+  return out;
 }
 
 function parseCrop(c: any): Crop | null {
