@@ -222,6 +222,20 @@ export const en = {
 
   // embed
   openFull: 'Open in J-Graph',
+  // mini embed (#/embed/mini)
+  miniGraphLabel: (name: string) => `Justified graph of ${name}`,
+  miniPlanLabel: (floor: string) => `Plan, ${floor.toLowerCase()}`,
+  miniOrigin: (label: string, exterior: boolean) => `Origin: ${label}${exterior ? ' (exterior)' : ''}`,
+  miniDeepest: (d: number) => `deepest space: ${d} ${d === 1 ? 'step' : 'steps'}`,
+  miniNoDepth: 'nothing else reachable',
+  miniReset: 'Back to the entrance',
+  miniOpenFull: 'Open the full tool',
+  miniPlan: 'Plan',
+  miniHidePlan: 'Hide plan',
+  miniIntegration: 'Integration',
+  miniLow: 'low',
+  miniHigh: 'high',
+  miniPlanCredit: 'Plan: Fundación Rogelio Salmona',
 
   // home page
   home: 'Home',

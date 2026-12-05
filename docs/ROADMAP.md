@@ -44,7 +44,7 @@ In progress; plan in [`docs/superpowers/plans/2026-12-05-samples-plan.md`](super
 5. **`jgraph` on PyPI** (now install-from-repo).
 6. **Comparing access with and without visual links** side by side. Comparing design options and origin sets is done, through scenarios.
 
-Done from the pipeline: multiple floors; scenario comparison; embed mode (view-only, the example; see `#/embed` in the README).
+Done from the pipeline: multiple floors; scenario comparison; embed mode (view-only, the example; see `#/embed` in the README); the mini embed (`#/embed/mini`, one J-graph re-rooted by clicking, for the portfolio).
 
 ## How to work on it
 

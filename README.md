@@ -27,6 +27,7 @@ Everything runs in your browser. Plan images are never uploaded.
 | `#/samples` | The tool, with the sample library panel open (File → Load a sample…). |
 | `#/app/sample/<id>` | The tool, with that sample and its graph loaded (ids in `public/samples/index.json`). |
 | `#/embed` | A small, view-only version for embedding (below). |
+| `#/embed/mini` | The smallest embed: one J-graph you re-root by clicking (below). |
 
 ## Embedding
 
@@ -39,6 +40,19 @@ Everything runs in your browser. Plan images are never uploaded.
   style="width: 100%; height: 560px; border: 1px solid #ddd"
   loading="lazy"></iframe>
 ```
+
+### The mini embed
+
+`#/embed/mini` is for a column of prose (about 340 px wide and up). It teaches one thing: a justified graph changes when you change where you stand. It shows Casa Río Frío's base scenario as a J-graph coloured by integration, with a small plan inset (behind a "Plan" button when the frame is narrow or square). Clicking or tapping a space, in the J-graph or the plan, makes it the single origin, and the graph re-lays itself out from there (instantly with reduced motion). Tab and Enter work too. There's a "Back to the entrance" button and one link, to the full tool. Like `#/embed`, it never touches the saved project; it's a separate, smaller bundle that doesn't load the tool at all. `#/embed/mini?origin=C` starts from another space.
+
+```html
+<iframe
+  src="https://gregmaya.github.io/J-Graph/#/embed/mini"
+  title="J-Graph: Casa Río Frío"
+  style="width: 100%; aspect-ratio: 4 / 3; border: 0"></iframe>
+```
+
+Stills of its first state, for a page that loads the iframe on click, are at `/J-Graph/embed/poster-desktop.png` (1200 × 900) and `/J-Graph/embed/poster-phone.png` (800 × 800). Regenerate them with `npm run poster` after a design change, and commit them.
 
 ## What's here
 
