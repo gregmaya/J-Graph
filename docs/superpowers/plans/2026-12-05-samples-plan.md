@@ -116,7 +116,7 @@ Greg (5 Dec): allow Wikidata; no Denmark bridges. Built by `python/samples/metro
 - **Five networks**, Glasgow (beginner: a 15-station ring), Mexico City, Madrid, London and Paris, each read two ways: **stations** (depth = stops from a central station) and **lines** (depth = changes, the lines at that station are the origins).
 - **Lines listed by hand** per network (Wikidata ids), so national rail sharing London's stations, Madrid's light rail and Paris lines 15–18 (not open) stay out. Links are Wikidata's *adjacent station* along a listed line.
 - **Closed stations** (a closure date) are skipped, except a short hand list of stations that are open but whose old platforms closed (Charles de Gaulle–Étoile, Gare de Lyon, Charing Cross). Stations with a future opening date are skipped. Each build lists what it skipped in `PROVENANCE.metros.md`.
-- **Snapshots**: each city's query result is saved and pinned by SHA-256 (`python -m samples fetch metros` takes a new one; the query service was rate-limited to one request a minute, so the fetch is paced).
+- **Snapshots**: Wikidata's query service was rate-limiting this environment (one request a minute, then refusals), so each city is read through the entity API instead: a walk from the root station along *adjacent station* links, following only stations on a listed line. Statements with an end time are ignored. Each snapshot is saved and pinned by SHA-256 (`python -m samples fetch metros` takes a new one).
 - Station names are long, so labels are short codes and the full name goes in the new optional node `name` (hover, inspector, table, CSV).
 - Graphs over 50 spaces now carry a notice that the drawing gets crowded while the measures stay exact.
 

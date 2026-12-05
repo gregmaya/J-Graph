@@ -7,7 +7,8 @@ Two readings of one network:
 - **Lines**: each line is a space; two lines are linked where they share a station.
   Depth = changes from the lines serving the root station (its lines are the origins).
 
-Source: Wikidata (CC0). Each city's query result is saved as a snapshot in ``data/metros/``
+Source: Wikidata (CC0), read through its entity API: a walk from the root station along "adjacent
+station" links. Each city is saved as a snapshot in ``data/metros/``
 (or ``METROS_DIR``) and pinned by SHA-256, so a build is repeatable; ``fetch()`` (or
 ``python -m samples fetch metros``) takes a new snapshot, and the pin must then be reviewed.
 
@@ -33,30 +34,29 @@ CATEGORY = "transport"
 DATA = Path(os.environ.get("METROS_DIR", REPO / "data" / "metros"))
 SOURCE = {"name": "Wikidata", "url": "https://www.wikidata.org/"}
 LICENCE = "CC0-1.0"
-ENDPOINT = "https://query.wikidata.org/sparql"
 USER_AGENT = "J-Graph-sample-builder/0.1 (open-source teaching tool)"
 
 # network id, label language, root station (name), lines: Wikidata id -> short label
 CITIES = {
     "glasgow": {
-        "title": "Glasgow Subway", "network": "Q506290", "lang": "en", "root": "Buchanan Street",
+        "title": "Glasgow Subway", "network": "Q506290", "lang": "en", "root": "Buchanan Street", "root_id": "Q3269428",
         "lines": {"Q106328343": "SUB"}, "level": "beginner",
     },
     "mexico": {
-        "title": "Mexico City Metro", "network": "Q735042", "lang": "es", "root": "Zócalo",
+        "title": "Mexico City Metro", "network": "Q735042", "lang": "es", "root": "Zócalo", "root_id": "Q3356920",
         "lines": {"Q2295084": "1", "Q1152993": "2", "Q945935": "3", "Q2837181": "4", "Q1152238": "5",
                   "Q3238990": "6", "Q929645": "7", "Q1149545": "8", "Q3239046": "9", "Q3239049": "A",
                   "Q3239062": "B", "Q5985548": "12"},
     },
     "madrid": {
-        "title": "Madrid Metro", "network": "Q191987", "lang": "es", "root": "Sol",
+        "title": "Madrid Metro", "network": "Q191987", "lang": "es", "root": "Sol", "root_id": "Q1766008",
         "lines": {"Q1826675": "1", "Q1826679": "2", "Q1826673": "3", "Q1826677": "4", "Q1568028": "5",
                   "Q514227": "6", "Q1826683": "7", "Q1475527": "8", "Q1759707": "9", "Q1760090": "10",
                   "Q608251": "11", "Q1558864": "12", "Q1496137": "R"},
     },
     "london": {
         "title": "London Underground", "network": "Q20075",
-        "lang": "en", "root": "Oxford Circus",
+        "lang": "en", "root": "Oxford Circus", "root_id": "Q678791",
         "open_despite_closure_date": ["Q795322"],  # Charing Cross (its old Jubilee platforms closed)
         "lines": {"Q19892": "BAK", "Q205355": "CEN", "Q210321": "CIR", "Q211265": "DIS", "Q211270": "HC",
                   "Q961290": "JUB", "Q19891": "MET", "Q214793": "NOR", "Q207689": "PIC", "Q203030": "VIC",
@@ -64,7 +64,7 @@ CITIES = {
     },
     "paris": {
         "title": "Paris Métro", "network": "Q50716",
-        "lang": "fr", "root": "Châtelet",
+        "lang": "fr", "root": "Châtelet", "root_id": "Q601484",
         "open_despite_closure_date": ["Q800624", "Q614049"],  # Charles de Gaulle–Étoile, Gare de Lyon
         "lines": {"Q13224": "1", "Q50718": "2", "Q50741": "3", "Q50742": "3b", "Q50743": "4", "Q50745": "5",
                   "Q50746": "6", "Q50748": "7", "Q50749": "7b", "Q50751": "8", "Q50753": "9", "Q50754": "10",
@@ -75,56 +75,121 @@ CITIES = {
 # snapshots (data/metros/<city>.json), reviewed before pinning
 PINS: dict[str, str] = {}
 
-STATIONS_Q = """SELECT ?st ?stLabel ?coord ?line ?adj ?adjLine ?closed ?opened WHERE {
-  ?st wdt:P16 wd:%(network)s ; wdt:P31/wdt:P279* wd:Q928830 .
-  OPTIONAL { ?st wdt:P625 ?coord }
-  OPTIONAL { ?st wdt:P81 ?line }
-  OPTIONAL { ?st wdt:P576|wdt:P3999 ?closed }
-  OPTIONAL { ?st wdt:P1619 ?opened }
-  OPTIONAL { ?st p:P197 ?s . ?s ps:P197 ?adj . OPTIONAL { ?s pq:P81 ?adjLine } }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "%(lang)s,en". }
-}"""
-LINES_Q = """SELECT ?line ?lineLabel ?colour WHERE {
-  VALUES ?line { %(ids)s }
-  OPTIONAL { ?line wdt:P465 ?colour }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "%(lang)s,en". }
-}"""
+API = "https://www.wikidata.org/w/api.php"
 
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _sparql(query: str, tries: int = 5) -> list[dict]:
-    """One query, politely: a pause between queries, and waiting when the service asks us to (429)."""
+def _get(ids: list[str], tries: int = 6) -> dict:
+    """Wikidata entities (claims and labels), politely: a pause between requests, backing off on 429."""
     import time
     import urllib.error
 
-    url = ENDPOINT + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"})
+    url = API + "?" + urllib.parse.urlencode({"action": "wbgetentities", "ids": "|".join(ids),
+                                              "props": "claims|labels", "format": "json"})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    wait = float(os.environ.get("WIKIDATA_PAUSE", "2"))
     for i in range(tries):
-        time.sleep(int(os.environ.get("WIKIDATA_PAUSE", "65")))
+        time.sleep(wait)
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
-                return json.loads(r.read().decode("utf-8"))["results"]["bindings"]
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.loads(r.read().decode("utf-8"))["entities"]
         except urllib.error.HTTPError as e:
             if e.code != 429 or i == tries - 1:
                 raise
-            time.sleep(int(e.headers.get("Retry-After") or 60))
+            wait = max(wait * 3, float(e.headers.get("Retry-After") or 0))
     raise RuntimeError("unreachable")
 
 
-def fetch(data: Path = DATA) -> dict[str, str]:
-    """Take a new snapshot of every city; returns the new SHA-256s (review, then update PINS)."""
+def _claims(ent: dict, prop: str) -> list[dict]:
+    """Current statements: not deprecated, and without an end time (P582)."""
+    return [c for c in ent.get("claims", {}).get(prop, [])
+            if c.get("rank") != "deprecated" and "P582" not in c.get("qualifiers", {})
+            and c["mainsnak"].get("snaktype") == "value"]
+
+
+def _item(c: dict) -> str:
+    return c["mainsnak"]["datavalue"]["value"]["id"]
+
+
+def _label(ent: dict, lang: str) -> str:
+    labels = ent.get("labels", {})
+    for l in (lang, "en", "mul"):
+        if l in labels:
+            return labels[l]["value"]
+    return ent["id"]
+
+
+def _rows(ent: dict, lang: str) -> list[dict]:
+    """One entity as rows shaped like a SPARQL result (what ``network()`` reads)."""
+    e = "http://www.wikidata.org/entity/"
+    base = {"st": {"value": e + ent["id"]}, "stLabel": {"value": _label(ent, lang)}}
+    coords = _claims(ent, "P625")
+    if coords:
+        v = coords[0]["mainsnak"]["datavalue"]["value"]
+        base["coord"] = {"value": f"Point({v['longitude']} {v['latitude']})"}
+    closed = _claims(ent, "P576") + _claims(ent, "P3999")
+    if closed:
+        base["closed"] = {"value": closed[0]["mainsnak"]["datavalue"]["value"]["time"].lstrip("+")}
+    opened = _claims(ent, "P1619")
+    if opened:
+        base["opened"] = {"value": max(c["mainsnak"]["datavalue"]["value"]["time"].lstrip("+") for c in opened)}
+    rows = [dict(base)]
+    for c in _claims(ent, "P81"):
+        rows.append({**base, "line": {"value": e + _item(c)}})
+    for c in _claims(ent, "P197"):
+        row = {**base, "adj": {"value": e + _item(c)}}
+        q = c.get("qualifiers", {}).get("P81", [])
+        if q and q[0].get("snaktype") == "value":
+            row["adjLine"] = {"value": e + q[0]["datavalue"]["value"]["id"]}
+        rows.append(row)
+    return rows
+
+
+def _walk(c: dict) -> list[dict]:
+    """Every station reachable from the root along "adjacent station" (P197), batch by batch.
+
+    A station is followed only if it serves one of the network's listed lines, so the walk stays
+    on the network (it never wanders onto national rail).
+    """
+    lines = set(c["lines"])
+    todo, seen, ents = [c["root_id"]], set(), {}
+    while todo:
+        batch = [q for q in dict.fromkeys(todo) if q not in seen][:50]
+        todo = [q for q in todo if q not in batch]
+        if not batch:
+            continue
+        seen.update(batch)
+        for q, ent in _get(batch).items():
+            if "missing" in ent or not ({_item(x) for x in _claims(ent, "P81")} & lines):
+                continue
+            ents[q] = ent
+            todo += [_item(x) for x in _claims(ent, "P197") if _item(x) not in seen]
+    return [r for q in sorted(ents) for r in _rows(ents[q], c["lang"])]
+
+
+def fetch(data: Path = DATA, cities=None) -> dict[str, str]:
+    """Take a new snapshot of each city; returns the new SHA-256s (review, then update PINS)."""
     data.mkdir(parents=True, exist_ok=True)
     shas = {}
-    for city, c in CITIES.items():
-        ids = " ".join(f"wd:{q}" for q in c["lines"])
+    for city in cities or CITIES:
+        c = CITIES[city]
+        ents = _get(list(c["lines"]))
+        lines = []
+        for q, ent in sorted(ents.items()):
+            row = {"line": {"value": "http://www.wikidata.org/entity/" + q}, "lineLabel": {"value": _label(ent, c["lang"])}}
+            col = _claims(ent, "P465")
+            if col:
+                row["colour"] = {"value": col[0]["mainsnak"]["datavalue"]["value"]}
+            lines.append(row)
         snap = {"city": city, "network": c["network"], "date": date.today().isoformat(),
-                "stations": _sparql(STATIONS_Q % c), "lines": _sparql(LINES_Q % {"ids": ids, "lang": c["lang"]})}
+                "method": "wbgetentities walk from the root station", "stations": _walk(c), "lines": lines}
         p = data / f"{city}.json"
         p.write_text(json.dumps(snap, ensure_ascii=False, sort_keys=True), encoding="utf-8")
         shas[city] = _sha256(p)
+        print(city, shas[city], flush=True)
     return shas
 
 
@@ -311,8 +376,7 @@ def build_city(city: str, snap: dict, out: Path) -> tuple[list[dict], list[str]]
     W, H = _render(frame, net, colours, png)
     image = [{"id": "map", "path": f"{CATEGORY}/{png.name}", "width": W, "height": H}]
     attribution = f"Network: Wikidata (CC0), snapshot of {snap.get('date', 'unknown date')}. Drawn for J-Graph."
-    root = next((k for k, v in stations.items() if v["name"].strip() == c["root"]), None) \
-        or next(k for k, v in stations.items() if c["root"].lower() in v["name"].lower())
+    root = c["root_id"]
     records, notes = [], []
     rep = net["report"]
 
@@ -398,7 +462,9 @@ def build(data: Path = DATA) -> list[dict]:
     write_part(CATEGORY, records, adapter="metros")
     (out / "PROVENANCE.metros.md").write_text("\n".join([
         "# Metro networks: provenance", "",
-        "Built by `python/samples/metros.py` from Wikidata (CC0), one SPARQL snapshot per city.", "",
+        "Built by `python/samples/metros.py` from Wikidata (CC0), one snapshot per city, read through the",
+        "entity API: a walk from the root station along adjacent-station (P197) links, following only stations",
+        "on a listed line. Statements with an end time (P582) or deprecated rank are ignored.", "",
         "## Inputs (SHA-256)", "", *[f"- `{k}.json`: `{v}`" for k, v in PINS.items()], "",
         "## Rules", "",
         "- Lines: listed by hand per network (`CITIES` in the script); national rail, light rail and lines",
