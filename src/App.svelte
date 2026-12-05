@@ -39,6 +39,14 @@
   const p = $derived(store.project);
   const a = $derived(store.analysis);
   const comps = $derived(a.components.length);
+  const pendingText = $derived.by(() => {
+    const ls = store.linkStart;
+    if (!ls || !((store.mode === 'link' && ls.kind === 'access') || (store.mode === 'visual' && ls.kind === 'visual'))) return '';
+    const n = p.nodes.find((x) => x.id === ls.id);
+    if (!n) return '';
+    const fname = p.floors.length > 1 ? (p.floors.find((f) => f.id === floorOf(p, n))?.name ?? '') : '';
+    return t.pendingLink(ls.kind, n.label, fname);
+  });
   const curImg = $derived(imageOf(p, p.floors.find((f) => f.id === store.currentFloor())));
 
   function loadExample() {
@@ -186,6 +194,7 @@
   }
 
   function setMode(m: Mode) {
+    if (m !== store.mode) store.linkStart = null;
     store.mode = m;
     store.pickOrigins = false;
   }
@@ -215,6 +224,14 @@
     }
     if (mod) return;
     if (e.key === 'Escape') {
+      if (store.linkStart) {
+        store.linkStart = null;
+        return;
+      }
+      if (store.cropping) {
+        store.finishCrop(false);
+        return;
+      }
       store.selected = [];
       store.selectedLink = null;
       store.pickOrigins = false;
@@ -345,7 +362,7 @@
             <button onclick={() => store.useImage(store.currentFloor(), null)}>{t.removePlan}</button>
           {/if}
         </div>
-        <span class="hint">{modeHint}</span>
+        <span class="hint" title={modeHint}>{modeHint}</span>
       </div>
     {:else if store.readonly}
       <p class="ro-note">{t.editOnDesktop}</p>
@@ -375,6 +392,12 @@
         <FloorBar onloadimage={() => imageInput.click()} />
         <div class="canvas">
           <PlanView bind:this={planView} bind:svgEl={planSvg} />
+          {#if pendingText}
+            <div class="pending" role="status">
+              <span>{pendingText}</span>
+              <button onclick={() => (store.linkStart = null)}>{t.pendingCancel}</button>
+            </div>
+          {/if}
           {#if !p.nodes.length && !curImg && p.floors.length === 1}
             <div class="empty">
               <p>{t.emptyHint}</p>
@@ -559,7 +582,15 @@
     color: #777;
     font-size: 12px;
     flex: 1;
-    min-width: 200px;
+    min-width: 140px;
+    /* always two lines tall, so changing mode never moves the canvas */
+    line-height: 1.35;
+    height: 2.7em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
   .ro-note {
     margin: 0;
@@ -674,6 +705,24 @@
   .table-wrap {
     flex: 1;
     min-height: 0;
+  }
+  .pending {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 6px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--accent);
+    border-left-width: 4px;
+    padding: 5px 8px;
+    font-size: 12.5px;
+    box-shadow: 2px 2px 0 #0001;
+  }
+  .pending span {
+    flex: 1;
   }
   .empty {
     position: absolute;

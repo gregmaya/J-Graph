@@ -4,6 +4,7 @@
   import { Viewport, attachPanZoom, toSvg } from '../lib/viewport.svelte';
   import { colourScale, nodeFill, svgStyle } from '../lib/nodeStyle';
   import { inkOn } from '../lib/colour';
+  import { t } from '../lib/strings';
   import { floorOf, floorRect, imageOf, type Crop, type GLink, type GNode } from '../lib/graph';
 
   let { svgEl = $bindable() }: { svgEl?: SVGSVGElement } = $props();
@@ -30,7 +31,12 @@
   const selectedSet = $derived(new Set(store.selected));
 
   let drag: { id: string; dx: number; dy: number; moved: boolean } | null = null;
-  let linking = $state<{ from: string; x: number; y: number } | null>(null);
+  let linking = $state<{ from: string; x: number; y: number; cx: number; cy: number } | null>(null);
+  let pointer = $state<{ x: number; y: number } | null>(null);
+  const linkKind = $derived(store.mode === 'visual' ? 'visual' : 'access');
+  const pending = $derived(
+    store.linkStart && (store.mode === 'link' || store.mode === 'visual') && store.linkStart.kind === linkKind ? store.linkStart : null,
+  );
   let bgDown: { x: number; y: number } | null = null;
   let sbox = $state<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
 
@@ -80,7 +86,7 @@
     }
     if (!store.readonly && (store.mode === 'link' || store.mode === 'visual')) {
       const pt = toSvg(svgEl!, e.clientX, e.clientY);
-      linking = { from: id, ...pt };
+      linking = { from: id, ...pt, cx: e.clientX, cy: e.clientY };
       svgEl!.setPointerCapture(e.pointerId);
       return;
     }
@@ -95,6 +101,7 @@
 
   function move(e: PointerEvent) {
     if (cropMove(e)) return;
+    if (pending) pointer = toSvg(svgEl!, e.clientX, e.clientY);
     if (sbox) {
       const pt = toSvg(svgEl!, e.clientX, e.clientY);
       sbox.x1 = pt.x;
@@ -137,9 +144,16 @@
       drag = null;
     }
     if (linking) {
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      const target = el?.closest('[data-id]')?.getAttribute('data-id');
-      if (target && target !== linking.from) store.addLink(linking.from, target, store.mode === 'visual' ? 'visual' : 'access');
+      const moved = Math.hypot(e.clientX - linking.cx, e.clientY - linking.cy) > 4;
+      if (!moved) {
+        // a click: start a link, or finish one started earlier (maybe on another floor)
+        store.clickLink(linking.from, linkKind);
+      } else {
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const target = el?.closest('[data-id]')?.getAttribute('data-id');
+        if (target && target !== linking.from) store.addLink(linking.from, target, linkKind);
+        store.linkStart = null;
+      }
       linking = null;
     }
     if (bgDown) {
@@ -210,12 +224,12 @@
   // links that leave this floor, fanned out per space so several stairs from one space don't overlap
   const stubSlots = $derived.by(() => {
     const per = new Map<string, string[]>();
-    for (const l of accessLinks) {
+    for (const l of [...accessLinks, ...visualLinks]) {
       const a = nodeById.get(l.a);
       const b = nodeById.get(l.b);
       if (!a || !b || isHere(a) === isHere(b)) continue;
       const from = isHere(a) ? a.id : b.id;
-      per.set(from, [...(per.get(from) ?? []), l.a + '|' + l.b]);
+      per.set(from, [...(per.get(from) ?? []), l.kind + l.a + '|' + l.b]);
     }
     return per;
   });
@@ -287,12 +301,13 @@
       {#if a && b && isHere(a) !== isHere(b)}
         {@const from = isHere(a) ? a : b}
         {@const to = isHere(a) ? b : a}
-        {@const e = stub(from, l.a + '|' + l.b)}
+        {@const e = stub(from, l.kind + l.a + '|' + l.b)}
         {@const sel = store.selectedLink && sameLink(store.selectedLink, l)}
         <g class="vert" role="presentation" onpointerdown={(ev) => linkDown(ev, l)}>
           <line x1={from.x} y1={from.y} x2={e.x} y2={e.y} stroke={sel ? '#e07a1f' : '#111'} stroke-width={(sel ? 3 : 1.4) * unit} />
           <circle cx={e.x} cy={e.y} r={3 * unit} fill="#111" />
-          <text x={e.x + (e.left ? -5 : 5) * unit} y={e.y} text-anchor={e.left ? 'end' : 'start'} font-size={9 * unit} dominant-baseline="central" fill="#111" paint-order="stroke" stroke="#fff" stroke-width={3 * unit}>↕ {floorName(to)} · {to.label}</text>
+          <!-- svelte-ignore a11y_click_events_have_key_events -->
+          <text role="link" tabindex="-1" class="goto" onpointerdown={(ev) => { ev.stopPropagation(); store.goTo(to.id); }} aria-label={t.goToSpace(to.label, floorName(to))} x={e.x + (e.left ? -5 : 5) * unit} y={e.y} text-anchor={e.left ? 'end' : 'start'} font-size={9 * unit} dominant-baseline="central" fill="#111" paint-order="stroke" stroke="#fff" stroke-width={3 * unit}>↕ {floorName(to)} · {to.label}</text>
         </g>
       {:else if a && b && isHere(a) && isHere(b)}
         {@const sel = store.selectedLink && sameLink(store.selectedLink, l)}
@@ -303,7 +318,18 @@
     {#each visualLinks as l (l.a + '|' + l.b + 'v')}
       {@const a = nodeById.get(l.a)}
       {@const b = nodeById.get(l.b)}
-      {#if a && b && isHere(a) && isHere(b)}
+      {#if a && b && isHere(a) !== isHere(b)}
+        {@const from = isHere(a) ? a : b}
+        {@const to = isHere(a) ? b : a}
+        {@const e = stub(from, l.kind + l.a + '|' + l.b)}
+        {@const sel = store.selectedLink && sameLink(store.selectedLink, l)}
+        <g class="vert" role="presentation" onpointerdown={(ev) => linkDown(ev, l)}>
+          <line x1={from.x} y1={from.y} x2={e.x} y2={e.y} class="vis" stroke={sel ? '#e07a1f' : '#111'} stroke-width={(sel ? 2.6 : 1.6) * unit} stroke-dasharray={`${1.5 * unit} ${3 * unit}`} />
+          <circle cx={e.x} cy={e.y} r={3 * unit} fill="#fff" stroke="#111" stroke-width={unit} />
+          <!-- svelte-ignore a11y_click_events_have_key_events -->
+          <text role="link" tabindex="-1" class="goto" onpointerdown={(ev) => { ev.stopPropagation(); store.goTo(to.id); }} aria-label={t.goToSpace(to.label, floorName(to))} x={e.x + (e.left ? -5 : 5) * unit} y={e.y} text-anchor={e.left ? 'end' : 'start'} font-size={9 * unit} dominant-baseline="central" fill="#111" paint-order="stroke" stroke="#fff" stroke-width={3 * unit}>⋯ {floorName(to)} · {to.label}</text>
+        </g>
+      {:else if a && b && isHere(a) && isHere(b)}
         {@const sel = store.selectedLink && sameLink(store.selectedLink, l)}
         <path d={curve(a, b)} class="vis" stroke-width={(sel ? 2.6 : 1.6) * unit} stroke={sel ? '#e07a1f' : '#111'} />
         <path role="presentation" data-ui d={curve(a, b)} fill="none" stroke="transparent" stroke-width={10 * unit} onpointerdown={(e) => linkDown(e, l)} />
@@ -311,6 +337,15 @@
     {/each}
   </g>
 
+  {#if pending && !linking}
+    {@const a = nodeById.get(pending.id)}
+    {#if a && isHere(a)}
+      <circle data-ui cx={a.x} cy={a.y} r={r + 7 * unit} fill="none" stroke="#e07a1f" stroke-width={2.5 * unit} stroke-dasharray={`${4 * unit} ${3 * unit}`} pointer-events="none" />
+      {#if pointer}
+        <line data-ui x1={a.x} y1={a.y} x2={pointer.x} y2={pointer.y} stroke="#e07a1f" stroke-width={1.5 * unit} stroke-dasharray={`${4 * unit} ${4 * unit}`} pointer-events="none" />
+      {/if}
+    {/if}
+  {/if}
   {#if linking}
     {@const a = nodeById.get(linking.from)}
     {#if a}
@@ -360,6 +395,12 @@
 </svg>
 
 <style>
+  /* clicking a space focuses it; the selection ring already shows it, so no browser outline */
+  .nd:focus,
+  .nd:focus-visible,
+  :global(.goto:focus) {
+    outline: none;
+  }
   .view {
     width: 100%;
     height: 100%;
@@ -374,5 +415,9 @@
   .nd,
   .vert {
     cursor: pointer;
+  }
+  .goto:hover {
+    fill: #e07a1f;
+    text-decoration: underline;
   }
 </style>

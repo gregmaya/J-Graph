@@ -49,11 +49,19 @@
           .filter((x) => x.nodes.length)
       : [],
   );
-  function linkAcross(e: Event) {
+  function linkAcross(e: Event, kind: 'access' | 'visual' = 'access') {
     const el = e.target as HTMLSelectElement;
-    if (one && el.value) store.addLink(one.id, el.value, 'access');
+    if (one && el.value) store.addLink(one.id, el.value, kind);
     el.selectedIndex = 0;
   }
+  const otherFloorVisual = $derived(
+    one && many && p.settings.visualLayer
+      ? p.floors
+          .filter((f) => f.id !== floorOf(p, one))
+          .map((f) => ({ f, nodes: p.nodes.filter((n) => floorOf(p, n) === f.id && !store.hasLink(one.id, n.id, 'visual')) }))
+          .filter((x) => x.nodes.length)
+      : [],
+  );
   function setFloor(e: Event) {
     const v = (e.target as HTMLSelectElement).value;
     store.moveToFloor([...store.selected], v);
@@ -107,9 +115,22 @@
       {#if !store.readonly && otherFloorSpaces.length}
         <div class="row">
           <label for="lnk">↕</label>
-          <select id="lnk" onchange={linkAcross}>
+          <select id="lnk" onchange={(e) => linkAcross(e)}>
             <option value="" disabled selected>{t.linkOtherFloor}</option>
             {#each otherFloorSpaces as g (g.f.id)}
+              <optgroup label={g.f.name}>
+                {#each g.nodes as n (n.id)}<option value={n.id}>{n.label}</option>{/each}
+              </optgroup>
+            {/each}
+          </select>
+        </div>
+      {/if}
+      {#if !store.readonly && otherFloorVisual.length}
+        <div class="row">
+          <label for="vlnk">⋯</label>
+          <select id="vlnk" onchange={(e) => linkAcross(e, 'visual')}>
+            <option value="" disabled selected>{t.visualOtherFloor}</option>
+            {#each otherFloorVisual as g (g.f.id)}
               <optgroup label={g.f.name}>
                 {#each g.nodes as n (n.id)}<option value={n.id}>{n.label}</option>{/each}
               </optgroup>

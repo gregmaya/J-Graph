@@ -102,6 +102,12 @@
 </svg>
 
 <style>
+  /* clicking a space focuses it; the selection ring already shows it, so no browser outline */
+  .nd:focus,
+  .nd:focus-visible,
+  :global(.goto:focus) {
+    outline: none;
+  }
   .view {
     width: 100%;
     height: 100%;

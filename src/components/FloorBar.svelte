@@ -9,6 +9,8 @@
   const floor = $derived(p.floors.find((f) => f.id === cur));
   const idx = $derived(p.floors.findIndex((f) => f.id === cur));
   const many = $derived(p.floors.length > 1);
+  let menu = $state<HTMLDetailsElement>();
+  const close = () => menu?.removeAttribute('open');
 
   function add() {
     store.addFloor(t.newFloorName(p.floors.length + 1));
@@ -46,29 +48,39 @@
     {#if many}
       <!-- top floor first, as in a section -->
       {#each [...p.floors].reverse() as f (f.id)}
-        <button role="tab" class="tab" class:on={f.id === cur} aria-selected={f.id === cur} onclick={() => (store.activeFloor = f.id)} ondblclick={rename}>{f.name}</button>
+        <button role="tab" class="tab" class:on={f.id === cur} class:waiting={!!store.linkStart && f.id !== cur} aria-selected={f.id === cur} onclick={() => (store.activeFloor = f.id)} ondblclick={rename}>{f.name}</button>
       {/each}
     {/if}
     {#if !store.readonly}
       <span class="tools">
         <button class="small" onclick={add} title={t.addFloor}>+ {t.addFloor}</button>
-        {#if many}
-          <button class="small" onclick={rename}>{t.renameFloor}</button>
-          <button class="small icon" onclick={() => store.moveFloor(cur, 1)} disabled={idx === p.floors.length - 1} title={t.floorUp} aria-label={t.floorUp}>↑</button>
-          <button class="small icon" onclick={() => store.moveFloor(cur, -1)} disabled={idx === 0} title={t.floorDown} aria-label={t.floorDown}>↓</button>
-          <button class="small" onclick={remove}>{t.deleteFloor}</button>
-        {/if}
-        {#if p.images.length && (many || p.images.length > 1)}
-          <label class="small">{t.image}
-            <select value={floor?.imageId ?? ''} onchange={chooseImage}>
-              <option value="">{t.noImage}</option>
-              {#each p.images as im, i (im.id)}<option value={im.id}>{t.imageN(i + 1)} ({im.width}×{im.height})</option>{/each}
-              <option value="__new">{t.loadNewImage}</option>
-            </select>
-          </label>
-        {/if}
         {#if floor?.imageId}
           <button class="small" onclick={() => store.startCrop()}>{t.crop}</button>
+        {/if}
+        {#if many || p.images.length}
+          <details class="menu" bind:this={menu}>
+            <summary class="small">{t.floorMenu}: {floor?.name} ▾</summary>
+            <div class="pop">
+              {#if many}
+                <button onclick={() => { rename(); close(); }}>{t.renameFloor}…</button>
+                <p class="note">{t.floorOrderNote}</p>
+                <button onclick={() => store.moveFloor(cur, 1)} disabled={idx === p.floors.length - 1}>↑ {t.floorUp}</button>
+                <button onclick={() => store.moveFloor(cur, -1)} disabled={idx === 0}>↓ {t.floorDown}</button>
+                <hr />
+              {/if}
+              <label>{t.image}
+                <select value={floor?.imageId ?? ''} onchange={(e) => { chooseImage(e); close(); }}>
+                  <option value="">{t.noImage}</option>
+                  {#each p.images as im, i (im.id)}<option value={im.id}>{t.imageN(i + 1)} ({im.width}×{im.height})</option>{/each}
+                  <option value="__new">{t.loadNewImage}</option>
+                </select>
+              </label>
+              {#if many}
+                <hr />
+                <button class="danger" onclick={() => { close(); remove(); }}>{t.deleteFloor}…</button>
+              {/if}
+            </div>
+          </details>
         {/if}
       </span>
     {/if}
@@ -90,6 +102,10 @@
     font-size: 12px;
     padding: 2px 8px;
   }
+  .tab.waiting {
+    border-color: var(--accent);
+    border-style: dashed;
+  }
   .tools {
     display: flex;
     gap: 2px;
@@ -102,16 +118,63 @@
     font-size: 12px;
     padding: 2px 6px;
   }
-  .icon {
-    padding: 2px 4px;
+  .menu {
+    position: relative;
   }
-  label.small {
+  .menu summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .pop {
+    position: absolute;
+    left: 0;
+    top: 22px;
+    z-index: 30;
+    background: #fff;
+    border: 1px solid #111;
+    min-width: 240px;
+    padding: 4px 0;
     display: flex;
-    gap: 4px;
-    align-items: center;
+    flex-direction: column;
+    box-shadow: 3px 3px 0 #0001;
   }
-  label select {
+  .pop button {
+    border: 0;
+    text-align: left;
+    padding: 4px 12px;
+    font-size: 12.5px;
+  }
+  .pop button:hover:not(:disabled) {
+    background: #fdf1e6;
+  }
+  .pop label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: 12.5px;
+  }
+  .pop select {
     font-size: 12px;
+    flex: 1;
+  }
+  .pop hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 4px 0;
+    width: 100%;
+  }
+  .note {
+    margin: 2px 12px;
+    font-size: 11px;
+    color: #777;
+  }
+  .danger {
+    color: #a23b00;
   }
   .hint {
     color: var(--accent);

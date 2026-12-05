@@ -36,6 +36,33 @@ class Store {
   selectedLink = $state<GLink | null>(null);
   hovered = $state<string | null>(null);
   readonly = $state(false);
+  /** A link being made by clicking two spaces (possibly on different floors). */
+  linkStart = $state<{ id: string; kind: LinkKind } | null>(null);
+
+  /** Click-to-link: the first click starts, the second (on any floor) finishes. */
+  clickLink(id: string, kind: LinkKind) {
+    if (!this.linkStart || this.linkStart.kind !== kind) {
+      this.linkStart = { id, kind };
+      return;
+    }
+    if (this.linkStart.id === id) {
+      this.linkStart = null;
+      return;
+    }
+    const from = this.linkStart.id;
+    this.linkStart = null;
+    if (this.hasLink(from, id, kind)) this.removeLink({ a: from, b: id, kind });
+    else this.addLink(from, id, kind);
+  }
+
+  /** Show the floor a space is on and select it. */
+  goTo(id: string) {
+    const n = this.project.nodes.find((x) => x.id === id);
+    if (!n) return;
+    this.activeFloor = floorOf(this.project, n);
+    this.select(id);
+  }
+
   /** Floor shown in the plan view (not saved; the first floor on load). */
   activeFloor = $state('f1');
   /** Floor whose crop is being edited, if any. */

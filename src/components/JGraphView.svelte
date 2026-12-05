@@ -72,6 +72,9 @@
   function nodeDown(e: PointerEvent, id: string) {
     e.stopPropagation();
     if (store.pickOrigins && !source) store.toggleOrigin(id);
+    else if (!source && !store.readonly && (store.mode === 'link' || store.mode === 'visual'))
+      // the J-graph shows every floor, so it is a quick place to link floors
+      store.clickLink(id, store.mode === 'visual' ? 'visual' : 'access');
     else store.select(id, e.shiftKey || e.metaKey || e.ctrlKey);
   }
 
@@ -181,6 +184,9 @@
           {#if sel || store.hovered === n.id}
             <circle data-ui cx={pos.x} cy={pos.y} r={r + 6} fill="#e07a1f" opacity={sel ? 0.9 : 0.35} />
           {/if}
+          {#if !source && store.linkStart?.id === n.id && (store.mode === 'link' || store.mode === 'visual')}
+            <circle data-ui cx={pos.x} cy={pos.y} r={r + 7} fill="none" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="4 3" />
+          {/if}
           {#if originSet.has(n.id)}
             <circle class="origin-ring" cx={pos.x} cy={pos.y} r={r + 4} stroke-width="2" />
           {/if}
@@ -211,6 +217,12 @@
 </svg>
 
 <style>
+  /* clicking a space focuses it; the selection ring already shows it, so no browser outline */
+  .nd:focus,
+  .nd:focus-visible,
+  :global(.goto:focus) {
+    outline: none;
+  }
   .view {
     width: 100%;
     height: 100%;
