@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "name": "Two-bedroom flat (ResPlan 14509)",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Plan",
+      "imageId": "plan",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Liv",
+      "label": "Liv",
+      "x": 508.2,
+      "y": 516.1,
+      "group": "g-day",
+      "floor": "f1"
+    },
+    {
+      "id": "Kit",
+      "label": "Kit",
+      "x": 559.4,
+      "y": 213.9,
+      "group": "g-day",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed1",
+      "label": "Bed1",
+      "x": 194.2,
+      "y": 274.5,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed2",
+      "label": "Bed2",
+      "x": 194.2,
+      "y": 562.5,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath1",
+      "label": "Bath1",
+      "x": 398.1,
+      "y": 226.5,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath2",
+      "label": "Bath2",
+      "x": 594.0,
+      "y": 777.4,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "X",
+      "label": "X",
+      "x": 455.7,
+      "y": 776.6,
+      "group": null,
+      "exterior": true,
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "Bed1",
+      "b": "Bath1",
+      "kind": "access"
+    },
+    {
+      "a": "Kit",
+      "b": "Bath1",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bath2",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed1",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed2",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Kit",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "X",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g-day",
+      "name": "Living and kitchen",
+      "color": "#e07a1f"
+    },
+    {
+      "id": "g-bed",
+      "name": "Bedrooms",
+      "color": "#3b6ea5"
+    },
+    {
+      "id": "g-wet",
+      "name": "Bathrooms",
+      "color": "#5a9a57"
+    }
+  ],
+  "origins": [],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.55,
+    "planVisible": true
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "name": "Three-bedroom flat (ResPlan 14818)",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Plan",
+      "imageId": "plan",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Liv",
+      "label": "Liv",
+      "x": 587.2,
+      "y": 439.2,
+      "group": "g-day",
+      "floor": "f1"
+    },
+    {
+      "id": "Kit",
+      "label": "Kit",
+      "x": 341.0,
+      "y": 544.8,
+      "group": "g-day",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed1",
+      "label": "Bed1",
+      "x": 245.3,
+      "y": 174.1,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed2",
+      "label": "Bed2",
+      "x": 539.3,
+      "y": 211.4,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed3",
+      "label": "Bed3",
+      "x": 252.5,
+      "y": 375.1,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath1",
+      "label": "Bath1",
+      "x": 400.6,
+      "y": 162.2,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath2",
+      "label": "Bath2",
+      "x": 88.4,
+      "y": 291.1,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath3",
+      "label": "Bath3",
+      "x": 566.0,
+      "y": 373.4,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath4",
+      "label": "Bath4",
+      "x": 211.0,
+      "y": 493.1,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "Bal1",
+      "label": "Bal1",
+      "x": 536.5,
+      "y": 64.2,
+      "group": "g-out",
+      "floor": "f1"
+    },
+    {
+      "id": "Bal2",
+      "label": "Bal2",
+      "x": 90.9,
+      "y": 172.9,
+      "group": "g-out",
+      "floor": "f1"
+    },
+    {
+      "id": "Bal3",
+      "label": "Bal3",
+      "x": 718.7,
+      "y": 388.7,
+      "group": "g-out",
+      "floor": "f1"
+    },
+    {
+      "id": "Bal4",
+      "label": "Bal4",
+      "x": 94.3,
+      "y": 417.1,
+      "group": "g-out",
+      "floor": "f1"
+    },
+    {
+      "id": "X",
+      "label": "X",
+      "x": 860.0,
+      "y": 630.6,
+      "group": null,
+      "exterior": true,
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "Bed1",
+      "b": "Bal2",
+      "kind": "access"
+    },
+    {
+      "a": "Bed1",
+      "b": "Bath1",
+      "kind": "access"
+    },
+    {
+      "a": "Bed2",
+      "b": "Bal1",
+      "kind": "access"
+    },
+    {
+      "a": "Bed2",
+      "b": "Bath3",
+      "kind": "access"
+    },
+    {
+      "a": "Bed3",
+      "b": "Bal4",
+      "kind": "access"
+    },
+    {
+      "a": "Bed3",
+      "b": "Bath2",
+      "kind": "access"
+    },
+    {
+      "a": "Bed3",
+      "b": "Bath4",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bal3",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed1",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed2",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed3",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Kit",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "X",
+      "kind": "access"
+    },
+    {
+      "a": "Bath3",
+      "b": "Bal3",
+      "kind": "visual"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g-day",
+      "name": "Living and kitchen",
+      "color": "#e07a1f"
+    },
+    {
+      "id": "g-bed",
+      "name": "Bedrooms",
+      "color": "#3b6ea5"
+    },
+    {
+      "id": "g-wet",
+      "name": "Bathrooms",
+      "color": "#5a9a57"
+    },
+    {
+      "id": "g-out",
+      "name": "Balconies",
+      "color": "#8a6d3b"
+    }
+  ],
+  "origins": [],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.55,
+    "planVisible": true
+  }
+}

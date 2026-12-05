@@ -15,6 +15,26 @@ test('sample library: gallery, start from the graph or blank, attribution everyw
   ok((await card.textContent())!.includes('graph included'), 'card says a graph is included');
   ok(await card.locator('img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), 'thumbnail loads');
 
+  // categories: chips appear once there is more than one
+  const chips = pg.locator('.chips [role=tab]');
+  await expect(chips).toHaveText(['All', 'Canon buildings', 'Everyday dwellings']);
+  await chips.filter({ hasText: 'Everyday dwellings' }).click();
+  const flats = pg.locator('[data-sample^="resplan-"]');
+  await expect(flats).toHaveCount(10);
+  await expect(pg.locator('[data-sample="casa-rio-frio"]')).toHaveCount(0);
+  const flat = flats.first();
+  ok((await flat.textContent())!.includes('ResPlan dataset'), 'dwelling credited to ResPlan');
+  const spaces = Number((await flat.locator('.stats').textContent())!.match(/(\d+) spaces/)![1]);
+  await flat.getByRole('button', { name: 'Start from the graph' }).click();
+  await expect(pg).toHaveURL(/#\/app/);
+  await pg.locator('.table-pane .drawer').click();
+  await expect(pg.locator('tbody tr[data-row]')).toHaveCount(spaces);
+  await expect(pg.locator('.plan-pane .attr')).toContainText('ResPlan');
+  ok((await pg.locator('.notes').textContent())!.includes('exterior (default)'), 'flat starts from its exterior');
+  await pg.locator('.table-pane .drawer').click();
+  await pg.goto(BASE + '#/samples');
+  await chips.filter({ hasText: 'All' }).click();
+
   // start from the provided graph
   await card.getByRole('button', { name: 'Start from the graph' }).click();
   await expect(pg).toHaveURL(/#\/app/);

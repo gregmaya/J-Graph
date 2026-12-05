@@ -53,7 +53,18 @@ Details: [`docs/samples.md`](../../samples.md), [`docs/samples.schema.json`](../
   - pytest checks that the library check catches broken samples;
   - a Playwright test covers gallery → start from graph → exports → start blank → new project.
 
-### PR 2: Everyday dwellings from ResPlan (~10, then ~50)
+### PR 2: Everyday dwellings from ResPlan (~10 done; ~50 next)
+
+**Done (10 samples).** As built:
+- The pickle was scanned without unpickling: it only refers to `shapely.io.from_wkb` and two numpy number types. It's opened with an unpickler that allows exactly those; a test proves it refuses anything else.
+- All inputs are pinned by SHA-256, and `resplan_utils.py` was read before use.
+- Survey of 400 plans: all have a front door, 7 needed a fallback link, sizes run 6–18 spaces (median 9), and 78% are trees.
+- **Balcony rule** (refined after looking at the drawings): a balcony with no door is reached through *one* window (from the living room, else the kitchen, else a bedroom); every other window stays a visual link. Treating all balcony windows as doors had linked bathrooms to balconies.
+- **No floor areas in titles:** ResPlan's `area` field may include more than the flat.
+- **Licence note:** the repository's `LICENSE` says CC BY 4.0 for the data we use, but its `croissant.json` describes the Kaggle release as CC BY-NC-SA 4.0. Both are recorded in `public/samples/dwellings/PROVENANCE.md`.
+- To rebuild: `RESPLAN_DIR=<folder with the pinned files> RESPLAN_N=10 python -m samples build dwellings`.
+
+The original plan for this PR:
 
 - **Source:** ResPlan, https://github.com/m-agour/ResPlan (CC BY 4.0 data, MIT code; derived from public real-estate listings; plans can be withdrawn through their `TAKEDOWN.md` / `REMOVED.md`, which the adapter honours).
 - **Step 0** (after open question 2): survey the pinned file for the share of plans with a front door, needing `fallback` links, with window links, and the spread of sizes; this sets the curation thresholds.

@@ -241,6 +241,7 @@ export const en = {
   credits: [
     ['Concept, method and design', 'Greg Maya'],
     ['Example', 'Casa en Río Frío, Rogelio Salmona (2000). Plans: Fundación Rogelio Salmona.'],
+    ['Sample plans', 'Everyday dwellings: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0, redrawn for J-Graph.'],
     ['Licence', 'MIT. Source code, Python companion and notebook on GitHub.'],
   ] as [string, string][],
   portfolio: 'Greg Maya’s portfolio',
