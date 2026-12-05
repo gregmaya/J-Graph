@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+  import { tick } from 'svelte';
   import { help } from '../lib/help';
   import { references } from '../lib/references';
   import { t } from '../lib/strings';
@@ -13,6 +14,7 @@
   const uid = ++counter;
   const open = $derived(openTopic === uid);
   let btn: HTMLButtonElement;
+  let pop = $state<HTMLDivElement>();
   let pos = $state({ left: 0, top: 0 });
 
   function toggle() {
@@ -24,6 +26,12 @@
     const w = Math.min(320, window.innerWidth - 16);
     pos = { left: Math.max(8, Math.min(b.left - 8, window.innerWidth - w - 8)), top: b.bottom + 6 };
     openTopic = uid;
+    // if it would run off the bottom, open it above the button instead
+    tick().then(() => {
+      if (!pop) return;
+      const h = pop.offsetHeight;
+      if (pos.top + h > window.innerHeight - 8) pos = { ...pos, top: Math.max(8, b.top - 6 - h) };
+    });
   }
 
   function onWindowDown(e: PointerEvent) {
@@ -38,7 +46,7 @@
 
 <button bind:this={btn} class="help-btn" class:on={open} onclick={toggle} aria-expanded={open} aria-label={`Explain: ${h.title}`} title={h.title}>?</button>
 {#if open}
-  <div class="help-pop" role="dialog" aria-label={h.title} style:left="{pos.left}px" style:top="{pos.top}px">
+  <div bind:this={pop} class="help-pop" role="dialog" aria-label={h.title} style:left="{pos.left}px" style:top="{pos.top}px">
     <div class="hd">
       <strong>{h.title}</strong>
       <button class="x" onclick={() => (openTopic = null)} aria-label={t.close}>×</button>
@@ -79,6 +87,13 @@
     font-size: 13px;
     line-height: 1.45;
     box-shadow: 3px 3px 0 #0001;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+    /* popups sit inside table cells: don't inherit their no-wrap, alignment or fonts */
+    white-space: normal;
+    overflow-wrap: break-word;
+    font-family: var(--sans);
+    font-style: normal;
     text-align: left;
     font-weight: normal;
     text-transform: none;
