@@ -1,0 +1,4098 @@
+{
+  "format": 1,
+  "name": "London Underground: stations",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Map",
+      "imageId": "map",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ACT",
+      "label": "ACT",
+      "name": "Acton Town",
+      "x": 556.7,
+      "y": 529.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "ALD",
+      "label": "ALD",
+      "name": "Aldgate",
+      "x": 849.0,
+      "y": 503.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "ALE",
+      "label": "ALE",
+      "name": "Aldgate East",
+      "x": 854.5,
+      "y": 500.7,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "ALP",
+      "label": "ALP",
+      "name": "Alperton",
+      "x": 528.5,
+      "y": 441.7,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "AME",
+      "label": "AME",
+      "name": "Amersham",
+      "x": 87.7,
+      "y": 134.2,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "ANG",
+      "label": "ANG",
+      "name": "Angel",
+      "x": 807.6,
+      "y": 463.1,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "ARC",
+      "label": "ARC",
+      "name": "Archway",
+      "x": 764.5,
+      "y": 384.7,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "ARN",
+      "label": "ARN",
+      "name": "Arnos Grove",
+      "x": 766.9,
+      "y": 268.1,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "ARS",
+      "label": "ARS",
+      "name": "Arsenal",
+      "x": 806.3,
+      "y": 400.7,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "BAC",
+      "label": "BAC",
+      "name": "Barons Court",
+      "x": 651.9,
+      "y": 557.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BAG",
+      "label": "BAG",
+      "name": "Barkingside",
+      "x": 1084.9,
+      "y": 338.0,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "BAI",
+      "label": "BAI",
+      "name": "Barking",
+      "x": 1075.0,
+      "y": 445.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BAK",
+      "label": "BAK",
+      "name": "Baker Street",
+      "x": 733.4,
+      "y": 483.4,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BAL",
+      "label": "BAL",
+      "name": "Balham",
+      "x": 738.5,
+      "y": 665.9,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "BAN",
+      "label": "BAN",
+      "name": "Bank",
+      "x": 830.6,
+      "y": 505.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BAR",
+      "label": "BAR",
+      "name": "Barbican",
+      "x": 817.9,
+      "y": 489.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BAT",
+      "label": "BAT",
+      "name": "Battersea Power Station",
+      "x": 754.5,
+      "y": 582.9,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "BAY",
+      "label": "BAY",
+      "name": "Bayswater",
+      "x": 688.6,
+      "y": 508.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BEC",
+      "label": "BEC",
+      "name": "Becontree",
+      "x": 1139.4,
+      "y": 443.0,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "BEL",
+      "label": "BEL",
+      "name": "Belsize Park",
+      "x": 722.5,
+      "y": 419.6,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "BER",
+      "label": "BER",
+      "name": "Bermondsey",
+      "x": 866.4,
+      "y": 540.2,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "BET",
+      "label": "BET",
+      "name": "Bethnal Green",
+      "x": 878.3,
+      "y": 473.0,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "BLA",
+      "label": "BLA",
+      "name": "Blackfriars",
+      "x": 809.5,
+      "y": 509.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BLC",
+      "label": "BLC",
+      "name": "Blackhorse Road",
+      "x": 898.6,
+      "y": 335.4,
+      "floor": "f1",
+      "group": "lVIC"
+    },
+    {
+      "id": "BON",
+      "label": "BON",
+      "name": "Bond Street",
+      "x": 743.8,
+      "y": 502.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BOR",
+      "label": "BOR",
+      "name": "Borough",
+      "x": 823.4,
+      "y": 533.2,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "BOS",
+      "label": "BOS",
+      "name": "Boston Manor",
+      "x": 492.0,
+      "y": 546.1,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "BOU",
+      "label": "BOU",
+      "name": "Bounds Green",
+      "x": 780.0,
+      "y": 289.3,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "BOW",
+      "label": "BOW",
+      "name": "Bow Road",
+      "x": 922.5,
+      "y": 473.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BRE",
+      "label": "BRE",
+      "name": "Brent Cross",
+      "x": 651.9,
+      "y": 359.1,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "BRI",
+      "label": "BRI",
+      "name": "Brixton",
+      "x": 794.0,
+      "y": 621.4,
+      "floor": "f1",
+      "group": "lVIC"
+    },
+    {
+      "id": "BRO",
+      "label": "BRO",
+      "name": "Bromley-by-Bow",
+      "x": 941.7,
+      "y": 480.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BUC",
+      "label": "BUC",
+      "name": "Buckhurst Hill",
+      "x": 1025.2,
+      "y": 243.8,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "BUR",
+      "label": "BUR",
+      "name": "Burnt Oak",
+      "x": 579.8,
+      "y": 298.9,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "CAL",
+      "label": "CAL",
+      "name": "Caledonian Road",
+      "x": 788.0,
+      "y": 424.4,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "CAM",
+      "label": "CAM",
+      "name": "Camden Town",
+      "x": 753.8,
+      "y": 445.5,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "CAN",
+      "label": "CAN",
+      "name": "Canada Water",
+      "x": 886.3,
+      "y": 539.6,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "CAO",
+      "label": "CAO",
+      "name": "Cannon Street",
+      "x": 828.5,
+      "y": 509.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "CAP",
+      "label": "CAP",
+      "name": "Canons Park",
+      "x": 535.7,
+      "y": 287.4,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "CAT",
+      "label": "CAT",
+      "name": "Canning Town",
+      "x": 969.9,
+      "y": 503.7,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "CAW",
+      "label": "CAW",
+      "name": "Canary Wharf",
+      "x": 931.3,
+      "y": 527.4,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "CHA",
+      "label": "CHA",
+      "name": "Chalfont & Latimer",
+      "x": 154.1,
+      "y": 148.6,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "CHC",
+      "label": "CHC",
+      "name": "Charing Cross",
+      "x": 779.2,
+      "y": 517.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "CHE",
+      "label": "CHE",
+      "name": "Chesham",
+      "x": 82.3,
+      "y": 62.6,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "CHF",
+      "label": "CHF",
+      "name": "Chalk Farm",
+      "x": 738.2,
+      "y": 434.0,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "CHI",
+      "label": "CHI",
+      "name": "Chigwell",
+      "x": 1066.2,
+      "y": 264.3,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "CHL",
+      "label": "CHL",
+      "name": "Chancery Lane",
+      "x": 798.7,
+      "y": 493.5,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "CHO",
+      "label": "CHO",
+      "name": "Chorleywood",
+      "x": 215.3,
+      "y": 180.2,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "CHP",
+      "label": "CHP",
+      "name": "Chiswick Park",
+      "x": 574.3,
+      "y": 548.6,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "CLA",
+      "label": "CLA",
+      "name": "Clapham Common",
+      "x": 759.7,
+      "y": 623.6,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "CLN",
+      "label": "CLN",
+      "name": "Clapham North",
+      "x": 771.7,
+      "y": 616.2,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "CLS",
+      "label": "CLS",
+      "name": "Clapham South",
+      "x": 746.1,
+      "y": 644.5,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "COC",
+      "label": "COC",
+      "name": "Cockfosters",
+      "x": 744.6,
+      "y": 186.1,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "COL",
+      "label": "COL",
+      "name": "Colindale",
+      "x": 599.7,
+      "y": 315.6,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "COV",
+      "label": "COV",
+      "name": "Covent Garden",
+      "x": 779.6,
+      "y": 505.7,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "COW",
+      "label": "COW",
+      "name": "Colliers Wood",
+      "x": 703.0,
+      "y": 723.9,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "CRO",
+      "label": "CRO",
+      "name": "Croxley",
+      "x": 325.6,
+      "y": 195.7,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "DAG",
+      "label": "DAG",
+      "name": "Dagenham East",
+      "x": 1195.1,
+      "y": 433.4,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "DAH",
+      "label": "DAH",
+      "name": "Dagenham Heathway",
+      "x": 1168.5,
+      "y": 439.8,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "DEB",
+      "label": "DEB",
+      "name": "Debden",
+      "x": 1078.1,
+      "y": 200.8,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "DOL",
+      "label": "DOL",
+      "name": "Dollis Hill",
+      "x": 616.1,
+      "y": 416.1,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "EAC",
+      "label": "EAC",
+      "name": "Ealing Common",
+      "x": 544.9,
+      "y": 512.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "EAF",
+      "label": "EAF",
+      "name": "East Finchley",
+      "x": 721.7,
+      "y": 335.2,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "EAH",
+      "label": "EAH",
+      "name": "East Ham",
+      "x": 1031.9,
+      "y": 445.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "EAL",
+      "label": "EAL",
+      "name": "Ealing Broadway",
+      "x": 526.1,
+      "y": 501.8,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "EAP",
+      "label": "EAP",
+      "name": "East Putney",
+      "x": 655.2,
+      "y": 630.7,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "EAR",
+      "label": "EAR",
+      "name": "Earl’s Court",
+      "x": 680.6,
+      "y": 554.4,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "EAS",
+      "label": "EAS",
+      "name": "East Acton",
+      "x": 603.3,
+      "y": 498.0,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "EAT",
+      "label": "EAT",
+      "name": "Eastcote",
+      "x": 389.1,
+      "y": 359.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "EDA",
+      "label": "EDA",
+      "name": "Edgware Road",
+      "x": 714.0,
+      "y": 489.1,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "EDG",
+      "label": "EDG",
+      "name": "Edgware",
+      "x": 565.1,
+      "y": 273.3,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "EDW",
+      "label": "EDW",
+      "name": "Edgware Road",
+      "x": 717.5,
+      "y": 489.7,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "ELE",
+      "label": "ELE",
+      "name": "Elephant & Castle",
+      "x": 813.9,
+      "y": 545.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "ELM",
+      "label": "ELM",
+      "name": "Elm Park",
+      "x": 1241.3,
+      "y": 421.2,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "EMB",
+      "label": "EMB",
+      "name": "Embankment",
+      "x": 782.6,
+      "y": 519.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "EPP",
+      "label": "EPP",
+      "name": "Epping",
+      "x": 1121.0,
+      "y": 89.2,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "ESQ",
+      "label": "ESQ",
+      "name": "Euston Square",
+      "x": 763.4,
+      "y": 476.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "EUS",
+      "label": "EUS",
+      "name": "Euston",
+      "x": 767.2,
+      "y": 470.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "FAI",
+      "label": "FAI",
+      "name": "Fairlop",
+      "x": 1088.5,
+      "y": 314.9,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "FAR",
+      "label": "FAR",
+      "name": "Farringdon",
+      "x": 807.5,
+      "y": 488.4,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "FIC",
+      "label": "FIC",
+      "name": "Finchley Road",
+      "x": 699.6,
+      "y": 427.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "FIN",
+      "label": "FIN",
+      "name": "Finchley Central",
+      "x": 680.9,
+      "y": 302.7,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "FIP",
+      "label": "FIP",
+      "name": "Finsbury Park",
+      "x": 805.5,
+      "y": 386.6,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "FUL",
+      "label": "FUL",
+      "name": "Fulham Broadway",
+      "x": 679.3,
+      "y": 580.5,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "GAN",
+      "label": "GAN",
+      "name": "Gants Hill",
+      "x": 1052.7,
+      "y": 359.1,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "GLO",
+      "label": "GLO",
+      "name": "Gloucester Road",
+      "x": 695.7,
+      "y": 547.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "GOD",
+      "label": "GOD",
+      "name": "Goldhawk Road",
+      "x": 632.7,
+      "y": 531.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "GOL",
+      "label": "GOL",
+      "name": "Golders Green",
+      "x": 679.7,
+      "y": 368.7,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "GOO",
+      "label": "GOO",
+      "name": "Goodge Street",
+      "x": 765.3,
+      "y": 487.8,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "GRA",
+      "label": "GRA",
+      "name": "Grange Hill",
+      "x": 1090.1,
+      "y": 274.5,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "GRE",
+      "label": "GRE",
+      "name": "Great Portland Street",
+      "x": 751.9,
+      "y": 480.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "GRN",
+      "label": "GRN",
+      "name": "Greenford",
+      "x": 462.4,
+      "y": 437.9,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "GRP",
+      "label": "GRP",
+      "name": "Green Park",
+      "x": 753.0,
+      "y": 519.7,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "GUN",
+      "label": "GUN",
+      "name": "Gunnersbury",
+      "x": 562.8,
+      "y": 555.8,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "HAE",
+      "label": "HAE",
+      "name": "Hammersmith",
+      "x": 636.3,
+      "y": 552.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "HAI",
+      "label": "HAI",
+      "name": "Hainault",
+      "x": 1091.7,
+      "y": 297.6,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "HAM",
+      "label": "HAM",
+      "name": "Hammersmith",
+      "x": 635.5,
+      "y": 548.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "HAN",
+      "label": "HAN",
+      "name": "Hanger Lane",
+      "x": 538.4,
+      "y": 466.6,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "HAO",
+      "label": "HAO",
+      "name": "Harrow-on-the-Hill",
+      "x": 475.1,
+      "y": 352.8,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "HAP",
+      "label": "HAP",
+      "name": "Hampstead",
+      "x": 702.4,
+      "y": 404.6,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "HAR",
+      "label": "HAR",
+      "name": "Harlesden",
+      "x": 589.0,
+      "y": 452.6,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "HAT",
+      "label": "HAT",
+      "name": "Hatton Cross",
+      "x": 351.4,
+      "y": 611.8,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "HAW",
+      "label": "HAW",
+      "name": "Harrow & Wealdstone",
+      "x": 478.8,
+      "y": 322.8,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "HEA",
+      "label": "HEA",
+      "name": "Heathrow Terminal 4",
+      "x": 317.6,
+      "y": 629.0,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "HEN",
+      "label": "HEN",
+      "name": "Hendon Central",
+      "x": 634.0,
+      "y": 344.4,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "HET",
+      "label": "HET",
+      "name": "Heathrow Terminal 5",
+      "x": 258.7,
+      "y": 599.5,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "HIG",
+      "label": "HIG",
+      "name": "High Barnet",
+      "x": 679.7,
+      "y": 188.6,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "HIH",
+      "label": "HIH",
+      "name": "Highgate",
+      "x": 749.0,
+      "y": 356.6,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "HII",
+      "label": "HII",
+      "name": "Highbury & Islington",
+      "x": 807.5,
+      "y": 430.3,
+      "floor": "f1",
+      "group": "lVIC"
+    },
+    {
+      "id": "HIK",
+      "label": "HIK",
+      "name": "High Street Kensington",
+      "x": 682.1,
+      "y": 533.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "HIL",
+      "label": "HIL",
+      "name": "Hillingdon",
+      "x": 313.2,
+      "y": 411.8,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "HOE",
+      "label": "HOE",
+      "name": "Hounslow East",
+      "x": 447.3,
+      "y": 597.7,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "HOL",
+      "label": "HOL",
+      "name": "Holborn",
+      "x": 786.0,
+      "y": 496.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "HOO",
+      "label": "HOO",
+      "name": "Holloway Road",
+      "x": 797.5,
+      "y": 413.5,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "HOP",
+      "label": "HOP",
+      "name": "Holland Park",
+      "x": 663.4,
+      "y": 519.1,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "HOR",
+      "label": "HOR",
+      "name": "Hornchurch",
+      "x": 1271.5,
+      "y": 411.6,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "HOU",
+      "label": "HOU",
+      "name": "Hounslow Central",
+      "x": 433.0,
+      "y": 601.5,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "HOW",
+      "label": "HOW",
+      "name": "Hounslow West",
+      "x": 405.5,
+      "y": 596.4,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "HTE",
+      "label": "HTE",
+      "name": "Heathrow Terminals 2 & 3",
+      "x": 309.6,
+      "y": 602.2,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "HYD",
+      "label": "HYD",
+      "name": "Hyde Park Corner",
+      "x": 739.0,
+      "y": 529.3,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "ICK",
+      "label": "ICK",
+      "name": "Ickenham",
+      "x": 324.7,
+      "y": 393.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "JAM",
+      "label": "JAM",
+      "name": "St. James's Park",
+      "x": 765.4,
+      "y": 537.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "JOH",
+      "label": "JOH",
+      "name": "St. John's Wood",
+      "x": 708.4,
+      "y": 455.8,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "KE",
+      "label": "KE",
+      "name": "Kenton",
+      "x": 504.6,
+      "y": 347.6,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "KEG",
+      "label": "KEG",
+      "name": "Kensal Green",
+      "x": 635.6,
+      "y": 465.4,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "KEN",
+      "label": "KEN",
+      "name": "Kennington",
+      "x": 806.7,
+      "y": 561.9,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "KEO",
+      "label": "KEO",
+      "name": "Kensington (Olympia)",
+      "x": 656.8,
+      "y": 541.1,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "KET",
+      "label": "KET",
+      "name": "Kentish Town",
+      "x": 756.5,
+      "y": 419.7,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "KEW",
+      "label": "KEW",
+      "name": "Kew Gardens",
+      "x": 549.6,
+      "y": 588.3,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "KIG",
+      "label": "KIG",
+      "name": "Kingsbury",
+      "x": 558.7,
+      "y": 340.5,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "KIL",
+      "label": "KIL",
+      "name": "Kilburn",
+      "x": 664.6,
+      "y": 427.0,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "KIN",
+      "label": "KIN",
+      "name": "King's Cross St Pancras",
+      "x": 780.1,
+      "y": 466.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "KIP",
+      "label": "KIP",
+      "name": "Kilburn Park",
+      "x": 680.1,
+      "y": 455.1,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "KNI",
+      "label": "KNI",
+      "name": "Knightsbridge",
+      "x": 727.5,
+      "y": 531.9,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "LAD",
+      "label": "LAD",
+      "name": "Ladbroke Grove",
+      "x": 656.2,
+      "y": 496.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "LAM",
+      "label": "LAM",
+      "name": "Lambeth North",
+      "x": 797.9,
+      "y": 538.3,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "LAN",
+      "label": "LAN",
+      "name": "Lancaster Gate",
+      "x": 706.5,
+      "y": 508.7,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "LAT",
+      "label": "LAT",
+      "name": "Latimer Road",
+      "x": 646.7,
+      "y": 503.7,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "LEI",
+      "label": "LEI",
+      "name": "Leicester Square",
+      "x": 774.5,
+      "y": 509.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "LET",
+      "label": "LET",
+      "name": "Leytonstone",
+      "x": 969.9,
+      "y": 378.3,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "LEY",
+      "label": "LEY",
+      "name": "Leyton",
+      "x": 950.4,
+      "y": 405.2,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "LIV",
+      "label": "LIV",
+      "name": "Liverpool Street",
+      "x": 841.4,
+      "y": 492.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "LON",
+      "label": "LON",
+      "name": "London Bridge",
+      "x": 831.4,
+      "y": 522.8,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "LOU",
+      "label": "LOU",
+      "name": "Loughton",
+      "x": 1037.1,
+      "y": 209.8,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "MAH",
+      "label": "MAH",
+      "name": "Mansion House",
+      "x": 823.1,
+      "y": 507.6,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "MAI",
+      "label": "MAI",
+      "name": "Maida Vale",
+      "x": 692.1,
+      "y": 467.3,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "MAN",
+      "label": "MAN",
+      "name": "Manor House",
+      "x": 820.2,
+      "y": 372.6,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "MAR",
+      "label": "MAR",
+      "name": "Marble Arch",
+      "x": 731.1,
+      "y": 505.0,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "MAY",
+      "label": "MAY",
+      "name": "Marylebone",
+      "x": 723.8,
+      "y": 484.4,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "MIH",
+      "label": "MIH",
+      "name": "Mill Hill East",
+      "x": 656.6,
+      "y": 286.1,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "MIL",
+      "label": "MIL",
+      "name": "Mile End",
+      "x": 910.6,
+      "y": 478.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "MOC",
+      "label": "MOC",
+      "name": "Mornington Crescent",
+      "x": 759.0,
+      "y": 456.7,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "MOD",
+      "label": "MOD",
+      "name": "Morden",
+      "x": 678.5,
+      "y": 760.5,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "MON",
+      "label": "MON",
+      "name": "Monument",
+      "x": 834.6,
+      "y": 511.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "MOO",
+      "label": "MOO",
+      "name": "Moor Park",
+      "x": 340.4,
+      "y": 236.1,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "MOR",
+      "label": "MOR",
+      "name": "Moorgate",
+      "x": 831.0,
+      "y": 492.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "NEA",
+      "label": "NEA",
+      "name": "Neasden",
+      "x": 599.3,
+      "y": 411.0,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "NEW",
+      "label": "NEW",
+      "name": "Newbury Park",
+      "x": 1086.9,
+      "y": 361.7,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "NHG",
+      "label": "NHG",
+      "name": "Notting Hill Gate",
+      "x": 675.7,
+      "y": 515.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "NHI",
+      "label": "NHI",
+      "name": "Northwood Hills",
+      "x": 371.7,
+      "y": 304.0,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "NIN",
+      "label": "NIN",
+      "name": "Nine Elms",
+      "x": 773.8,
+      "y": 581.7,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "NOD",
+      "label": "NOD",
+      "name": "Northwood",
+      "x": 349.9,
+      "y": 280.2,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "NOE",
+      "label": "NOE",
+      "name": "North Ealing",
+      "x": 543.8,
+      "y": 495.3,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "NOG",
+      "label": "NOG",
+      "name": "North Greenwich",
+      "x": 963.1,
+      "y": 534.4,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "NOH",
+      "label": "NOH",
+      "name": "North Harrow",
+      "x": 438.5,
+      "y": 339.9,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "NOO",
+      "label": "NOO",
+      "name": "Northolt",
+      "x": 430.2,
+      "y": 425.1,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "NOP",
+      "label": "NOP",
+      "name": "Northwick Park",
+      "x": 501.4,
+      "y": 354.6,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "NOR",
+      "label": "NOR",
+      "name": "North Acton",
+      "x": 585.8,
+      "y": 482.0,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "NOT",
+      "label": "NOT",
+      "name": "Northfields",
+      "x": 507.7,
+      "y": 537.1,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "NOW",
+      "label": "NOW",
+      "name": "North Wembley",
+      "x": 522.1,
+      "y": 392.4,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "OAK",
+      "label": "OAK",
+      "name": "Oakwood",
+      "x": 769.3,
+      "y": 195.7,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "OLD",
+      "label": "OLD",
+      "name": "Old Street",
+      "x": 832.2,
+      "y": 475.6,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "OST",
+      "label": "OST",
+      "name": "Osterley",
+      "x": 453.3,
+      "y": 578.8,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "OVA",
+      "label": "OVA",
+      "name": "Oval",
+      "x": 796.7,
+      "y": 577.3,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "OXF",
+      "label": "OXF",
+      "name": "Oxford Circus",
+      "x": 755.0,
+      "y": 500.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "PAD",
+      "label": "PAD",
+      "name": "Paddington (Bishop's Road)",
+      "x": 702.2,
+      "y": 493.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "PAG",
+      "label": "PAG",
+      "name": "Parsons Green",
+      "x": 669.8,
+      "y": 592.6,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "PAP",
+      "label": "PAP",
+      "name": "Paddington (Praed Street)",
+      "x": 703.8,
+      "y": 495.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "PAR",
+      "label": "PAR",
+      "name": "Park Royal",
+      "x": 550.8,
+      "y": 473.7,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "PAU",
+      "label": "PAU",
+      "name": "St. Paul's",
+      "x": 818.2,
+      "y": 501.3,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "PER",
+      "label": "PER",
+      "name": "Perivale",
+      "x": 494.3,
+      "y": 451.9,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "PIC",
+      "label": "PIC",
+      "name": "Piccadilly Circus",
+      "x": 765.2,
+      "y": 513.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "PIM",
+      "label": "PIM",
+      "name": "Pimlico",
+      "x": 766.5,
+      "y": 560.6,
+      "floor": "f1",
+      "group": "lVIC"
+    },
+    {
+      "id": "PIN",
+      "label": "PIN",
+      "name": "Pinner",
+      "x": 412.6,
+      "y": 321.9,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "PLA",
+      "label": "PLA",
+      "name": "Plaistow",
+      "x": 982.6,
+      "y": 463.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "PRE",
+      "label": "PRE",
+      "name": "Preston Road",
+      "x": 534.9,
+      "y": 369.4,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "PUT",
+      "label": "PUT",
+      "name": "Putney Bridge",
+      "x": 658.8,
+      "y": 608.7,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "QUE",
+      "label": "QUE",
+      "name": "Queen's Park",
+      "x": 664.6,
+      "y": 457.7,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "QUN",
+      "label": "QUN",
+      "name": "Queensbury",
+      "x": 548.0,
+      "y": 318.8,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "QUS",
+      "label": "QUS",
+      "name": "Queensway",
+      "x": 689.3,
+      "y": 512.1,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "RAV",
+      "label": "RAV",
+      "name": "Ravenscourt Park",
+      "x": 620.0,
+      "y": 549.1,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "RAY",
+      "label": "RAY",
+      "name": "Rayners Lane",
+      "x": 426.3,
+      "y": 362.7,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "RED",
+      "label": "RED",
+      "name": "Redbridge",
+      "x": 1022.8,
+      "y": 360.4,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "REG",
+      "label": "REG",
+      "name": "Regent's Park",
+      "x": 747.8,
+      "y": 482.0,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "RIC",
+      "label": "RIC",
+      "name": "Richmond",
+      "x": 527.2,
+      "y": 620.4,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "RIK",
+      "label": "RIK",
+      "name": "Rickmansworth",
+      "x": 279.7,
+      "y": 212.4,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "ROD",
+      "label": "ROD",
+      "name": "Roding Valley",
+      "x": 1020.8,
+      "y": 266.2,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "ROY",
+      "label": "ROY",
+      "name": "Royal Oak",
+      "x": 688.5,
+      "y": 491.6,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "RUG",
+      "label": "RUG",
+      "name": "Ruislip Gardens",
+      "x": 369.3,
+      "y": 396.2,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "RUI",
+      "label": "RUI",
+      "name": "Ruislip",
+      "x": 354.4,
+      "y": 371.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "RUM",
+      "label": "RUM",
+      "name": "Ruislip Manor",
+      "x": 366.9,
+      "y": 366.8,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "RUS",
+      "label": "RUS",
+      "name": "Russell Square",
+      "x": 779.6,
+      "y": 482.6,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "SEV",
+      "label": "SEV",
+      "name": "Seven Sisters",
+      "x": 852.9,
+      "y": 344.7,
+      "floor": "f1",
+      "group": "lVIC"
+    },
+    {
+      "id": "SHE",
+      "label": "SHE",
+      "name": "Shepherd's Bush",
+      "x": 644.3,
+      "y": 525.5,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "SHS",
+      "label": "SHS",
+      "name": "Shepherd's Bush Market",
+      "x": 633.6,
+      "y": 522.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "SKE",
+      "label": "SKE",
+      "name": "South Kenton",
+      "x": 516.2,
+      "y": 374.5,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "SLO",
+      "label": "SLO",
+      "name": "Sloane Square",
+      "x": 733.6,
+      "y": 553.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "SNA",
+      "label": "SNA",
+      "name": "Snaresbrook",
+      "x": 989.0,
+      "y": 349.5,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "SOA",
+      "label": "SOA",
+      "name": "Southwark",
+      "x": 807.5,
+      "y": 526.8,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "SOG",
+      "label": "SOG",
+      "name": "Southgate",
+      "x": 774.8,
+      "y": 230.8,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "SOH",
+      "label": "SOH",
+      "name": "South Harrow",
+      "x": 453.3,
+      "y": 386.6,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "SOK",
+      "label": "SOK",
+      "name": "South Kensington",
+      "x": 708.9,
+      "y": 549.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "SOR",
+      "label": "SOR",
+      "name": "South Ruislip",
+      "x": 386.8,
+      "y": 405.9,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "SOT",
+      "label": "SOT",
+      "name": "Southfields",
+      "x": 662.2,
+      "y": 662.2,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "SOU",
+      "label": "SOU",
+      "name": "South Ealing",
+      "x": 517.7,
+      "y": 533.2,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "SOW",
+      "label": "SOW",
+      "name": "South Wimbledon",
+      "x": 682.7,
+      "y": 730.5,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "STA",
+      "label": "STA",
+      "name": "Stamford Brook",
+      "x": 605.7,
+      "y": 547.2,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "STE",
+      "label": "STE",
+      "name": "Stepney Green",
+      "x": 891.5,
+      "y": 485.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "STN",
+      "label": "STN",
+      "name": "Stanmore",
+      "x": 524.1,
+      "y": 260.4,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "STO",
+      "label": "STO",
+      "name": "Stockwell",
+      "x": 782.8,
+      "y": 599.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "STP",
+      "label": "STP",
+      "name": "Stonebridge Park",
+      "x": 563.5,
+      "y": 434.7,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "STR",
+      "label": "STR",
+      "name": "Stratford",
+      "x": 953.2,
+      "y": 438.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "SUD",
+      "label": "SUD",
+      "name": "Sudbury Hill",
+      "x": 476.0,
+      "y": 404.6,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "SUT",
+      "label": "SUT",
+      "name": "Sudbury Town",
+      "x": 505.8,
+      "y": 418.7,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "SWI",
+      "label": "SWI",
+      "name": "Swiss Cottage",
+      "x": 707.6,
+      "y": 436.6,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "SWO",
+      "label": "SWO",
+      "name": "South Woodford",
+      "x": 997.3,
+      "y": 324.5,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "TEM",
+      "label": "TEM",
+      "name": "Temple",
+      "x": 794.1,
+      "y": 510.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "THE",
+      "label": "THE",
+      "name": "Theydon Bois",
+      "x": 1106.0,
+      "y": 139.9,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "THI",
+      "label": "THI",
+      "name": "Tower Hill",
+      "x": 849.0,
+      "y": 512.7,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "TOB",
+      "label": "TOB",
+      "name": "Tooting Broadway",
+      "x": 717.2,
+      "y": 702.2,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "TOH",
+      "label": "TOH",
+      "name": "Tottenham Hale",
+      "x": 872.0,
+      "y": 332.7,
+      "floor": "f1",
+      "group": "lVIC"
+    },
+    {
+      "id": "TOO",
+      "label": "TOO",
+      "name": "Tooting Bec",
+      "x": 729.1,
+      "y": 683.3,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "TOT",
+      "label": "TOT",
+      "name": "Tottenham Court Road",
+      "x": 770.5,
+      "y": 498.6,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "TOW",
+      "label": "TOW",
+      "name": "Totteridge and Whetstone",
+      "x": 699.2,
+      "y": 234.8,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "TUF",
+      "label": "TUF",
+      "name": "Tufnell Park",
+      "x": 759.7,
+      "y": 404.6,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "TUL",
+      "label": "TUL",
+      "name": "Turnpike Lane",
+      "x": 810.7,
+      "y": 327.5,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "TUR",
+      "label": "TUR",
+      "name": "Turnham Green",
+      "x": 592.6,
+      "y": 546.6,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "UPB",
+      "label": "UPB",
+      "name": "Upminster Bridge",
+      "x": 1293.4,
+      "y": 402.0,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "UPM",
+      "label": "UPM",
+      "name": "Upminster",
+      "x": 1317.7,
+      "y": 399.5,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "UPN",
+      "label": "UPN",
+      "name": "Upney",
+      "x": 1103.4,
+      "y": 447.1,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "UPT",
+      "label": "UPT",
+      "name": "Upton Park",
+      "x": 1007.2,
+      "y": 455.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "UXB",
+      "label": "UXB",
+      "name": "Uxbridge",
+      "x": 272.6,
+      "y": 430.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "VAU",
+      "label": "VAU",
+      "name": "Vauxhall",
+      "x": 781.6,
+      "y": 568.3,
+      "floor": "f1",
+      "group": "lVIC"
+    },
+    {
+      "id": "VIC",
+      "label": "VIC",
+      "name": "Victoria",
+      "x": 750.5,
+      "y": 543.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "WAA",
+      "label": "WAA",
+      "name": "Warwick Avenue",
+      "x": 694.3,
+      "y": 481.9,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "WAF",
+      "label": "WAF",
+      "name": "Watford",
+      "x": 359.7,
+      "y": 172.6,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "WAL",
+      "label": "WAL",
+      "name": "Walthamstow Central",
+      "x": 929.4,
+      "y": 344.8,
+      "floor": "f1",
+      "group": "lVIC"
+    },
+    {
+      "id": "WAN",
+      "label": "WAN",
+      "name": "Wanstead",
+      "x": 999.3,
+      "y": 361.7,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "WAR",
+      "label": "WAR",
+      "name": "Warren Street",
+      "x": 759.7,
+      "y": 478.8,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "WAT",
+      "label": "WAT",
+      "name": "Waterloo",
+      "x": 796.0,
+      "y": 530.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "WEB",
+      "label": "WEB",
+      "name": "West Brompton",
+      "x": 677.7,
+      "y": 565.1,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "WEF",
+      "label": "WEF",
+      "name": "West Finchley",
+      "x": 688.1,
+      "y": 283.5,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "WEH",
+      "label": "WEH",
+      "name": "West Ham",
+      "x": 964.7,
+      "y": 469.8,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "WEK",
+      "label": "WEK",
+      "name": "West Kensington",
+      "x": 662.2,
+      "y": 556.8,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "WEM",
+      "label": "WEM",
+      "name": "Wembley Central",
+      "x": 532.9,
+      "y": 415.5,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "WEP",
+      "label": "WEP",
+      "name": "Wembley Park",
+      "x": 557.5,
+      "y": 389.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "WER",
+      "label": "WER",
+      "name": "West Ruislip",
+      "x": 330.7,
+      "y": 375.8,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "WES",
+      "label": "WES",
+      "name": "West Acton",
+      "x": 555.6,
+      "y": 494.8,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "WET",
+      "label": "WET",
+      "name": "Westminster",
+      "x": 778.5,
+      "y": 533.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "WH",
+      "label": "WH",
+      "name": "West Harrow",
+      "x": 451.7,
+      "y": 352.1,
+      "floor": "f1",
+      "group": "lMET"
+    },
+    {
+      "id": "WHA",
+      "label": "WHA",
+      "name": "West Hampstead",
+      "x": 684.9,
+      "y": 427.6,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "WHI",
+      "label": "WHI",
+      "name": "White City",
+      "x": 636.7,
+      "y": 508.2,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "WHT",
+      "label": "WHT",
+      "name": "Whitechapel",
+      "x": 870.4,
+      "y": 491.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "WIJ",
+      "label": "WIJ",
+      "name": "Willesden Junction",
+      "x": 608.1,
+      "y": 462.2,
+      "floor": "f1",
+      "group": "lBAK"
+    },
+    {
+      "id": "WIL",
+      "label": "WIL",
+      "name": "Willesden Green",
+      "x": 640.3,
+      "y": 422.5,
+      "floor": "f1",
+      "group": "lJUB"
+    },
+    {
+      "id": "WIM",
+      "label": "WIM",
+      "name": "Wimbledon",
+      "x": 662.6,
+      "y": 717.1,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "WIP",
+      "label": "WIP",
+      "name": "Wimbledon Park",
+      "x": 672.7,
+      "y": 687.4,
+      "floor": "f1",
+      "group": "lDIS"
+    },
+    {
+      "id": "WOD",
+      "label": "WOD",
+      "name": "Woodford",
+      "x": 1006.9,
+      "y": 289.3,
+      "floor": "f1",
+      "group": "lCEN"
+    },
+    {
+      "id": "WOL",
+      "label": "WOL",
+      "name": "Wood Lane",
+      "x": 636.7,
+      "y": 513.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "WOO",
+      "label": "WOO",
+      "name": "Wood Green",
+      "x": 800.3,
+      "y": 311.7,
+      "floor": "f1",
+      "group": "lPIC"
+    },
+    {
+      "id": "WOP",
+      "label": "WOP",
+      "name": "Woodside Park",
+      "x": 692.1,
+      "y": 263.6,
+      "floor": "f1",
+      "group": "lNOR"
+    },
+    {
+      "id": "WPA",
+      "label": "WPA",
+      "name": "Westbourne Park",
+      "x": 669.8,
+      "y": 487.1,
+      "floor": "f1",
+      "group": "x"
+    }
+  ],
+  "links": [
+    {
+      "a": "ACT",
+      "b": "TUR",
+      "kind": "access"
+    },
+    {
+      "a": "ALE",
+      "b": "LIV",
+      "kind": "access"
+    },
+    {
+      "a": "ALE",
+      "b": "THI",
+      "kind": "access"
+    },
+    {
+      "a": "ALE",
+      "b": "WHT",
+      "kind": "access"
+    },
+    {
+      "a": "ALP",
+      "b": "PAR",
+      "kind": "access"
+    },
+    {
+      "a": "ALP",
+      "b": "SUT",
+      "kind": "access"
+    },
+    {
+      "a": "AME",
+      "b": "CHA",
+      "kind": "access"
+    },
+    {
+      "a": "ANG",
+      "b": "KIN",
+      "kind": "access"
+    },
+    {
+      "a": "ANG",
+      "b": "OLD",
+      "kind": "access"
+    },
+    {
+      "a": "ARN",
+      "b": "BOU",
+      "kind": "access"
+    },
+    {
+      "a": "BAC",
+      "b": "WEK",
+      "kind": "access"
+    },
+    {
+      "a": "BAK",
+      "b": "BON",
+      "kind": "access"
+    },
+    {
+      "a": "BAK",
+      "b": "GRE",
+      "kind": "access"
+    },
+    {
+      "a": "BAN",
+      "b": "LIV",
+      "kind": "access"
+    },
+    {
+      "a": "BAN",
+      "b": "MOR",
+      "kind": "access"
+    },
+    {
+      "a": "BAN",
+      "b": "PAU",
+      "kind": "access"
+    },
+    {
+      "a": "BAR",
+      "b": "FAR",
+      "kind": "access"
+    },
+    {
+      "a": "BAR",
+      "b": "MOR",
+      "kind": "access"
+    },
+    {
+      "a": "BAT",
+      "b": "NIN",
+      "kind": "access"
+    },
+    {
+      "a": "BOU",
+      "b": "WOO",
+      "kind": "access"
+    },
+    {
+      "a": "BOW",
+      "b": "BRO",
+      "kind": "access"
+    },
+    {
+      "a": "BRE",
+      "b": "GOL",
+      "kind": "access"
+    },
+    {
+      "a": "BRI",
+      "b": "STO",
+      "kind": "access"
+    },
+    {
+      "a": "CAL",
+      "b": "HOO",
+      "kind": "access"
+    },
+    {
+      "a": "CAL",
+      "b": "KIN",
+      "kind": "access"
+    },
+    {
+      "a": "CAM",
+      "b": "CHF",
+      "kind": "access"
+    },
+    {
+      "a": "CAM",
+      "b": "EUS",
+      "kind": "access"
+    },
+    {
+      "a": "CAM",
+      "b": "KET",
+      "kind": "access"
+    },
+    {
+      "a": "CAM",
+      "b": "MOC",
+      "kind": "access"
+    },
+    {
+      "a": "CAN",
+      "b": "BER",
+      "kind": "access"
+    },
+    {
+      "a": "CAP",
+      "b": "QUN",
+      "kind": "access"
+    },
+    {
+      "a": "CAP",
+      "b": "STN",
+      "kind": "access"
+    },
+    {
+      "a": "CAT",
+      "b": "NOG",
+      "kind": "access"
+    },
+    {
+      "a": "CAT",
+      "b": "WEH",
+      "kind": "access"
+    },
+    {
+      "a": "CAW",
+      "b": "CAN",
+      "kind": "access"
+    },
+    {
+      "a": "CAW",
+      "b": "NOG",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "CHO",
+      "kind": "access"
+    },
+    {
+      "a": "CHE",
+      "b": "CHA",
+      "kind": "access"
+    },
+    {
+      "a": "CHF",
+      "b": "BEL",
+      "kind": "access"
+    },
+    {
+      "a": "CHI",
+      "b": "GRA",
+      "kind": "access"
+    },
+    {
+      "a": "CHL",
+      "b": "HOL",
+      "kind": "access"
+    },
+    {
+      "a": "CHL",
+      "b": "PAU",
+      "kind": "access"
+    },
+    {
+      "a": "CHO",
+      "b": "RIK",
+      "kind": "access"
+    },
+    {
+      "a": "CHP",
+      "b": "ACT",
+      "kind": "access"
+    },
+    {
+      "a": "CHP",
+      "b": "TUR",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "CLN",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "CLS",
+      "kind": "access"
+    },
+    {
+      "a": "CLN",
+      "b": "STO",
+      "kind": "access"
+    },
+    {
+      "a": "CLS",
+      "b": "BAL",
+      "kind": "access"
+    },
+    {
+      "a": "COC",
+      "b": "OAK",
+      "kind": "access"
+    },
+    {
+      "a": "COL",
+      "b": "BUR",
+      "kind": "access"
+    },
+    {
+      "a": "COL",
+      "b": "HEN",
+      "kind": "access"
+    },
+    {
+      "a": "COW",
+      "b": "SOW",
+      "kind": "access"
+    },
+    {
+      "a": "COW",
+      "b": "TOB",
+      "kind": "access"
+    },
+    {
+      "a": "DAG",
+      "b": "DAH",
+      "kind": "access"
+    },
+    {
+      "a": "DAG",
+      "b": "ELM",
+      "kind": "access"
+    },
+    {
+      "a": "DAH",
+      "b": "BEC",
+      "kind": "access"
+    },
+    {
+      "a": "DEB",
+      "b": "LOU",
+      "kind": "access"
+    },
+    {
+      "a": "DEB",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "DOL",
+      "b": "NEA",
+      "kind": "access"
+    },
+    {
+      "a": "DOL",
+      "b": "WIL",
+      "kind": "access"
+    },
+    {
+      "a": "EAC",
+      "b": "ACT",
+      "kind": "access"
+    },
+    {
+      "a": "EAC",
+      "b": "EAL",
+      "kind": "access"
+    },
+    {
+      "a": "EAF",
+      "b": "FIN",
+      "kind": "access"
+    },
+    {
+      "a": "EAF",
+      "b": "HIH",
+      "kind": "access"
+    },
+    {
+      "a": "EAH",
+      "b": "BAI",
+      "kind": "access"
+    },
+    {
+      "a": "EAH",
+      "b": "UPT",
+      "kind": "access"
+    },
+    {
+      "a": "EAP",
+      "b": "PUT",
+      "kind": "access"
+    },
+    {
+      "a": "EAP",
+      "b": "SOT",
+      "kind": "access"
+    },
+    {
+      "a": "EAR",
+      "b": "BAC",
+      "kind": "access"
+    },
+    {
+      "a": "EAR",
+      "b": "GLO",
+      "kind": "access"
+    },
+    {
+      "a": "EAR",
+      "b": "HIK",
+      "kind": "access"
+    },
+    {
+      "a": "EAR",
+      "b": "WEB",
+      "kind": "access"
+    },
+    {
+      "a": "EAR",
+      "b": "WEK",
+      "kind": "access"
+    },
+    {
+      "a": "EAS",
+      "b": "NOR",
+      "kind": "access"
+    },
+    {
+      "a": "EAS",
+      "b": "WHI",
+      "kind": "access"
+    },
+    {
+      "a": "EAT",
+      "b": "RAY",
+      "kind": "access"
+    },
+    {
+      "a": "EAT",
+      "b": "RUM",
+      "kind": "access"
+    },
+    {
+      "a": "EDA",
+      "b": "MAY",
+      "kind": "access"
+    },
+    {
+      "a": "EDA",
+      "b": "PAP",
+      "kind": "access"
+    },
+    {
+      "a": "EDG",
+      "b": "BUR",
+      "kind": "access"
+    },
+    {
+      "a": "EDW",
+      "b": "BAK",
+      "kind": "access"
+    },
+    {
+      "a": "EDW",
+      "b": "PAD",
+      "kind": "access"
+    },
+    {
+      "a": "EDW",
+      "b": "PAP",
+      "kind": "access"
+    },
+    {
+      "a": "ELE",
+      "b": "BOR",
+      "kind": "access"
+    },
+    {
+      "a": "ELE",
+      "b": "KEN",
+      "kind": "access"
+    },
+    {
+      "a": "ELE",
+      "b": "LAM",
+      "kind": "access"
+    },
+    {
+      "a": "ELM",
+      "b": "HOR",
+      "kind": "access"
+    },
+    {
+      "a": "EMB",
+      "b": "CHC",
+      "kind": "access"
+    },
+    {
+      "a": "EMB",
+      "b": "TEM",
+      "kind": "access"
+    },
+    {
+      "a": "EPP",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "ESQ",
+      "b": "GRE",
+      "kind": "access"
+    },
+    {
+      "a": "ESQ",
+      "b": "KIN",
+      "kind": "access"
+    },
+    {
+      "a": "EUS",
+      "b": "KIN",
+      "kind": "access"
+    },
+    {
+      "a": "EUS",
+      "b": "MOC",
+      "kind": "access"
+    },
+    {
+      "a": "FAI",
+      "b": "BAG",
+      "kind": "access"
+    },
+    {
+      "a": "FAI",
+      "b": "HAI",
+      "kind": "access"
+    },
+    {
+      "a": "FAR",
+      "b": "KIN",
+      "kind": "access"
+    },
+    {
+      "a": "FIC",
+      "b": "BAK",
+      "kind": "access"
+    },
+    {
+      "a": "FIC",
+      "b": "SWI",
+      "kind": "access"
+    },
+    {
+      "a": "FIC",
+      "b": "WEP",
+      "kind": "access"
+    },
+    {
+      "a": "FIC",
+      "b": "WHA",
+      "kind": "access"
+    },
+    {
+      "a": "FIN",
+      "b": "MIH",
+      "kind": "access"
+    },
+    {
+      "a": "FIN",
+      "b": "WEF",
+      "kind": "access"
+    },
+    {
+      "a": "FIP",
+      "b": "ARS",
+      "kind": "access"
+    },
+    {
+      "a": "FIP",
+      "b": "SEV",
+      "kind": "access"
+    },
+    {
+      "a": "FUL",
+      "b": "WEB",
+      "kind": "access"
+    },
+    {
+      "a": "GAN",
+      "b": "NEW",
+      "kind": "access"
+    },
+    {
+      "a": "GAN",
+      "b": "RED",
+      "kind": "access"
+    },
+    {
+      "a": "GLO",
+      "b": "HIK",
+      "kind": "access"
+    },
+    {
+      "a": "GLO",
+      "b": "SOK",
+      "kind": "access"
+    },
+    {
+      "a": "GRP",
+      "b": "BON",
+      "kind": "access"
+    },
+    {
+      "a": "GRP",
+      "b": "OXF",
+      "kind": "access"
+    },
+    {
+      "a": "GRP",
+      "b": "PIC",
+      "kind": "access"
+    },
+    {
+      "a": "GRP",
+      "b": "VIC",
+      "kind": "access"
+    },
+    {
+      "a": "GUN",
+      "b": "KEW",
+      "kind": "access"
+    },
+    {
+      "a": "HAE",
+      "b": "BAC",
+      "kind": "access"
+    },
+    {
+      "a": "HAE",
+      "b": "RAV",
+      "kind": "access"
+    },
+    {
+      "a": "HAI",
+      "b": "GRA",
+      "kind": "access"
+    },
+    {
+      "a": "HAM",
+      "b": "GOD",
+      "kind": "access"
+    },
+    {
+      "a": "HAN",
+      "b": "NOR",
+      "kind": "access"
+    },
+    {
+      "a": "HAN",
+      "b": "PER",
+      "kind": "access"
+    },
+    {
+      "a": "HAP",
+      "b": "BEL",
+      "kind": "access"
+    },
+    {
+      "a": "HAP",
+      "b": "GOL",
+      "kind": "access"
+    },
+    {
+      "a": "HAR",
+      "b": "STP",
+      "kind": "access"
+    },
+    {
+      "a": "HAR",
+      "b": "WIJ",
+      "kind": "access"
+    },
+    {
+      "a": "HAT",
+      "b": "HEA",
+      "kind": "access"
+    },
+    {
+      "a": "HAT",
+      "b": "HOW",
+      "kind": "access"
+    },
+    {
+      "a": "HAT",
+      "b": "HTE",
+      "kind": "access"
+    },
+    {
+      "a": "HAW",
+      "b": "KE",
+      "kind": "access"
+    },
+    {
+      "a": "HEA",
+      "b": "HTE",
+      "kind": "access"
+    },
+    {
+      "a": "HEN",
+      "b": "BRE",
+      "kind": "access"
+    },
+    {
+      "a": "HIH",
+      "b": "ARC",
+      "kind": "access"
+    },
+    {
+      "a": "HII",
+      "b": "FIP",
+      "kind": "access"
+    },
+    {
+      "a": "HII",
+      "b": "KIN",
+      "kind": "access"
+    },
+    {
+      "a": "HIL",
+      "b": "ICK",
+      "kind": "access"
+    },
+    {
+      "a": "HOE",
+      "b": "OST",
+      "kind": "access"
+    },
+    {
+      "a": "HOL",
+      "b": "COV",
+      "kind": "access"
+    },
+    {
+      "a": "HOO",
+      "b": "ARS",
+      "kind": "access"
+    },
+    {
+      "a": "HOU",
+      "b": "HOE",
+      "kind": "access"
+    },
+    {
+      "a": "HOU",
+      "b": "HOW",
+      "kind": "access"
+    },
+    {
+      "a": "HTE",
+      "b": "HET",
+      "kind": "access"
+    },
+    {
+      "a": "HYD",
+      "b": "GRP",
+      "kind": "access"
+    },
+    {
+      "a": "HYD",
+      "b": "KNI",
+      "kind": "access"
+    },
+    {
+      "a": "JAM",
+      "b": "VIC",
+      "kind": "access"
+    },
+    {
+      "a": "JOH",
+      "b": "BAK",
+      "kind": "access"
+    },
+    {
+      "a": "JOH",
+      "b": "SWI",
+      "kind": "access"
+    },
+    {
+      "a": "KE",
+      "b": "SKE",
+      "kind": "access"
+    },
+    {
+      "a": "KEG",
+      "b": "QUE",
+      "kind": "access"
+    },
+    {
+      "a": "KEG",
+      "b": "WIJ",
+      "kind": "access"
+    },
+    {
+      "a": "KEN",
+      "b": "NIN",
+      "kind": "access"
+    },
+    {
+      "a": "KEN",
+      "b": "OVA",
+      "kind": "access"
+    },
+    {
+      "a": "KEO",
+      "b": "EAR",
+      "kind": "access"
+    },
+    {
+      "a": "KEW",
+      "b": "RIC",
+      "kind": "access"
+    },
+    {
+      "a": "KIG",
+      "b": "WEP",
+      "kind": "access"
+    },
+    {
+      "a": "KIL",
+      "b": "WHA",
+      "kind": "access"
+    },
+    {
+      "a": "KIL",
+      "b": "WIL",
+      "kind": "access"
+    },
+    {
+      "a": "KNI",
+      "b": "SOK",
+      "kind": "access"
+    },
+    {
+      "a": "LAD",
+      "b": "LAT",
+      "kind": "access"
+    },
+    {
+      "a": "LAD",
+      "b": "WPA",
+      "kind": "access"
+    },
+    {
+      "a": "LAN",
+      "b": "MAR",
+      "kind": "access"
+    },
+    {
+      "a": "LAN",
+      "b": "QUS",
+      "kind": "access"
+    },
+    {
+      "a": "LEI",
+      "b": "CHC",
+      "kind": "access"
+    },
+    {
+      "a": "LEI",
+      "b": "COV",
+      "kind": "access"
+    },
+    {
+      "a": "LEI",
+      "b": "PIC",
+      "kind": "access"
+    },
+    {
+      "a": "LET",
+      "b": "SNA",
+      "kind": "access"
+    },
+    {
+      "a": "LET",
+      "b": "WAN",
+      "kind": "access"
+    },
+    {
+      "a": "LEY",
+      "b": "LET",
+      "kind": "access"
+    },
+    {
+      "a": "LEY",
+      "b": "STR",
+      "kind": "access"
+    },
+    {
+      "a": "LIV",
+      "b": "ALD",
+      "kind": "access"
+    },
+    {
+      "a": "LIV",
+      "b": "BET",
+      "kind": "access"
+    },
+    {
+      "a": "LIV",
+      "b": "MOR",
+      "kind": "access"
+    },
+    {
+      "a": "LON",
+      "b": "BAN",
+      "kind": "access"
+    },
+    {
+      "a": "LON",
+      "b": "BER",
+      "kind": "access"
+    },
+    {
+      "a": "LON",
+      "b": "BOR",
+      "kind": "access"
+    },
+    {
+      "a": "LON",
+      "b": "SOA",
+      "kind": "access"
+    },
+    {
+      "a": "LOU",
+      "b": "BUC",
+      "kind": "access"
+    },
+    {
+      "a": "MAH",
+      "b": "BLA",
+      "kind": "access"
+    },
+    {
+      "a": "MAH",
+      "b": "CAO",
+      "kind": "access"
+    },
+    {
+      "a": "MAI",
+      "b": "KIP",
+      "kind": "access"
+    },
+    {
+      "a": "MAN",
+      "b": "FIP",
+      "kind": "access"
+    },
+    {
+      "a": "MAN",
+      "b": "TUL",
+      "kind": "access"
+    },
+    {
+      "a": "MAR",
+      "b": "BON",
+      "kind": "access"
+    },
+    {
+      "a": "MAY",
+      "b": "BAK",
+      "kind": "access"
+    },
+    {
+      "a": "MIL",
+      "b": "BET",
+      "kind": "access"
+    },
+    {
+      "a": "MIL",
+      "b": "BOW",
+      "kind": "access"
+    },
+    {
+      "a": "MOD",
+      "b": "SOW",
+      "kind": "access"
+    },
+    {
+      "a": "MON",
+      "b": "CAO",
+      "kind": "access"
+    },
+    {
+      "a": "MON",
+      "b": "THI",
+      "kind": "access"
+    },
+    {
+      "a": "MOO",
+      "b": "CRO",
+      "kind": "access"
+    },
+    {
+      "a": "MOO",
+      "b": "NOD",
+      "kind": "access"
+    },
+    {
+      "a": "MOO",
+      "b": "RIK",
+      "kind": "access"
+    },
+    {
+      "a": "MOR",
+      "b": "OLD",
+      "kind": "access"
+    },
+    {
+      "a": "NEA",
+      "b": "WEP",
+      "kind": "access"
+    },
+    {
+      "a": "NEW",
+      "b": "BAG",
+      "kind": "access"
+    },
+    {
+      "a": "NHG",
+      "b": "BAY",
+      "kind": "access"
+    },
+    {
+      "a": "NHG",
+      "b": "HIK",
+      "kind": "access"
+    },
+    {
+      "a": "NHG",
+      "b": "HOP",
+      "kind": "access"
+    },
+    {
+      "a": "NHG",
+      "b": "QUS",
+      "kind": "access"
+    },
+    {
+      "a": "NHI",
+      "b": "NOD",
+      "kind": "access"
+    },
+    {
+      "a": "NOE",
+      "b": "EAC",
+      "kind": "access"
+    },
+    {
+      "a": "NOE",
+      "b": "PAR",
+      "kind": "access"
+    },
+    {
+      "a": "NOH",
+      "b": "HAO",
+      "kind": "access"
+    },
+    {
+      "a": "NOO",
+      "b": "GRN",
+      "kind": "access"
+    },
+    {
+      "a": "NOO",
+      "b": "SOR",
+      "kind": "access"
+    },
+    {
+      "a": "NOP",
+      "b": "HAO",
+      "kind": "access"
+    },
+    {
+      "a": "NOP",
+      "b": "PRE",
+      "kind": "access"
+    },
+    {
+      "a": "NOT",
+      "b": "BOS",
+      "kind": "access"
+    },
+    {
+      "a": "NOW",
+      "b": "SKE",
+      "kind": "access"
+    },
+    {
+      "a": "NOW",
+      "b": "WEM",
+      "kind": "access"
+    },
+    {
+      "a": "OAK",
+      "b": "SOG",
+      "kind": "access"
+    },
+    {
+      "a": "OST",
+      "b": "BOS",
+      "kind": "access"
+    },
+    {
+      "a": "OXF",
+      "b": "BON",
+      "kind": "access"
+    },
+    {
+      "a": "PAG",
+      "b": "FUL",
+      "kind": "access"
+    },
+    {
+      "a": "PAG",
+      "b": "PUT",
+      "kind": "access"
+    },
+    {
+      "a": "PAP",
+      "b": "BAY",
+      "kind": "access"
+    },
+    {
+      "a": "PER",
+      "b": "GRN",
+      "kind": "access"
+    },
+    {
+      "a": "PIC",
+      "b": "CHC",
+      "kind": "access"
+    },
+    {
+      "a": "PIC",
+      "b": "OXF",
+      "kind": "access"
+    },
+    {
+      "a": "PIM",
+      "b": "VAU",
+      "kind": "access"
+    },
+    {
+      "a": "PIM",
+      "b": "VIC",
+      "kind": "access"
+    },
+    {
+      "a": "PIN",
+      "b": "NHI",
+      "kind": "access"
+    },
+    {
+      "a": "PIN",
+      "b": "NOH",
+      "kind": "access"
+    },
+    {
+      "a": "PLA",
+      "b": "UPT",
+      "kind": "access"
+    },
+    {
+      "a": "PLA",
+      "b": "WEH",
+      "kind": "access"
+    },
+    {
+      "a": "PRE",
+      "b": "WEP",
+      "kind": "access"
+    },
+    {
+      "a": "QUE",
+      "b": "KIP",
+      "kind": "access"
+    },
+    {
+      "a": "QUN",
+      "b": "KIG",
+      "kind": "access"
+    },
+    {
+      "a": "RAY",
+      "b": "SOH",
+      "kind": "access"
+    },
+    {
+      "a": "RED",
+      "b": "WAN",
+      "kind": "access"
+    },
+    {
+      "a": "REG",
+      "b": "BAK",
+      "kind": "access"
+    },
+    {
+      "a": "REG",
+      "b": "OXF",
+      "kind": "access"
+    },
+    {
+      "a": "ROD",
+      "b": "CHI",
+      "kind": "access"
+    },
+    {
+      "a": "ROD",
+      "b": "WOD",
+      "kind": "access"
+    },
+    {
+      "a": "ROY",
+      "b": "PAD",
+      "kind": "access"
+    },
+    {
+      "a": "ROY",
+      "b": "WPA",
+      "kind": "access"
+    },
+    {
+      "a": "RUG",
+      "b": "SOR",
+      "kind": "access"
+    },
+    {
+      "a": "RUG",
+      "b": "WER",
+      "kind": "access"
+    },
+    {
+      "a": "RUI",
+      "b": "ICK",
+      "kind": "access"
+    },
+    {
+      "a": "RUI",
+      "b": "RUM",
+      "kind": "access"
+    },
+    {
+      "a": "RUS",
+      "b": "HOL",
+      "kind": "access"
+    },
+    {
+      "a": "RUS",
+      "b": "KIN",
+      "kind": "access"
+    },
+    {
+      "a": "SHE",
+      "b": "HOP",
+      "kind": "access"
+    },
+    {
+      "a": "SHE",
+      "b": "WHI",
+      "kind": "access"
+    },
+    {
+      "a": "SHS",
+      "b": "GOD",
+      "kind": "access"
+    },
+    {
+      "a": "SHS",
+      "b": "WOL",
+      "kind": "access"
+    },
+    {
+      "a": "SLO",
+      "b": "SOK",
+      "kind": "access"
+    },
+    {
+      "a": "SLO",
+      "b": "VIC",
+      "kind": "access"
+    },
+    {
+      "a": "SNA",
+      "b": "SWO",
+      "kind": "access"
+    },
+    {
+      "a": "SOG",
+      "b": "ARN",
+      "kind": "access"
+    },
+    {
+      "a": "SOU",
+      "b": "ACT",
+      "kind": "access"
+    },
+    {
+      "a": "SOU",
+      "b": "NOT",
+      "kind": "access"
+    },
+    {
+      "a": "STA",
+      "b": "RAV",
+      "kind": "access"
+    },
+    {
+      "a": "STA",
+      "b": "TUR",
+      "kind": "access"
+    },
+    {
+      "a": "STE",
+      "b": "MIL",
+      "kind": "access"
+    },
+    {
+      "a": "STE",
+      "b": "WHT",
+      "kind": "access"
+    },
+    {
+      "a": "STO",
+      "b": "OVA",
+      "kind": "access"
+    },
+    {
+      "a": "STO",
+      "b": "VAU",
+      "kind": "access"
+    },
+    {
+      "a": "STP",
+      "b": "WEM",
+      "kind": "access"
+    },
+    {
+      "a": "STR",
+      "b": "MIL",
+      "kind": "access"
+    },
+    {
+      "a": "STR",
+      "b": "WEH",
+      "kind": "access"
+    },
+    {
+      "a": "SUD",
+      "b": "SOH",
+      "kind": "access"
+    },
+    {
+      "a": "SUT",
+      "b": "SUD",
+      "kind": "access"
+    },
+    {
+      "a": "SWO",
+      "b": "WOD",
+      "kind": "access"
+    },
+    {
+      "a": "TEM",
+      "b": "BLA",
+      "kind": "access"
+    },
+    {
+      "a": "THI",
+      "b": "ALD",
+      "kind": "access"
+    },
+    {
+      "a": "TOH",
+      "b": "BLC",
+      "kind": "access"
+    },
+    {
+      "a": "TOH",
+      "b": "SEV",
+      "kind": "access"
+    },
+    {
+      "a": "TOO",
+      "b": "BAL",
+      "kind": "access"
+    },
+    {
+      "a": "TOO",
+      "b": "TOB",
+      "kind": "access"
+    },
+    {
+      "a": "TOT",
+      "b": "GOO",
+      "kind": "access"
+    },
+    {
+      "a": "TOT",
+      "b": "HOL",
+      "kind": "access"
+    },
+    {
+      "a": "TOT",
+      "b": "LEI",
+      "kind": "access"
+    },
+    {
+      "a": "TOT",
+      "b": "OXF",
+      "kind": "access"
+    },
+    {
+      "a": "TOW",
+      "b": "HIG",
+      "kind": "access"
+    },
+    {
+      "a": "TUF",
+      "b": "ARC",
+      "kind": "access"
+    },
+    {
+      "a": "TUF",
+      "b": "KET",
+      "kind": "access"
+    },
+    {
+      "a": "TUL",
+      "b": "WOO",
+      "kind": "access"
+    },
+    {
+      "a": "TUR",
+      "b": "GUN",
+      "kind": "access"
+    },
+    {
+      "a": "TUR",
+      "b": "HAE",
+      "kind": "access"
+    },
+    {
+      "a": "UPB",
+      "b": "HOR",
+      "kind": "access"
+    },
+    {
+      "a": "UPB",
+      "b": "UPM",
+      "kind": "access"
+    },
+    {
+      "a": "UPN",
+      "b": "BAI",
+      "kind": "access"
+    },
+    {
+      "a": "UPN",
+      "b": "BEC",
+      "kind": "access"
+    },
+    {
+      "a": "UXB",
+      "b": "HIL",
+      "kind": "access"
+    },
+    {
+      "a": "WAA",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "WAA",
+      "b": "PAP",
+      "kind": "access"
+    },
+    {
+      "a": "WAF",
+      "b": "CRO",
+      "kind": "access"
+    },
+    {
+      "a": "WAL",
+      "b": "BLC",
+      "kind": "access"
+    },
+    {
+      "a": "WAR",
+      "b": "EUS",
+      "kind": "access"
+    },
+    {
+      "a": "WAR",
+      "b": "GOO",
+      "kind": "access"
+    },
+    {
+      "a": "WAR",
+      "b": "OXF",
+      "kind": "access"
+    },
+    {
+      "a": "WAT",
+      "b": "BAN",
+      "kind": "access"
+    },
+    {
+      "a": "WAT",
+      "b": "EMB",
+      "kind": "access"
+    },
+    {
+      "a": "WAT",
+      "b": "KEN",
+      "kind": "access"
+    },
+    {
+      "a": "WAT",
+      "b": "LAM",
+      "kind": "access"
+    },
+    {
+      "a": "WAT",
+      "b": "SOA",
+      "kind": "access"
+    },
+    {
+      "a": "WAT",
+      "b": "WET",
+      "kind": "access"
+    },
+    {
+      "a": "WEF",
+      "b": "WOP",
+      "kind": "access"
+    },
+    {
+      "a": "WEH",
+      "b": "BRO",
+      "kind": "access"
+    },
+    {
+      "a": "WES",
+      "b": "EAL",
+      "kind": "access"
+    },
+    {
+      "a": "WES",
+      "b": "NOR",
+      "kind": "access"
+    },
+    {
+      "a": "WET",
+      "b": "EMB",
+      "kind": "access"
+    },
+    {
+      "a": "WET",
+      "b": "GRP",
+      "kind": "access"
+    },
+    {
+      "a": "WET",
+      "b": "JAM",
+      "kind": "access"
+    },
+    {
+      "a": "WH",
+      "b": "HAO",
+      "kind": "access"
+    },
+    {
+      "a": "WH",
+      "b": "RAY",
+      "kind": "access"
+    },
+    {
+      "a": "WIM",
+      "b": "WIP",
+      "kind": "access"
+    },
+    {
+      "a": "WIP",
+      "b": "SOT",
+      "kind": "access"
+    },
+    {
+      "a": "WOD",
+      "b": "BUC",
+      "kind": "access"
+    },
+    {
+      "a": "WOL",
+      "b": "LAT",
+      "kind": "access"
+    },
+    {
+      "a": "WOP",
+      "b": "TOW",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "lBAK",
+      "name": "Bakerloo line",
+      "color": "#894E25"
+    },
+    {
+      "id": "lCEN",
+      "name": "Central line",
+      "color": "#DC241F"
+    },
+    {
+      "id": "lCIR",
+      "name": "Circle line",
+      "color": "#FFCE00"
+    },
+    {
+      "id": "lDIS",
+      "name": "District line",
+      "color": "#007D32"
+    },
+    {
+      "id": "lHC",
+      "name": "Line HC",
+      "color": "#F4A9BE"
+    },
+    {
+      "id": "lJUB",
+      "name": "Jubilee line",
+      "color": "#A1A5A7"
+    },
+    {
+      "id": "lMET",
+      "name": "Metropolitan line",
+      "color": "#9B0058"
+    },
+    {
+      "id": "lNOR",
+      "name": "Northern line",
+      "color": "#000000"
+    },
+    {
+      "id": "lPIC",
+      "name": "Piccadilly line",
+      "color": "#0019A8"
+    },
+    {
+      "id": "lVIC",
+      "name": "Victoria line",
+      "color": "#0098D8"
+    },
+    {
+      "id": "lWC",
+      "name": "Line WC",
+      "color": "#93CEBA"
+    },
+    {
+      "id": "x",
+      "name": "Interchange",
+      "color": "#222222"
+    }
+  ],
+  "origins": [
+    "OXF"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.9,
+    "planVisible": true
+  }
+}

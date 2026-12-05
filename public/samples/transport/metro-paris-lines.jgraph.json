@@ -1,0 +1,653 @@
+{
+  "format": 1,
+  "name": "Paris Métro: lines",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Map",
+      "imageId": "map",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1",
+      "label": "1",
+      "name": "ligne 1",
+      "x": 998.5,
+      "y": 566.0,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "name": "ligne 2",
+      "x": 254.9,
+      "y": 482.2,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "name": "ligne 3",
+      "x": 269.2,
+      "y": 344.6,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "3b",
+      "label": "3b",
+      "name": "ligne 3 bis",
+      "x": 708.7,
+      "y": 452.8,
+      "floor": "f1",
+      "group": "l3b"
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "name": "ligne 4",
+      "x": 396.9,
+      "y": 846.6,
+      "floor": "f1",
+      "group": "l4"
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "name": "ligne 5",
+      "x": 857.3,
+      "y": 293.7,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "name": "ligne 6",
+      "x": 286.7,
+      "y": 556.3,
+      "floor": "f1",
+      "group": "l6"
+    },
+    {
+      "id": "7",
+      "label": "7",
+      "name": "ligne 7",
+      "x": 722.3,
+      "y": 221.1,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "7b",
+      "label": "7b",
+      "name": "ligne 7 bis",
+      "x": 681.6,
+      "y": 435.0,
+      "floor": "f1",
+      "group": "l7b"
+    },
+    {
+      "id": "8",
+      "label": "8",
+      "name": "ligne 8",
+      "x": 911.7,
+      "y": 1026.3,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "9",
+      "label": "9",
+      "name": "ligne 9",
+      "x": 94.8,
+      "y": 704.8,
+      "floor": "f1",
+      "group": "l9"
+    },
+    {
+      "id": "10",
+      "label": "10",
+      "name": "ligne 10",
+      "x": 86.1,
+      "y": 645.2,
+      "floor": "f1",
+      "group": "l10"
+    },
+    {
+      "id": "11",
+      "label": "11",
+      "name": "ligne 11",
+      "x": 1313.9,
+      "y": 633.4,
+      "floor": "f1",
+      "group": "l11"
+    },
+    {
+      "id": "12",
+      "label": "12",
+      "name": "ligne 12",
+      "x": 617.9,
+      "y": 257.0,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "13",
+      "label": "13",
+      "name": "ligne 13",
+      "x": 558.4,
+      "y": 86.8,
+      "floor": "f1",
+      "group": "l13"
+    },
+    {
+      "id": "14",
+      "label": "14",
+      "name": "ligne 14",
+      "x": 554.1,
+      "y": 1238.3,
+      "floor": "f1",
+      "group": "l14"
+    }
+  ],
+  "links": [
+    {
+      "a": "1",
+      "b": "11",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "12",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "13",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "14",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "2",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "12",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "13",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "14",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "14",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "2",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "3b",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "7b",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "12",
+      "b": "13",
+      "kind": "access"
+    },
+    {
+      "a": "12",
+      "b": "14",
+      "kind": "access"
+    },
+    {
+      "a": "12",
+      "b": "2",
+      "kind": "access"
+    },
+    {
+      "a": "12",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "12",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "12",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "12",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "13",
+      "b": "14",
+      "kind": "access"
+    },
+    {
+      "a": "13",
+      "b": "2",
+      "kind": "access"
+    },
+    {
+      "a": "13",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "13",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "13",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "13",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "13",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "14",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "14",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "14",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "14",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "14",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "7b",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "3b",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "7b",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "6",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "6",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "6",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "7",
+      "b": "7b",
+      "kind": "access"
+    },
+    {
+      "a": "7",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "7",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "8",
+      "b": "9",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "l1",
+      "name": "Line 1",
+      "color": "#FFBE00"
+    },
+    {
+      "id": "l2",
+      "name": "Line 2",
+      "color": "#0055C8"
+    },
+    {
+      "id": "l3",
+      "name": "Line 3",
+      "color": "#6E6E00"
+    },
+    {
+      "id": "l3b",
+      "name": "Line 3b",
+      "color": "#82C8E6"
+    },
+    {
+      "id": "l4",
+      "name": "Line 4",
+      "color": "#A0006E"
+    },
+    {
+      "id": "l5",
+      "name": "Line 5",
+      "color": "#FF5A00"
+    },
+    {
+      "id": "l6",
+      "name": "Line 6",
+      "color": "#82DC73"
+    },
+    {
+      "id": "l7",
+      "name": "Line 7",
+      "color": "#FF82B4"
+    },
+    {
+      "id": "l7b",
+      "name": "Line 7b",
+      "color": "#82DC73"
+    },
+    {
+      "id": "l8",
+      "name": "Line 8",
+      "color": "#D282BE"
+    },
+    {
+      "id": "l9",
+      "name": "Line 9",
+      "color": "#D2D200"
+    },
+    {
+      "id": "l10",
+      "name": "Line 10",
+      "color": "#DC9600"
+    },
+    {
+      "id": "l11",
+      "name": "Line 11",
+      "color": "#6E491E"
+    },
+    {
+      "id": "l12",
+      "name": "Line 12",
+      "color": "#00643C"
+    },
+    {
+      "id": "l13",
+      "name": "Line 13",
+      "color": "#82C8E6"
+    },
+    {
+      "id": "l14",
+      "name": "Line 14",
+      "color": "#640082"
+    }
+  ],
+  "origins": [
+    "1",
+    "4",
+    "7",
+    "11",
+    "14"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.9,
+    "planVisible": true
+  }
+}

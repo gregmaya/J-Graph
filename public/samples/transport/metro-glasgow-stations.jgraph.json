@@ -1,0 +1,245 @@
+{
+  "format": 1,
+  "name": "Glasgow Subway: stations",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Map",
+      "imageId": "map",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "BRI",
+      "label": "BRI",
+      "name": "Bridge Street",
+      "x": 1185.0,
+      "y": 983.2,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "BUC",
+      "label": "BUC",
+      "name": "Buchanan Street",
+      "x": 1282.6,
+      "y": 604.1,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "CES",
+      "label": "CES",
+      "name": "Cessnock",
+      "x": 418.6,
+      "y": 964.3,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "COW",
+      "label": "COW",
+      "name": "Cowcaddens",
+      "x": 1161.0,
+      "y": 409.5,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "ENO",
+      "label": "ENO",
+      "name": "St Enoch",
+      "x": 1246.0,
+      "y": 781.9,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "GEO",
+      "label": "GEO",
+      "name": "St George's Cross",
+      "x": 950.7,
+      "y": 258.3,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "GOV",
+      "label": "GOV",
+      "name": "Govan",
+      "x": 117.4,
+      "y": 610.3,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "HIL",
+      "label": "HIL",
+      "name": "Hillhead",
+      "x": 470.7,
+      "y": 139.7,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "IBR",
+      "label": "IBR",
+      "name": "Ibrox",
+      "x": 234.3,
+      "y": 884.4,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "KEL",
+      "label": "KEL",
+      "name": "Kelvinbridge",
+      "x": 744.3,
+      "y": 174.6,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "KEV",
+      "label": "KEV",
+      "name": "Kelvinhall",
+      "x": 338.0,
+      "y": 290.0,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "KIN",
+      "label": "KIN",
+      "name": "Kinning Park",
+      "x": 574.2,
+      "y": 1040.5,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "PAR",
+      "label": "PAR",
+      "name": "Partick",
+      "x": 146.3,
+      "y": 336.2,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "SHI",
+      "label": "SHI",
+      "name": "Shields Road",
+      "x": 838.2,
+      "y": 1061.2,
+      "floor": "f1",
+      "group": "lSUB"
+    },
+    {
+      "id": "WES",
+      "label": "WES",
+      "name": "West Street",
+      "x": 1033.2,
+      "y": 1065.6,
+      "floor": "f1",
+      "group": "lSUB"
+    }
+  ],
+  "links": [
+    {
+      "a": "BRI",
+      "b": "ENO",
+      "kind": "access"
+    },
+    {
+      "a": "CES",
+      "b": "IBR",
+      "kind": "access"
+    },
+    {
+      "a": "COW",
+      "b": "BUC",
+      "kind": "access"
+    },
+    {
+      "a": "COW",
+      "b": "GEO",
+      "kind": "access"
+    },
+    {
+      "a": "ENO",
+      "b": "BUC",
+      "kind": "access"
+    },
+    {
+      "a": "IBR",
+      "b": "GOV",
+      "kind": "access"
+    },
+    {
+      "a": "KEL",
+      "b": "GEO",
+      "kind": "access"
+    },
+    {
+      "a": "KEL",
+      "b": "HIL",
+      "kind": "access"
+    },
+    {
+      "a": "KEV",
+      "b": "HIL",
+      "kind": "access"
+    },
+    {
+      "a": "KEV",
+      "b": "PAR",
+      "kind": "access"
+    },
+    {
+      "a": "KIN",
+      "b": "CES",
+      "kind": "access"
+    },
+    {
+      "a": "PAR",
+      "b": "GOV",
+      "kind": "access"
+    },
+    {
+      "a": "SHI",
+      "b": "KIN",
+      "kind": "access"
+    },
+    {
+      "a": "WES",
+      "b": "BRI",
+      "kind": "access"
+    },
+    {
+      "a": "WES",
+      "b": "SHI",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "lSUB",
+      "name": "Glasgow subway line",
+      "color": "#8B0000"
+    }
+  ],
+  "origins": [
+    "BUC"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.9,
+    "planVisible": true
+  }
+}

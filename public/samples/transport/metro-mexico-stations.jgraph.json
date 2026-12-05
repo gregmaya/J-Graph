@@ -1,0 +1,2505 @@
+{
+  "format": 1,
+  "name": "Mexico City Metro: stations",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Map",
+      "imageId": "map",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ACA",
+      "label": "ACA",
+      "name": "Acatitla",
+      "x": 1060.6,
+      "y": 924.2,
+      "floor": "f1",
+      "group": "lA"
+    },
+    {
+      "id": "ACU",
+      "label": "ACU",
+      "name": "Aculco",
+      "x": 586.6,
+      "y": 878.3,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "AGR",
+      "label": "AGR",
+      "name": "Agrícola Oriental",
+      "x": 763.7,
+      "y": 727.1,
+      "floor": "f1",
+      "group": "lA"
+    },
+    {
+      "id": "ALL",
+      "label": "ALL",
+      "name": "Allende",
+      "x": 450.6,
+      "y": 576.2,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "ALV",
+      "label": "ALV",
+      "name": "Álvaro Obregón",
+      "x": 155.5,
+      "y": 801.1,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "APA",
+      "label": "APA",
+      "name": "Apatlaco",
+      "x": 579.6,
+      "y": 852.7,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "AQU",
+      "label": "AQU",
+      "name": "Aquiles Serdán",
+      "x": 184.1,
+      "y": 306.1,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "ARA",
+      "label": "ARA",
+      "name": "Aragón",
+      "x": 643.2,
+      "y": 498.9,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "ARG",
+      "label": "ARG",
+      "name": "Plaza Aragón",
+      "x": 948.2,
+      "y": 119.0,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "ATL",
+      "label": "ATL",
+      "name": "Atlalilco",
+      "x": 618.0,
+      "y": 966.5,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "AUD",
+      "label": "AUD",
+      "name": "Auditorio",
+      "x": 197.5,
+      "y": 625.5,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "AUT",
+      "label": "AUT",
+      "name": "Autobuses del Norte",
+      "x": 435.5,
+      "y": 362.4,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "BAD",
+      "label": "BAD",
+      "name": "Balderas",
+      "x": 396.7,
+      "y": 615.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BAL",
+      "label": "BAL",
+      "name": "Balbuena",
+      "x": 613.8,
+      "y": 637.5,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "BAR",
+      "label": "BAR",
+      "name": "Barranca del Muerto",
+      "x": 210.4,
+      "y": 939.6,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "BEL",
+      "label": "BEL",
+      "name": "Bellas Artes",
+      "x": 429.5,
+      "y": 572.6,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "BON",
+      "label": "BON",
+      "name": "Bondojito",
+      "x": 568.7,
+      "y": 433.1,
+      "floor": "f1",
+      "group": "l4"
+    },
+    {
+      "id": "BOS",
+      "label": "BOS",
+      "name": "Bosque de Aragón",
+      "x": 767.0,
+      "y": 465.0,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "BOU",
+      "label": "BOU",
+      "name": "Boulevard Puerto Aéreo",
+      "x": 642.9,
+      "y": 654.1,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "BUE",
+      "label": "BUE",
+      "name": "Buenavista",
+      "x": 377.4,
+      "y": 521.7,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "CAD",
+      "label": "CAD",
+      "name": "Candelaria",
+      "x": 533.6,
+      "y": 609.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "CAL",
+      "label": "CAL",
+      "name": "Calle 11",
+      "x": 689.5,
+      "y": 1141.6,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "CAM",
+      "label": "CAM",
+      "name": "Camarones",
+      "x": 206.4,
+      "y": 361.7,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "CAN",
+      "label": "CAN",
+      "name": "Canal de San Juan",
+      "x": 812.6,
+      "y": 757.3,
+      "floor": "f1",
+      "group": "lA"
+    },
+    {
+      "id": "CEN",
+      "label": "CEN",
+      "name": "Centro Médico",
+      "x": 365.5,
+      "y": 718.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "CER",
+      "label": "CER",
+      "name": "Cerro de la Estrella",
+      "x": 691.3,
+      "y": 967.1,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "CHA",
+      "label": "CHA",
+      "name": "Chabacano",
+      "x": 459.2,
+      "y": 705.8,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "CHI",
+      "label": "CHI",
+      "name": "Chilpancingo",
+      "x": 306.0,
+      "y": 721.8,
+      "floor": "f1",
+      "group": "l9"
+    },
+    {
+      "id": "CHP",
+      "label": "CHP",
+      "name": "Chapultepec",
+      "x": 271.1,
+      "y": 648.4,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "CID",
+      "label": "CID",
+      "name": "Ciudad Deportiva",
+      "x": 664.8,
+      "y": 709.8,
+      "floor": "f1",
+      "group": "l9"
+    },
+    {
+      "id": "CIU",
+      "label": "CIU",
+      "name": "Ciudad Azteca",
+      "x": 960.4,
+      "y": 88.8,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "CNO",
+      "label": "CNO",
+      "name": "Canal del Norte",
+      "x": 547.6,
+      "y": 509.3,
+      "floor": "f1",
+      "group": "l4"
+    },
+    {
+      "id": "COA",
+      "label": "COA",
+      "name": "Coyuya",
+      "x": 561.3,
+      "y": 758.1,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "COL",
+      "label": "COL",
+      "name": "Colegio Militar",
+      "x": 289.0,
+      "y": 508.1,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "CON",
+      "label": "CON",
+      "name": "Constitución de 1917",
+      "x": 791.6,
+      "y": 1016.7,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "COP",
+      "label": "COP",
+      "name": "Copilco",
+      "x": 268.6,
+      "y": 1066.0,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "COS",
+      "label": "COS",
+      "name": "Constituyentes",
+      "x": 200.9,
+      "y": 692.5,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "COU",
+      "label": "COU",
+      "name": "Consulado",
+      "x": 559.5,
+      "y": 466.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "COY",
+      "label": "COY",
+      "name": "Coyoacán",
+      "x": 296.2,
+      "y": 940.5,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "CUA",
+      "label": "CUA",
+      "name": "Cuatro Caminos",
+      "x": 86.6,
+      "y": 457.8,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "CUI",
+      "label": "CUI",
+      "name": "Cuitláhuac",
+      "x": 243.6,
+      "y": 468.3,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "CUL",
+      "label": "CUL",
+      "name": "Culhuacán",
+      "x": 582.4,
+      "y": 1060.5,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "CUU",
+      "label": "CUU",
+      "name": "Cuauhtémoc",
+      "x": 370.4,
+      "y": 623.7,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "DEO",
+      "label": "DEO",
+      "name": "Deportivo Oceanía",
+      "x": 720.7,
+      "y": 499.9,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "DEP",
+      "label": "DEP",
+      "name": "Deportivo 18 de marzo",
+      "x": 505.9,
+      "y": 332.4,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "DIV",
+      "label": "DIV",
+      "name": "División del Norte",
+      "x": 351.0,
+      "y": 849.1,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "DOC",
+      "label": "DOC",
+      "name": "Doctores",
+      "x": 423.0,
+      "y": 644.6,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "ECA",
+      "label": "ECA",
+      "name": "Ecatepec",
+      "x": 920.9,
+      "y": 183.7,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "EDU",
+      "label": "EDU",
+      "name": "Eduardo Molina",
+      "x": 598.9,
+      "y": 498.2,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "EJE",
+      "label": "EJE",
+      "name": "Eje Central",
+      "x": 385.3,
+      "y": 941.1,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "ERM",
+      "label": "ERM",
+      "name": "Ermita",
+      "x": 424.4,
+      "y": 946.1,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "ESC",
+      "label": "ESC",
+      "name": "Escuadrón 201",
+      "x": 579.8,
+      "y": 923.3,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "ETI",
+      "label": "ETI",
+      "name": "Etiopía-Plaza de la Transparencia",
+      "x": 363.2,
+      "y": 772.5,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "EUG",
+      "label": "EUG",
+      "name": "Eugenia",
+      "x": 358.7,
+      "y": 819.1,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "FER",
+      "label": "FER",
+      "name": "Ferrería/Arena Ciudad de México",
+      "x": 281.7,
+      "y": 304.5,
+      "floor": "f1",
+      "group": "l6"
+    },
+    {
+      "id": "FRA",
+      "label": "FRA",
+      "name": "Fray Servando",
+      "x": 528.9,
+      "y": 644.5,
+      "floor": "f1",
+      "group": "l4"
+    },
+    {
+      "id": "GAR",
+      "label": "GAR",
+      "name": "Garibaldi/Lagunilla",
+      "x": 439.9,
+      "y": 532.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "GEN",
+      "label": "GEN",
+      "name": "General Anaya",
+      "x": 415.4,
+      "y": 980.6,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "GOM",
+      "label": "GOM",
+      "name": "Gómez Farías",
+      "x": 668.9,
+      "y": 669.9,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "GUE",
+      "label": "GUE",
+      "name": "Guelatao",
+      "x": 922.1,
+      "y": 823.8,
+      "floor": "f1",
+      "group": "lA"
+    },
+    {
+      "id": "GUR",
+      "label": "GUR",
+      "name": "Guerrero",
+      "x": 413.6,
+      "y": 528.8,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "HAN",
+      "label": "HAN",
+      "name": "Hangares",
+      "x": 682.1,
+      "y": 632.1,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "HID",
+      "label": "HID",
+      "name": "Hidalgo",
+      "x": 405.7,
+      "y": 567.4,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "HOG",
+      "label": "HOG",
+      "name": "Hospital General",
+      "x": 374.2,
+      "y": 684.1,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "HOS",
+      "label": "HOS",
+      "name": "Hospital 20 de Noviembre",
+      "x": 295.8,
+      "y": 889.0,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "IMP",
+      "label": "IMP",
+      "name": "Impulsora",
+      "x": 861.0,
+      "y": 328.6,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "IND",
+      "label": "IND",
+      "name": "Indios Verdes",
+      "x": 533.8,
+      "y": 281.8,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "INS",
+      "label": "INS",
+      "name": "Instituto del Petróleo",
+      "x": 414.2,
+      "y": 310.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "INU",
+      "label": "INU",
+      "name": "Insurgentes",
+      "x": 331.1,
+      "y": 636.3,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "ISA",
+      "label": "ISA",
+      "name": "Isabel la Católica",
+      "x": 449.3,
+      "y": 619.4,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "ISU",
+      "label": "ISU",
+      "name": "Insurgentes Sur",
+      "x": 258.7,
+      "y": 880.6,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "IZA",
+      "label": "IZA",
+      "name": "Iztapalapa",
+      "x": 654.4,
+      "y": 958.1,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "IZT",
+      "label": "IZT",
+      "name": "Iztacalco",
+      "x": 567.5,
+      "y": 807.1,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "JAM",
+      "label": "JAM",
+      "name": "Jamaica",
+      "x": 521.3,
+      "y": 706.6,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "JUA",
+      "label": "JUA",
+      "name": "Juanacatlán",
+      "x": 243.0,
+      "y": 687.5,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "JUR",
+      "label": "JUR",
+      "name": "Juárez",
+      "x": 402.5,
+      "y": 587.8,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "LAG",
+      "label": "LAG",
+      "name": "Lagunilla",
+      "x": 478.8,
+      "y": 537.5,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "LAZ",
+      "label": "LAZ",
+      "name": "Lázaro Cárdenas",
+      "x": 416.0,
+      "y": 716.6,
+      "floor": "f1",
+      "group": "l9"
+    },
+    {
+      "id": "LIN",
+      "label": "LIN",
+      "name": "Lindavista",
+      "x": 461.6,
+      "y": 315.0,
+      "floor": "f1",
+      "group": "l6"
+    },
+    {
+      "id": "LOM",
+      "label": "LOM",
+      "name": "Lomas Estrella",
+      "x": 644.1,
+      "y": 1133.3,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "MAR",
+      "label": "MAR",
+      "name": "Martín Carrera",
+      "x": 595.6,
+      "y": 345.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "MER",
+      "label": "MER",
+      "name": "Merced",
+      "x": 509.8,
+      "y": 625.2,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "MEX",
+      "label": "MEX",
+      "name": "Mexicaltzingo",
+      "x": 518.8,
+      "y": 957.8,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "MIG",
+      "label": "MIG",
+      "name": "Miguel Ángel de Quevedo",
+      "x": 248.3,
+      "y": 1014.4,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "MII",
+      "label": "MII",
+      "name": "Mixiuhca",
+      "x": 564.3,
+      "y": 709.2,
+      "floor": "f1",
+      "group": "l9"
+    },
+    {
+      "id": "MIS",
+      "label": "MIS",
+      "name": "Misterios",
+      "x": 481.3,
+      "y": 439.5,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "MIX",
+      "label": "MIX",
+      "name": "Mixcoac",
+      "x": 218.2,
+      "y": 869.4,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "MOC",
+      "label": "MOC",
+      "name": "Moctezuma",
+      "x": 576.3,
+      "y": 617.0,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "MOR",
+      "label": "MOR",
+      "name": "Morelos",
+      "x": 539.4,
+      "y": 559.2,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "MUZ",
+      "label": "MUZ",
+      "name": "Múzquiz",
+      "x": 892.9,
+      "y": 251.0,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "NAT",
+      "label": "NAT",
+      "name": "Nativitas",
+      "x": 437.6,
+      "y": 851.8,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "NEZ",
+      "label": "NEZ",
+      "name": "Nezahualcóyotl",
+      "x": 835.0,
+      "y": 391.5,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "NIN",
+      "label": "NIN",
+      "name": "Niños Héroes-Poder Judicial CDMX",
+      "x": 389.5,
+      "y": 654.9,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "NO4",
+      "label": "NO4",
+      "name": "Norte 45",
+      "x": 333.0,
+      "y": 314.7,
+      "floor": "f1",
+      "group": "l6"
+    },
+    {
+      "id": "NOP",
+      "label": "NOP",
+      "name": "Nopalera",
+      "x": 871.5,
+      "y": 1242.4,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "NOR",
+      "label": "NOR",
+      "name": "Normal",
+      "x": 311.5,
+      "y": 532.5,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "OBR",
+      "label": "OBR",
+      "name": "Obrera",
+      "x": 419.2,
+      "y": 684.2,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "OBS",
+      "label": "OBS",
+      "name": "Observatorio",
+      "x": 158.7,
+      "y": 759.5,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "OCE",
+      "label": "OCE",
+      "name": "Oceanía",
+      "x": 683.3,
+      "y": 526.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "OLI",
+      "label": "OLI",
+      "name": "Olivos",
+      "x": 810.9,
+      "y": 1221.9,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "OLM",
+      "label": "OLM",
+      "name": "Olímpica",
+      "x": 932.9,
+      "y": 154.1,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "PAI",
+      "label": "PAI",
+      "name": "Patriotismo",
+      "x": 258.2,
+      "y": 720.4,
+      "floor": "f1",
+      "group": "l9"
+    },
+    {
+      "id": "PAN",
+      "label": "PAN",
+      "name": "Panteones",
+      "x": 145.7,
+      "y": 461.9,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "PAR",
+      "label": "PAR",
+      "name": "Parque de los Venados",
+      "x": 351.9,
+      "y": 894.9,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "PAT",
+      "label": "PAT",
+      "name": "Pantitlán",
+      "x": 747.2,
+      "y": 677.6,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "PAZ",
+      "label": "PAZ",
+      "name": "La Paz",
+      "x": 1269.9,
+      "y": 994.1,
+      "floor": "f1",
+      "group": "lA"
+    },
+    {
+      "id": "PEN",
+      "label": "PEN",
+      "name": "Peñón Viejo",
+      "x": 1008.6,
+      "y": 882.0,
+      "floor": "f1",
+      "group": "lA"
+    },
+    {
+      "id": "PER",
+      "label": "PER",
+      "name": "Periférico Oriente",
+      "x": 741.9,
+      "y": 1155.9,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "PIN",
+      "label": "PIN",
+      "name": "Pino Suárez",
+      "x": 471.3,
+      "y": 626.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "POI",
+      "label": "POI",
+      "name": "Politécnico",
+      "x": 395.5,
+      "y": 255.0,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "POL",
+      "label": "POL",
+      "name": "Polanco",
+      "x": 201.9,
+      "y": 586.1,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "POP",
+      "label": "POP",
+      "name": "Popotla",
+      "x": 277.7,
+      "y": 494.4,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "POR",
+      "label": "POR",
+      "name": "Portales",
+      "x": 431.2,
+      "y": 899.3,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "POT",
+      "label": "POT",
+      "name": "Potrero",
+      "x": 474.9,
+      "y": 372.6,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "PUE",
+      "label": "PUE",
+      "name": "Puebla (estación)",
+      "x": 705.6,
+      "y": 715.7,
+      "floor": "f1",
+      "group": "l9"
+    },
+    {
+      "id": "RAZ",
+      "label": "RAZ",
+      "name": "La Raza",
+      "x": 453.0,
+      "y": 405.8,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "REF",
+      "label": "REF",
+      "name": "Refinería",
+      "x": 204.0,
+      "y": 406.8,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "REV",
+      "label": "REV",
+      "name": "Revolución",
+      "x": 372.1,
+      "y": 558.1,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "REY",
+      "label": "REY",
+      "name": "Los Reyes",
+      "x": 1195.0,
+      "y": 952.6,
+      "floor": "f1",
+      "group": "lA"
+    },
+    {
+      "id": "RIC",
+      "label": "RIC",
+      "name": "Ricardo Flores Magón",
+      "x": 607.1,
+      "y": 571.0,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "RIO",
+      "label": "RIO",
+      "name": "Río de los Remedios",
+      "x": 871.8,
+      "y": 303.7,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "ROM",
+      "label": "ROM",
+      "name": "Romero Rubio",
+      "x": 650.3,
+      "y": 550.5,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "ROS",
+      "label": "ROS",
+      "name": "El Rosario",
+      "x": 160.3,
+      "y": 236.7,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "SA",
+      "label": "SA",
+      "name": "Santa Anita",
+      "x": 523.5,
+      "y": 737.4,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "SAA",
+      "label": "SAA",
+      "name": "San Antonio",
+      "x": 223.8,
+      "y": 825.8,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "SAC",
+      "label": "SAC",
+      "name": "San Cosme",
+      "x": 340.8,
+      "y": 545.8,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "SAJ",
+      "label": "SAJ",
+      "name": "San Joaquín",
+      "x": 198.3,
+      "y": 525.7,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "SAL",
+      "label": "SAL",
+      "name": "Salto del Agua",
+      "x": 428.3,
+      "y": 619.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "SAM",
+      "label": "SAM",
+      "name": "Santa Marta",
+      "x": 1111.7,
+      "y": 947.5,
+      "floor": "f1",
+      "group": "lA"
+    },
+    {
+      "id": "SAN",
+      "label": "SAN",
+      "name": "San Andrés Tomatlán",
+      "x": 603.7,
+      "y": 1103.8,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "SAP",
+      "label": "SAP",
+      "name": "San Pedro de los Pinos",
+      "x": 225.0,
+      "y": 793.7,
+      "floor": "f1",
+      "group": "l7"
+    },
+    {
+      "id": "SAT",
+      "label": "SAT",
+      "name": "San Antonio Abad",
+      "x": 465.7,
+      "y": 671.6,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "SEV",
+      "label": "SEV",
+      "name": "Sevilla",
+      "x": 296.8,
+      "y": 643.1,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "SJU",
+      "label": "SJU",
+      "name": "San Juan de Letrán",
+      "x": 431.3,
+      "y": 596.9,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "SLA",
+      "label": "SLA",
+      "name": "San Lázaro",
+      "x": 555.3,
+      "y": 602.3,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "TAC",
+      "label": "TAC",
+      "name": "Tacuba",
+      "x": 210.4,
+      "y": 459.0,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "TAL",
+      "label": "TAL",
+      "name": "Talismán",
+      "x": 587.0,
+      "y": 385.5,
+      "floor": "f1",
+      "group": "l4"
+    },
+    {
+      "id": "TAS",
+      "label": "TAS",
+      "name": "Tasqueña",
+      "x": 426.2,
+      "y": 1025.3,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "TAU",
+      "label": "TAU",
+      "name": "Tacubaya",
+      "x": 220.2,
+      "y": 733.9,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "TEI",
+      "label": "TEI",
+      "name": "Tepito",
+      "x": 515.9,
+      "y": 541.9,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "TEO",
+      "label": "TEO",
+      "name": "Tezozómoc",
+      "x": 177.6,
+      "y": 283.0,
+      "floor": "f1",
+      "group": "l6"
+    },
+    {
+      "id": "TEP",
+      "label": "TEP",
+      "name": "Tepalcates",
+      "x": 872.8,
+      "y": 793.4,
+      "floor": "f1",
+      "group": "lA"
+    },
+    {
+      "id": "TER",
+      "label": "TER",
+      "name": "Terminal Aérea",
+      "x": 681.3,
+      "y": 585.0,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "TEZ",
+      "label": "TEZ",
+      "name": "Tezonco",
+      "x": 786.4,
+      "y": 1212.4,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "TLA",
+      "label": "TLA",
+      "name": "Tlaltenco",
+      "x": 977.1,
+      "y": 1271.0,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "TLH",
+      "label": "TLH",
+      "name": "Tláhuac",
+      "x": 1022.1,
+      "y": 1311.3,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "TLT",
+      "label": "TLT",
+      "name": "Tlatelolco",
+      "x": 425.6,
+      "y": 480.5,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "UAI",
+      "label": "UAI",
+      "name": "UAM-I",
+      "x": 741.4,
+      "y": 990.6,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "UAM",
+      "label": "UAM",
+      "name": "UAM-Azcapotzalco",
+      "x": 223.9,
+      "y": 303.8,
+      "floor": "f1",
+      "group": "l6"
+    },
+    {
+      "id": "UNI",
+      "label": "UNI",
+      "name": "Universidad",
+      "x": 281.1,
+      "y": 1122.3,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "VAE",
+      "label": "VAE",
+      "name": "Vallejo",
+      "x": 363.8,
+      "y": 309.3,
+      "floor": "f1",
+      "group": "l6"
+    },
+    {
+      "id": "VAG",
+      "label": "VAG",
+      "name": "Valle Gómez",
+      "x": 534.6,
+      "y": 462.0,
+      "floor": "f1",
+      "group": "l5"
+    },
+    {
+      "id": "VAL",
+      "label": "VAL",
+      "name": "Valentín Campa",
+      "x": 159.9,
+      "y": 838.8,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "VAR",
+      "label": "VAR",
+      "name": "Villa de Aragón",
+      "x": 801.7,
+      "y": 447.6,
+      "floor": "f1",
+      "group": "lB"
+    },
+    {
+      "id": "VEL",
+      "label": "VEL",
+      "name": "Velódromo",
+      "x": 609.9,
+      "y": 709.2,
+      "floor": "f1",
+      "group": "l9"
+    },
+    {
+      "id": "VIA",
+      "label": "VIA",
+      "name": "Viaducto",
+      "x": 453.0,
+      "y": 746.9,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "VIC",
+      "label": "VIC",
+      "name": "Villa de Cortés",
+      "x": 443.3,
+      "y": 812.2,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "VIG",
+      "label": "VIG",
+      "name": "La Viga",
+      "x": 502.4,
+      "y": 718.9,
+      "floor": "f1",
+      "group": "l8"
+    },
+    {
+      "id": "VIL",
+      "label": "VIL",
+      "name": "La Villa-Basílica",
+      "x": 538.5,
+      "y": 349.5,
+      "floor": "f1",
+      "group": "l6"
+    },
+    {
+      "id": "VIV",
+      "label": "VIV",
+      "name": "Viveros-Derechos Humanos",
+      "x": 284.4,
+      "y": 965.1,
+      "floor": "f1",
+      "group": "l3"
+    },
+    {
+      "id": "XOL",
+      "label": "XOL",
+      "name": "Xola",
+      "x": 449.3,
+      "y": 774.4,
+      "floor": "f1",
+      "group": "l2"
+    },
+    {
+      "id": "ZAO",
+      "label": "ZAO",
+      "name": "Zapotitlán",
+      "x": 928.1,
+      "y": 1258.8,
+      "floor": "f1",
+      "group": "l12"
+    },
+    {
+      "id": "ZAP",
+      "label": "ZAP",
+      "name": "Zapata",
+      "x": 323.0,
+      "y": 893.7,
+      "floor": "f1",
+      "group": "x"
+    },
+    {
+      "id": "ZAR",
+      "label": "ZAR",
+      "name": "Zaragoza",
+      "x": 705.7,
+      "y": 690.1,
+      "floor": "f1",
+      "group": "l1"
+    },
+    {
+      "id": "ZOC",
+      "label": "ZOC",
+      "name": "Zócalo/Tenochtitlán",
+      "x": 471.5,
+      "y": 587.4,
+      "floor": "f1",
+      "group": "l2"
+    }
+  ],
+  "links": [
+    {
+      "a": "ACA",
+      "b": "PEN",
+      "kind": "access"
+    },
+    {
+      "a": "ACA",
+      "b": "SAM",
+      "kind": "access"
+    },
+    {
+      "a": "ACU",
+      "b": "APA",
+      "kind": "access"
+    },
+    {
+      "a": "ALL",
+      "b": "ZOC",
+      "kind": "access"
+    },
+    {
+      "a": "ALV",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "AQU",
+      "b": "CAM",
+      "kind": "access"
+    },
+    {
+      "a": "ARA",
+      "b": "EDU",
+      "kind": "access"
+    },
+    {
+      "a": "AUD",
+      "b": "POL",
+      "kind": "access"
+    },
+    {
+      "a": "AUT",
+      "b": "INS",
+      "kind": "access"
+    },
+    {
+      "a": "BAD",
+      "b": "JUR",
+      "kind": "access"
+    },
+    {
+      "a": "BAD",
+      "b": "NIN",
+      "kind": "access"
+    },
+    {
+      "a": "BAD",
+      "b": "SAL",
+      "kind": "access"
+    },
+    {
+      "a": "BAL",
+      "b": "MOC",
+      "kind": "access"
+    },
+    {
+      "a": "BAR",
+      "b": "MIX",
+      "kind": "access"
+    },
+    {
+      "a": "BEL",
+      "b": "ALL",
+      "kind": "access"
+    },
+    {
+      "a": "BEL",
+      "b": "SJU",
+      "kind": "access"
+    },
+    {
+      "a": "BON",
+      "b": "COU",
+      "kind": "access"
+    },
+    {
+      "a": "BON",
+      "b": "TAL",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "DEO",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "VAR",
+      "kind": "access"
+    },
+    {
+      "a": "BOU",
+      "b": "BAL",
+      "kind": "access"
+    },
+    {
+      "a": "BOU",
+      "b": "GOM",
+      "kind": "access"
+    },
+    {
+      "a": "BUE",
+      "b": "GUR",
+      "kind": "access"
+    },
+    {
+      "a": "CAD",
+      "b": "FRA",
+      "kind": "access"
+    },
+    {
+      "a": "CAD",
+      "b": "MER",
+      "kind": "access"
+    },
+    {
+      "a": "CAD",
+      "b": "MOR",
+      "kind": "access"
+    },
+    {
+      "a": "CAD",
+      "b": "SLA",
+      "kind": "access"
+    },
+    {
+      "a": "CAL",
+      "b": "LOM",
+      "kind": "access"
+    },
+    {
+      "a": "CAL",
+      "b": "PER",
+      "kind": "access"
+    },
+    {
+      "a": "CAM",
+      "b": "REF",
+      "kind": "access"
+    },
+    {
+      "a": "CAN",
+      "b": "AGR",
+      "kind": "access"
+    },
+    {
+      "a": "CAN",
+      "b": "TEP",
+      "kind": "access"
+    },
+    {
+      "a": "CEN",
+      "b": "HOG",
+      "kind": "access"
+    },
+    {
+      "a": "CEN",
+      "b": "LAZ",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "JAM",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "LAZ",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "OBR",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "SAT",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "VIA",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "VIG",
+      "kind": "access"
+    },
+    {
+      "a": "CHI",
+      "b": "CEN",
+      "kind": "access"
+    },
+    {
+      "a": "CHI",
+      "b": "PAI",
+      "kind": "access"
+    },
+    {
+      "a": "CID",
+      "b": "PUE",
+      "kind": "access"
+    },
+    {
+      "a": "CID",
+      "b": "VEL",
+      "kind": "access"
+    },
+    {
+      "a": "CIU",
+      "b": "ARG",
+      "kind": "access"
+    },
+    {
+      "a": "CNO",
+      "b": "COU",
+      "kind": "access"
+    },
+    {
+      "a": "CNO",
+      "b": "MOR",
+      "kind": "access"
+    },
+    {
+      "a": "COA",
+      "b": "SA",
+      "kind": "access"
+    },
+    {
+      "a": "COL",
+      "b": "NOR",
+      "kind": "access"
+    },
+    {
+      "a": "COL",
+      "b": "POP",
+      "kind": "access"
+    },
+    {
+      "a": "CON",
+      "b": "UAI",
+      "kind": "access"
+    },
+    {
+      "a": "COP",
+      "b": "MIG",
+      "kind": "access"
+    },
+    {
+      "a": "COP",
+      "b": "UNI",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "AUD",
+      "kind": "access"
+    },
+    {
+      "a": "COU",
+      "b": "EDU",
+      "kind": "access"
+    },
+    {
+      "a": "COU",
+      "b": "VAG",
+      "kind": "access"
+    },
+    {
+      "a": "COY",
+      "b": "VIV",
+      "kind": "access"
+    },
+    {
+      "a": "COY",
+      "b": "ZAP",
+      "kind": "access"
+    },
+    {
+      "a": "CUA",
+      "b": "PAN",
+      "kind": "access"
+    },
+    {
+      "a": "CUL",
+      "b": "ATL",
+      "kind": "access"
+    },
+    {
+      "a": "CUL",
+      "b": "SAN",
+      "kind": "access"
+    },
+    {
+      "a": "CUU",
+      "b": "BAD",
+      "kind": "access"
+    },
+    {
+      "a": "DEP",
+      "b": "LIN",
+      "kind": "access"
+    },
+    {
+      "a": "DEP",
+      "b": "POT",
+      "kind": "access"
+    },
+    {
+      "a": "DIV",
+      "b": "EUG",
+      "kind": "access"
+    },
+    {
+      "a": "DIV",
+      "b": "ZAP",
+      "kind": "access"
+    },
+    {
+      "a": "DOC",
+      "b": "OBR",
+      "kind": "access"
+    },
+    {
+      "a": "DOC",
+      "b": "SAL",
+      "kind": "access"
+    },
+    {
+      "a": "ECA",
+      "b": "MUZ",
+      "kind": "access"
+    },
+    {
+      "a": "ECA",
+      "b": "OLM",
+      "kind": "access"
+    },
+    {
+      "a": "EJE",
+      "b": "PAR",
+      "kind": "access"
+    },
+    {
+      "a": "ERM",
+      "b": "EJE",
+      "kind": "access"
+    },
+    {
+      "a": "ERM",
+      "b": "MEX",
+      "kind": "access"
+    },
+    {
+      "a": "ESC",
+      "b": "ACU",
+      "kind": "access"
+    },
+    {
+      "a": "ESC",
+      "b": "ATL",
+      "kind": "access"
+    },
+    {
+      "a": "ETI",
+      "b": "CEN",
+      "kind": "access"
+    },
+    {
+      "a": "ETI",
+      "b": "EUG",
+      "kind": "access"
+    },
+    {
+      "a": "FER",
+      "b": "NO4",
+      "kind": "access"
+    },
+    {
+      "a": "FER",
+      "b": "UAM",
+      "kind": "access"
+    },
+    {
+      "a": "GAR",
+      "b": "BEL",
+      "kind": "access"
+    },
+    {
+      "a": "GAR",
+      "b": "GUR",
+      "kind": "access"
+    },
+    {
+      "a": "GAR",
+      "b": "LAG",
+      "kind": "access"
+    },
+    {
+      "a": "GEN",
+      "b": "ERM",
+      "kind": "access"
+    },
+    {
+      "a": "GEN",
+      "b": "TAS",
+      "kind": "access"
+    },
+    {
+      "a": "GOM",
+      "b": "ZAR",
+      "kind": "access"
+    },
+    {
+      "a": "GUE",
+      "b": "PEN",
+      "kind": "access"
+    },
+    {
+      "a": "GUE",
+      "b": "TEP",
+      "kind": "access"
+    },
+    {
+      "a": "HAN",
+      "b": "TER",
+      "kind": "access"
+    },
+    {
+      "a": "HID",
+      "b": "BEL",
+      "kind": "access"
+    },
+    {
+      "a": "HID",
+      "b": "GUR",
+      "kind": "access"
+    },
+    {
+      "a": "HID",
+      "b": "JUR",
+      "kind": "access"
+    },
+    {
+      "a": "HID",
+      "b": "REV",
+      "kind": "access"
+    },
+    {
+      "a": "HOG",
+      "b": "NIN",
+      "kind": "access"
+    },
+    {
+      "a": "HOS",
+      "b": "ISU",
+      "kind": "access"
+    },
+    {
+      "a": "HOS",
+      "b": "ZAP",
+      "kind": "access"
+    },
+    {
+      "a": "IMP",
+      "b": "NEZ",
+      "kind": "access"
+    },
+    {
+      "a": "IMP",
+      "b": "RIO",
+      "kind": "access"
+    },
+    {
+      "a": "IND",
+      "b": "DEP",
+      "kind": "access"
+    },
+    {
+      "a": "INS",
+      "b": "LIN",
+      "kind": "access"
+    },
+    {
+      "a": "INS",
+      "b": "VAE",
+      "kind": "access"
+    },
+    {
+      "a": "INU",
+      "b": "CUU",
+      "kind": "access"
+    },
+    {
+      "a": "INU",
+      "b": "SEV",
+      "kind": "access"
+    },
+    {
+      "a": "ISA",
+      "b": "PIN",
+      "kind": "access"
+    },
+    {
+      "a": "ISA",
+      "b": "SAL",
+      "kind": "access"
+    },
+    {
+      "a": "ISU",
+      "b": "MIX",
+      "kind": "access"
+    },
+    {
+      "a": "IZA",
+      "b": "ATL",
+      "kind": "access"
+    },
+    {
+      "a": "IZA",
+      "b": "CER",
+      "kind": "access"
+    },
+    {
+      "a": "IZT",
+      "b": "APA",
+      "kind": "access"
+    },
+    {
+      "a": "IZT",
+      "b": "COA",
+      "kind": "access"
+    },
+    {
+      "a": "JAM",
+      "b": "FRA",
+      "kind": "access"
+    },
+    {
+      "a": "JAM",
+      "b": "MII",
+      "kind": "access"
+    },
+    {
+      "a": "JAM",
+      "b": "SA",
+      "kind": "access"
+    },
+    {
+      "a": "JUA",
+      "b": "CHP",
+      "kind": "access"
+    },
+    {
+      "a": "LOM",
+      "b": "SAN",
+      "kind": "access"
+    },
+    {
+      "a": "MAR",
+      "b": "TAL",
+      "kind": "access"
+    },
+    {
+      "a": "MER",
+      "b": "PIN",
+      "kind": "access"
+    },
+    {
+      "a": "MEX",
+      "b": "ATL",
+      "kind": "access"
+    },
+    {
+      "a": "MIG",
+      "b": "VIV",
+      "kind": "access"
+    },
+    {
+      "a": "MII",
+      "b": "VEL",
+      "kind": "access"
+    },
+    {
+      "a": "MIS",
+      "b": "VAG",
+      "kind": "access"
+    },
+    {
+      "a": "MIX",
+      "b": "SAA",
+      "kind": "access"
+    },
+    {
+      "a": "MUZ",
+      "b": "RIO",
+      "kind": "access"
+    },
+    {
+      "a": "NAT",
+      "b": "POR",
+      "kind": "access"
+    },
+    {
+      "a": "NAT",
+      "b": "VIC",
+      "kind": "access"
+    },
+    {
+      "a": "NEZ",
+      "b": "VAR",
+      "kind": "access"
+    },
+    {
+      "a": "NO4",
+      "b": "VAE",
+      "kind": "access"
+    },
+    {
+      "a": "NOP",
+      "b": "OLI",
+      "kind": "access"
+    },
+    {
+      "a": "NOP",
+      "b": "ZAO",
+      "kind": "access"
+    },
+    {
+      "a": "OCE",
+      "b": "ARA",
+      "kind": "access"
+    },
+    {
+      "a": "OCE",
+      "b": "DEO",
+      "kind": "access"
+    },
+    {
+      "a": "OCE",
+      "b": "ROM",
+      "kind": "access"
+    },
+    {
+      "a": "OCE",
+      "b": "TER",
+      "kind": "access"
+    },
+    {
+      "a": "OLI",
+      "b": "TEZ",
+      "kind": "access"
+    },
+    {
+      "a": "OLM",
+      "b": "ARG",
+      "kind": "access"
+    },
+    {
+      "a": "PAR",
+      "b": "ZAP",
+      "kind": "access"
+    },
+    {
+      "a": "PAT",
+      "b": "AGR",
+      "kind": "access"
+    },
+    {
+      "a": "PAT",
+      "b": "HAN",
+      "kind": "access"
+    },
+    {
+      "a": "PAT",
+      "b": "PUE",
+      "kind": "access"
+    },
+    {
+      "a": "PAT",
+      "b": "ZAR",
+      "kind": "access"
+    },
+    {
+      "a": "PAZ",
+      "b": "REY",
+      "kind": "access"
+    },
+    {
+      "a": "PER",
+      "b": "TEZ",
+      "kind": "access"
+    },
+    {
+      "a": "POI",
+      "b": "INS",
+      "kind": "access"
+    },
+    {
+      "a": "POL",
+      "b": "SAJ",
+      "kind": "access"
+    },
+    {
+      "a": "POP",
+      "b": "CUI",
+      "kind": "access"
+    },
+    {
+      "a": "POR",
+      "b": "ERM",
+      "kind": "access"
+    },
+    {
+      "a": "RAZ",
+      "b": "AUT",
+      "kind": "access"
+    },
+    {
+      "a": "RAZ",
+      "b": "MIS",
+      "kind": "access"
+    },
+    {
+      "a": "RAZ",
+      "b": "POT",
+      "kind": "access"
+    },
+    {
+      "a": "RAZ",
+      "b": "TLT",
+      "kind": "access"
+    },
+    {
+      "a": "REY",
+      "b": "SAM",
+      "kind": "access"
+    },
+    {
+      "a": "RIC",
+      "b": "ROM",
+      "kind": "access"
+    },
+    {
+      "a": "ROS",
+      "b": "AQU",
+      "kind": "access"
+    },
+    {
+      "a": "ROS",
+      "b": "TEO",
+      "kind": "access"
+    },
+    {
+      "a": "SA",
+      "b": "VIG",
+      "kind": "access"
+    },
+    {
+      "a": "SAC",
+      "b": "NOR",
+      "kind": "access"
+    },
+    {
+      "a": "SAC",
+      "b": "REV",
+      "kind": "access"
+    },
+    {
+      "a": "SAP",
+      "b": "SAA",
+      "kind": "access"
+    },
+    {
+      "a": "SAT",
+      "b": "PIN",
+      "kind": "access"
+    },
+    {
+      "a": "SEV",
+      "b": "CHP",
+      "kind": "access"
+    },
+    {
+      "a": "SJU",
+      "b": "SAL",
+      "kind": "access"
+    },
+    {
+      "a": "SLA",
+      "b": "MOC",
+      "kind": "access"
+    },
+    {
+      "a": "SLA",
+      "b": "MOR",
+      "kind": "access"
+    },
+    {
+      "a": "SLA",
+      "b": "RIC",
+      "kind": "access"
+    },
+    {
+      "a": "TAC",
+      "b": "CUI",
+      "kind": "access"
+    },
+    {
+      "a": "TAC",
+      "b": "PAN",
+      "kind": "access"
+    },
+    {
+      "a": "TAC",
+      "b": "REF",
+      "kind": "access"
+    },
+    {
+      "a": "TAC",
+      "b": "SAJ",
+      "kind": "access"
+    },
+    {
+      "a": "TAU",
+      "b": "COS",
+      "kind": "access"
+    },
+    {
+      "a": "TAU",
+      "b": "JUA",
+      "kind": "access"
+    },
+    {
+      "a": "TAU",
+      "b": "OBS",
+      "kind": "access"
+    },
+    {
+      "a": "TAU",
+      "b": "PAI",
+      "kind": "access"
+    },
+    {
+      "a": "TAU",
+      "b": "SAP",
+      "kind": "access"
+    },
+    {
+      "a": "TEI",
+      "b": "LAG",
+      "kind": "access"
+    },
+    {
+      "a": "TEI",
+      "b": "MOR",
+      "kind": "access"
+    },
+    {
+      "a": "TLA",
+      "b": "TLH",
+      "kind": "access"
+    },
+    {
+      "a": "TLA",
+      "b": "ZAO",
+      "kind": "access"
+    },
+    {
+      "a": "TLT",
+      "b": "GUR",
+      "kind": "access"
+    },
+    {
+      "a": "UAI",
+      "b": "CER",
+      "kind": "access"
+    },
+    {
+      "a": "UAM",
+      "b": "TEO",
+      "kind": "access"
+    },
+    {
+      "a": "VAL",
+      "b": "MIX",
+      "kind": "access"
+    },
+    {
+      "a": "VIL",
+      "b": "DEP",
+      "kind": "access"
+    },
+    {
+      "a": "VIL",
+      "b": "MAR",
+      "kind": "access"
+    },
+    {
+      "a": "XOL",
+      "b": "VIA",
+      "kind": "access"
+    },
+    {
+      "a": "XOL",
+      "b": "VIC",
+      "kind": "access"
+    },
+    {
+      "a": "ZOC",
+      "b": "PIN",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "l1",
+      "name": "Line 1",
+      "color": "#E86495"
+    },
+    {
+      "id": "l2",
+      "name": "Line 2",
+      "color": "#0164A8"
+    },
+    {
+      "id": "l3",
+      "name": "Line 3",
+      "color": "#AE9D27"
+    },
+    {
+      "id": "l4",
+      "name": "Line 4",
+      "color": "#6FB6AE"
+    },
+    {
+      "id": "l5",
+      "name": "Line 5",
+      "color": "#FDC100"
+    },
+    {
+      "id": "l6",
+      "name": "Line 6",
+      "color": "#CC0033"
+    },
+    {
+      "id": "l7",
+      "name": "Line 7",
+      "color": "#E46724"
+    },
+    {
+      "id": "l8",
+      "name": "Line 8",
+      "color": "#009C6D"
+    },
+    {
+      "id": "l9",
+      "name": "Line 9",
+      "color": "#5C2C2A"
+    },
+    {
+      "id": "lA",
+      "name": "Line A",
+      "color": "#A3277F"
+    },
+    {
+      "id": "lB",
+      "name": "Line B",
+      "color": "#B9BAB5"
+    },
+    {
+      "id": "l12",
+      "name": "Line 12",
+      "color": "#B89D4E"
+    },
+    {
+      "id": "x",
+      "name": "Interchange",
+      "color": "#222222"
+    }
+  ],
+  "origins": [
+    "ZOC"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.9,
+    "planVisible": true
+  }
+}

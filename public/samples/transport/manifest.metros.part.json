@@ -8,6 +8,132 @@
   },
   "samples": [
     {
+      "id": "metro-glasgow-stations",
+      "title": "Glasgow Subway: stations",
+      "description": "15 stations, linked to the next station along each line; depth = stops from Buchanan Street (BUC, the root). Coloured by line. Labels are short codes; hover a space, or see the table, for the station's name.",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/"
+      },
+      "licence": "CC0-1.0",
+      "attribution": "Network: Wikidata (CC0), snapshot of 2026-12-05. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "transport/metro-glasgow.png",
+          "width": 1400,
+          "height": 1205
+        }
+      ],
+      "bounds": {
+        "west": -4.3149076,
+        "south": 55.84669,
+        "east": -4.2491424,
+        "north": 55.87823
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "transport/metro-glasgow-stations.thumb.png",
+      "level": "beginner",
+      "tags": [
+        "transport",
+        "metro",
+        "glasgow",
+        "stations"
+      ],
+      "rootHint": null,
+      "category": "transport",
+      "project": "transport/metro-glasgow-stations.jgraph.json",
+      "stats": {
+        "spaces": 15,
+        "links": 15,
+        "floors": 1
+      }
+    },
+    {
+      "id": "metro-mexico-stations",
+      "title": "Mexico City Metro: stations",
+      "description": "165 stations, linked to the next station along each line; depth = stops from Zócalo/Tenochtitlán (ZOC, the root). Coloured by line; the 28 interchanges in black. Labels are short codes; hover a space, or see the table, for the station's name.",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/"
+      },
+      "licence": "CC0-1.0",
+      "attribution": "Network: Wikidata (CC0), snapshot of 2026-12-05. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "transport/metro-mexico.png",
+          "width": 1357,
+          "height": 1400
+        }
+      ],
+      "bounds": {
+        "west": -99.22810516,
+        "south": 19.274027311111112,
+        "east": -98.94853884,
+        "north": 19.54653991111111
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "transport/metro-mexico-stations.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "transport",
+        "metro",
+        "mexico",
+        "stations"
+      ],
+      "rootHint": null,
+      "category": "transport",
+      "project": "transport/metro-mexico-stations.jgraph.json",
+      "stats": {
+        "spaces": 165,
+        "links": 185,
+        "floors": 1
+      }
+    },
+    {
+      "id": "metro-mexico-lines",
+      "title": "Mexico City Metro: lines and changes",
+      "description": "The 12 lines as spaces, linked where they share a station; depth = number of changes from the lines at Zócalo/Tenochtitlán (the origins). Each line sits at its station farthest from the centre, usually a terminus. A topological reading, like axial lines for streets.",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/"
+      },
+      "licence": "CC0-1.0",
+      "attribution": "Network: Wikidata (CC0), snapshot of 2026-12-05. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "transport/metro-mexico.png",
+          "width": 1357,
+          "height": 1400
+        }
+      ],
+      "bounds": {
+        "west": -99.22810516,
+        "south": 19.274027311111112,
+        "east": -98.94853884,
+        "north": 19.54653991111111
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "transport/metro-mexico-lines.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "transport",
+        "metro",
+        "mexico",
+        "lines"
+      ],
+      "rootHint": null,
+      "category": "transport",
+      "project": "transport/metro-mexico-lines.jgraph.json",
+      "stats": {
+        "spaces": 12,
+        "links": 35,
+        "floors": 1
+      }
+    },
+    {
       "id": "metro-madrid-stations",
       "title": "Madrid Metro: stations",
       "description": "242 stations, linked to the next station along each line; depth = stops from Sol (SOL, the root). Coloured by line; the 41 interchanges in black. Labels are short codes; hover a space, or see the table, for the station's name.",
@@ -88,6 +214,174 @@
       "stats": {
         "spaces": 13,
         "links": 45,
+        "floors": 1
+      }
+    },
+    {
+      "id": "metro-london-stations",
+      "title": "London Underground: stations",
+      "description": "272 stations, linked to the next station along each line; depth = stops from Oxford Circus (OXF, the root). Coloured by line; the 80 interchanges in black. Labels are short codes; hover a space, or see the table, for the station's name.",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/"
+      },
+      "licence": "CC0-1.0",
+      "attribution": "Network: Wikidata (CC0), snapshot of 2026-12-05. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "transport/metro-london.png",
+          "width": 1400,
+          "height": 823
+        }
+      ],
+      "bounds": {
+        "west": -0.6476394000000001,
+        "south": 51.388107680000005,
+        "east": 0.2876014,
+        "north": 51.71919432
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "transport/metro-london-stations.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "transport",
+        "metro",
+        "london",
+        "stations"
+      ],
+      "rootHint": null,
+      "category": "transport",
+      "project": "transport/metro-london-stations.jgraph.json",
+      "stats": {
+        "spaces": 272,
+        "links": 312,
+        "floors": 1
+      }
+    },
+    {
+      "id": "metro-london-lines",
+      "title": "London Underground: lines and changes",
+      "description": "The 11 lines as spaces, linked where they share a station; depth = number of changes from the lines at Oxford Circus (the origins). Each line sits at its station farthest from the centre, usually a terminus. A topological reading, like axial lines for streets.",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/"
+      },
+      "licence": "CC0-1.0",
+      "attribution": "Network: Wikidata (CC0), snapshot of 2026-12-05. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "transport/metro-london.png",
+          "width": 1400,
+          "height": 823
+        }
+      ],
+      "bounds": {
+        "west": -0.6476394000000001,
+        "south": 51.388107680000005,
+        "east": 0.2876014,
+        "north": 51.71919432
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "transport/metro-london-lines.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "transport",
+        "metro",
+        "london",
+        "lines"
+      ],
+      "rootHint": null,
+      "category": "transport",
+      "project": "transport/metro-london-lines.jgraph.json",
+      "stats": {
+        "spaces": 11,
+        "links": 48,
+        "floors": 1
+      }
+    },
+    {
+      "id": "metro-paris-stations",
+      "title": "Paris Métro: stations",
+      "description": "332 stations, linked to the next station along each line; depth = stops from Châtelet (CH, the root). Coloured by line; the 64 interchanges in black. Labels are short codes; hover a space, or see the table, for the station's name.",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/"
+      },
+      "licence": "CC0-1.0",
+      "attribution": "Network: Wikidata (CC0), snapshot of 2026-12-05. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "transport/metro-paris.png",
+          "width": 1400,
+          "height": 1325
+        }
+      ],
+      "bounds": {
+        "west": 2.212263777777824,
+        "south": 48.718069607626134,
+        "east": 2.596066777777776,
+        "north": 48.9565165535525
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "transport/metro-paris-stations.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "transport",
+        "metro",
+        "paris",
+        "stations"
+      ],
+      "rootHint": null,
+      "category": "transport",
+      "project": "transport/metro-paris-stations.jgraph.json",
+      "stats": {
+        "spaces": 332,
+        "links": 394,
+        "floors": 1
+      }
+    },
+    {
+      "id": "metro-paris-lines",
+      "title": "Paris Métro: lines and changes",
+      "description": "The 16 lines as spaces, linked where they share a station; depth = number of changes from the lines at Châtelet (the origins). Each line sits at its station farthest from the centre, usually a terminus. A topological reading, like axial lines for streets.",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/"
+      },
+      "licence": "CC0-1.0",
+      "attribution": "Network: Wikidata (CC0), snapshot of 2026-12-05. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "transport/metro-paris.png",
+          "width": 1400,
+          "height": 1325
+        }
+      ],
+      "bounds": {
+        "west": 2.212263777777824,
+        "south": 48.718069607626134,
+        "east": 2.596066777777776,
+        "north": 48.9565165535525
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "transport/metro-paris-lines.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "transport",
+        "metro",
+        "paris",
+        "lines"
+      ],
+      "rootHint": null,
+      "category": "transport",
+      "project": "transport/metro-paris-lines.jgraph.json",
+      "stats": {
+        "spaces": 16,
+        "links": 79,
         "floors": 1
       }
     }
