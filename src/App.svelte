@@ -21,10 +21,14 @@
   import ScenarioBar from './components/ScenarioBar.svelte';
   import CompareView from './components/CompareView.svelte';
   import HomePage from './components/HomePage.svelte';
+  import SpaceCard from './components/SpaceCard.svelte';
   import FloorBar from './components/FloorBar.svelte';
 
-  type Route = 'home' | 'app' | 'methods';
-  const routeOf = (h: string): Route => (h.startsWith('#/methods') ? 'methods' : h.startsWith('#/app') ? 'app' : 'home');
+  type Route = 'home' | 'app' | 'methods' | 'embed';
+  const routeOf = (h: string): Route =>
+    h.startsWith('#/methods') ? 'methods' : h.startsWith('#/app') ? 'app' : h.startsWith('#/embed') ? 'embed' : 'home';
+  /** Embed mode (#/embed): a compact, view-only J-Graph on the example. It never reads or writes the saved project. */
+  const embedAtStart = location.hash.startsWith('#/embed');
   let route = $state<Route>(routeOf(location.hash));
   let tab = $state<'plan' | 'jgraph' | 'table' | 'info'>('plan');
   let showRefs = $state(false);
@@ -58,6 +62,15 @@
 
   function onHash() {
     const h = location.hash;
+    if (h.startsWith('#/embed')) {
+      if (route !== 'embed' || !store.embed) {
+        store.embed = true;
+        store.readonly = true;
+        store.load(parseProject(JSON.stringify(example)));
+      }
+      route = 'embed';
+      return;
+    }
     if (h.startsWith('#/example/') || h.startsWith('#example=')) {
       loadExample();
       history.replaceState(null, '', '#/app');
@@ -77,17 +90,22 @@
   onMount(() => {
     const mq = window.matchMedia('(max-width: 760px)');
     const setRO = () => {
-      store.readonly = mq.matches;
+      store.readonly = mq.matches || store.embed;
       if (mq.matches) {
         store.mode = 'select';
       }
     };
     setRO();
     mq.addEventListener('change', setRO);
-    store.restore().then(() => {
-      ready = true;
+    if (embedAtStart) {
+      // never touch the browser's saved project from an embed (it shares the site with the full tool)
       onHash();
-    });
+      ready = true;
+    } else
+      store.restore().then(() => {
+        ready = true;
+        onHash();
+      });
     window.addEventListener('hashchange', onHash);
     return () => {
       mq.removeEventListener('change', setRO);
@@ -98,7 +116,7 @@
   // autosave, debounced
   let timer: ReturnType<typeof setTimeout>;
   $effect(() => {
-    if (!ready) return;
+    if (!ready || store.embed) return;
     $state.snapshot(store.project);
     clearTimeout(timer);
     timer = setTimeout(() => store.save(), 400);
@@ -368,7 +386,14 @@
     />
   {/if}
 {:else}
-  <div class="app" data-tab={tab} class:bottom-closed={!store.bottomOpen}>
+  <div class="app" data-tab={tab} class:bottom-closed={!store.bottomOpen} class:embed={route === 'embed'}>
+    {#if route === 'embed'}
+      <header class="top etop">
+        <h1>{t.appTitle}</h1>
+        <span class="ename">{p.name}</span>
+        <nav><a href="https://gregmaya.github.io/J-Graph/#/example/casa-rio-frio" target="_blank" rel="noopener">{t.openFull} ↗</a></nav>
+      </header>
+    {:else}
     <header class="top">
       <h1><a href="#/" title={t.home}>{t.appTitle}</a></h1>
       <input class="pname" value={p.name} aria-label={t.projectName} disabled={store.readonly} onchange={(e) => { const v = (e.target as HTMLInputElement).value.trim() || 'Untitled'; store.edit((pp) => { pp.name = v; }); }} />
@@ -408,6 +433,7 @@
         <button class="link" onclick={() => (showRefs = !showRefs)}>{t.references}</button>
       </nav>
     </header>
+    {/if}
 
     {#if !store.readonly && store.view === 'edit'}
       <div class="toolbar" role="toolbar">
@@ -434,7 +460,7 @@
         </div>
         <span class="hint" title={modeHint}>{modeHint}</span>
       </div>
-    {:else if store.readonly}
+    {:else if store.readonly && route !== 'embed'}
       <p class="ro-note">{t.editOnDesktop}</p>
     {/if}
     <ScenarioBar />
@@ -520,11 +546,12 @@
             <span class="muted small">{t.measuresCount(p.nodes.length)} · {store.bottomOpen ? t.hidePanel : t.showPanel}</span>
           </button>
         </div>
-        {#if store.bottomOpen || store.readonly}
+        {#if store.bottomOpen || (store.readonly && (!store.embed || tab === 'table'))}
           <div class="table-wrap" id="measures-table"><MeasuresTable /></div>
         {/if}
       </section>
 
+      {#if route === 'embed' && store.selected.length === 1}<SpaceCard />{/if}
       <aside class="side">
         <Inspector />
         <SummaryPanel />
@@ -815,6 +842,31 @@
     pointer-events: auto;
   }
   .tabs {
+    display: none;
+  }
+
+  /* --- embed: plan and J-graph only, a floating card for the selected space --- */
+  .etop {
+    padding: 4px 10px;
+  }
+  .etop h1 {
+    font-size: 15px;
+  }
+  .ename {
+    font: 13px var(--mono);
+    color: #333;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .embed .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 'plan j' 'table table';
+    position: relative;
+  }
+  .embed .side {
     display: none;
   }
 

@@ -185,6 +185,9 @@ export const en = {
   colourFloor: 'Floor',
   floorsNote: 'Floors don’t change the graph: a stair or lift is an access link between spaces on different floors.',
 
+  // embed
+  openFull: 'Open in J-Graph',
+
   // home page
   home: 'Home',
   homeLead:
