@@ -25,12 +25,13 @@
   let bgDown: { x: number; y: number } | null = null;
 
   export function fit() {
-    if (p.plan) vp.fit(0, 0, p.plan.width, p.plan.height, Math.max(p.plan.width, p.plan.height) * 0.02);
-    else if (p.nodes.length) {
-      const xs = p.nodes.map((n) => n.x);
-      const ys = p.nodes.map((n) => n.y);
-      vp.fit(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), 60);
-    } else vp.set(0, 0, 1000, 700);
+    // fit the plan and every space (spaces such as the exterior may sit off the image)
+    const xs = p.nodes.map((n) => n.x);
+    const ys = p.nodes.map((n) => n.y);
+    if (p.plan) xs.push(0, p.plan.width), ys.push(0, p.plan.height);
+    if (!xs.length) return vp.set(0, 0, 1000, 700);
+    const pad = p.plan ? Math.max(p.plan.width, p.plan.height) * 0.03 : 60;
+    vp.fit(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), pad);
   }
   export function zoom(f: number) {
     vp.zoomCentre(f);

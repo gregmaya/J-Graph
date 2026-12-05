@@ -90,6 +90,6 @@ Brief items I follow unchanged: everything in §7 (decided by Greg) and the §8 
 Multiple floors, control/choice, second grouping axis, share-by-link, Spanish, PyPI, embed mode, side-by-side comparison.
 
 ## Open items for Greg
-- Casa Río Frío plan image (example loads without a plan until then).
+- ~~Casa Río Frío plan image~~ — supplied 2026-12-05 (from the 2019 workshop slides); spaces placed per the labelled plan on slide 23.
 - References list to be checked against the originals before release.
-- Enable GitHub Pages (Source: GitHub Actions) in repo settings; the deploy workflow runs on `main`.
+- ~~Enable GitHub Pages~~ — done; the deploy workflow runs on `main`.
