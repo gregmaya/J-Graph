@@ -3,7 +3,7 @@ import sys
 
 from . import common
 
-ADAPTERS = {"canon": "samples.canon", "dwellings": "samples.resplan", "territories": "samples.territories"}
+ADAPTERS = {"canon": "samples.canon", "dwellings": "samples.resplan", "territories": "samples.territories", "madrid": "samples.madrid"}
 
 
 def main(argv: list[str]) -> int:

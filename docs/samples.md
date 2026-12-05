@@ -7,7 +7,7 @@ Ready-made plans and maps to practise on, grouped by category. Some come with a 
 ```
 public/samples/
   index.json                      the manifest (built; don't edit by hand)
-  <category>/manifest.part.json   one per adapter
+  <category>/manifest*.part.json  one per adapter (manifest.<adapter>.part.json when several share a category)
   <category>/<id>.jgraph.json     the sample's project
   <category>/<id>.png             background image(s)
   <category>/<id>.thumb.png       gallery thumbnail

@@ -1,0 +1,94 @@
+{
+  "category": {
+    "id": "territories",
+    "title": "Territories",
+    "kind": "spatial",
+    "color": "#8a6d3b"
+  },
+  "samples": [
+    {
+      "id": "madrid-districts",
+      "title": "Madrid: districts by shared border",
+      "description": "Madrid's 21 districts, linked where they share a border. Labels: CEN Centro, SAL Salamanca, FUE Fuencarral-El Pardo… Root: Centro.",
+      "source": {
+        "name": "Ayuntamiento de Madrid, datos abiertos",
+        "url": "https://datos.madrid.es/dataset/900012-0-limites-administrativos-mapas"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Boundaries: Ayuntamiento de Madrid (datos.madrid.es), CC BY 4.0. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "territories/madrid-districts.png",
+          "width": 941,
+          "height": 1100
+        }
+      ],
+      "bounds": {
+        "west": -3.899043418048234,
+        "south": 40.30210475877318,
+        "east": -3.5081134155598703,
+        "north": 40.65325475681697
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "territories/madrid-districts.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "map",
+        "city",
+        "Madrid",
+        "borders"
+      ],
+      "rootHint": null,
+      "category": "territories",
+      "project": "territories/madrid-districts.jgraph.json",
+      "stats": {
+        "spaces": 21,
+        "links": 45,
+        "floors": 1
+      }
+    },
+    {
+      "id": "madrid-barrios",
+      "title": "Madrid: neighbourhoods (barrios) by shared border",
+      "description": "Madrid's 131 barrios, linked where they share a border, coloured by district. Labels are the official codes: district then barrio (016 Sol, 011 Palacio, 041 Recoletos…). Root: Sol, the Puerta del Sol (kilometre zero).",
+      "source": {
+        "name": "Ayuntamiento de Madrid, datos abiertos",
+        "url": "https://datos.madrid.es/dataset/900012-0-limites-administrativos-mapas"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Boundaries: Ayuntamiento de Madrid (datos.madrid.es), CC BY 4.0. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "territories/madrid-barrios.png",
+          "width": 941,
+          "height": 1100
+        }
+      ],
+      "bounds": {
+        "west": -3.899043418048234,
+        "south": 40.30210475877318,
+        "east": -3.5081134155598703,
+        "north": 40.65325475681697
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "territories/madrid-barrios.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "map",
+        "city",
+        "Madrid",
+        "borders"
+      ],
+      "rootHint": null,
+      "category": "territories",
+      "project": "territories/madrid-barrios.jgraph.json",
+      "stats": {
+        "spaces": 131,
+        "links": 324,
+        "floors": 1
+      }
+    }
+  ]
+}

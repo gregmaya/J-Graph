@@ -103,6 +103,10 @@ Built from Natural Earth on GitHub (public domain), regions as spaces and shared
 
 Microstates count when they share a border; islands with no land border are listed in `PROVENANCE.md`.
 
+Added on Greg's request:
+- **Colombia's departments** (Natural Earth; root Bogotá, which gets its own code, DC).
+- **Madrid's 21 districts and 131 barrios**, from the Ayuntamiento de Madrid's open data (CC BY 4.0). These are TopoJSON, so adjacency is exact (a shared border arc), and the barrios are rooted at Sol. The environment "J-Graph" (personal, for this repository) allows `datos.madrid.es` and `geoportal.madrid.es` for these downloads.
+
 Original plan:
 
 Planned graph: **regions as spaces, shared land borders as links** (Spain's provinces, with Madrid as the root; Europe's countries), which works without OSM. Rail links from OSM can come later as a second variant.

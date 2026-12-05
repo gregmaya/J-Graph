@@ -61,8 +61,9 @@ def write_sample(category: str, record: dict, project: dict) -> dict:
     return rec
 
 
-def write_part(category: str, records: Iterable[dict]) -> Path:
-    out = SAMPLES / category / "manifest.part.json"
+def write_part(category: str, records: Iterable[dict], adapter: Optional[str] = None) -> Path:
+    """Write one adapter's manifest part; several adapters may share a category."""
+    out = SAMPLES / category / (f"manifest.{adapter}.part.json" if adapter else "manifest.part.json")
     out.write_text(json.dumps({"category": CATEGORIES[category], "samples": list(records)}, indent=2,
                               ensure_ascii=False) + "\n", encoding="utf-8")
     return out
@@ -71,9 +72,10 @@ def write_part(category: str, records: Iterable[dict]) -> Path:
 def build_index() -> Path:
     """Merge every category's manifest.part.json into index.json (sorted, deterministic)."""
     cats, samples = [], []
-    for part in sorted(SAMPLES.glob("*/manifest.part.json")):
+    for part in sorted(SAMPLES.glob("*/manifest*.part.json")):
         d = json.loads(part.read_text(encoding="utf-8"))
-        cats.append(d["category"])
+        if d["category"]["id"] not in {c["id"] for c in cats}:
+            cats.append(d["category"])
         samples.extend(d["samples"])
     order = list(CATEGORIES)
     cats.sort(key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))

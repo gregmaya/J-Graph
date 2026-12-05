@@ -76,3 +76,32 @@ def test_map_samples_have_bounds_and_projection():
     idx = json.loads((common.SAMPLES / "index.json").read_text(encoding="utf-8"))
     maps = [s for s in idx["samples"] if s["category"] == "territories"]
     assert maps and all(s["projection"] == "EPSG:3857" and s["bounds"] for s in maps)
+
+
+def test_topojson_shared_arcs():
+    pytest.importorskip("shapely")
+    from samples.madrid import decode, shared_arc_links
+
+    # three unit squares in a row, a | b | c, and d touching c only at a corner
+    topo = {
+        "type": "Topology",
+        "transform": {"scale": [1, 1], "translate": [0, 0]},
+        "arcs": [
+            [[1, 0], [0, 1]],                      # 0: a|b border, (1,0)->(1,1)
+            [[1, 1], [-1, 0], [0, -1], [1, 0]],    # 1: rest of a
+            [[2, 0], [0, 1]],                      # 2: b|c border
+            [[1, 0], [1, 0]],                      # 3: b bottom
+            [[2, 1], [-1, 0]],                     # 4: b top
+            [[2, 0], [1, 0], [0, 1], [-1, 0]],     # 5: rest of c
+            [[3, 1], [1, 0], [0, 1], [-1, 0], [0, -1]],  # 6: d, touching c at (3,1) only
+        ],
+        "objects": {"x": {"type": "GeometryCollection", "geometries": [
+            {"type": "Polygon", "arcs": [[0, 1]], "properties": {"id": "a"}},
+            {"type": "Polygon", "arcs": [[3, 2, 4, ~0]], "properties": {"id": "b"}},
+            {"type": "Polygon", "arcs": [[~2, 5]], "properties": {"id": "c"}},
+            {"type": "Polygon", "arcs": [[6]], "properties": {"id": "d"}},
+        ]}},
+    }
+    areas = {p["id"]: (g, arcs) for p, g, arcs in decode(topo)}
+    assert abs(areas["a"][0].area - 1) < 1e-9 and abs(areas["b"][0].area - 1) < 1e-9
+    assert shared_arc_links(areas) == [("a", "b"), ("b", "c")]  # d touches c at a corner only

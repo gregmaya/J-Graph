@@ -1,0 +1,422 @@
+{
+  "format": 1,
+  "name": "Madrid: districts by shared border",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Map",
+      "imageId": "map",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ARG",
+      "label": "ARG",
+      "x": 492.0,
+      "y": 786.4,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BAR",
+      "label": "BAR",
+      "x": 748.1,
+      "y": 545.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CAR",
+      "label": "CAR",
+      "x": 392.9,
+      "y": 836.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CEN",
+      "label": "CEN",
+      "x": 460.8,
+      "y": 728.5,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CHB",
+      "label": "CHB",
+      "x": 469.8,
+      "y": 673.4,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CHM",
+      "label": "CHM",
+      "x": 528.6,
+      "y": 599.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CLI",
+      "label": "CLI",
+      "x": 580.0,
+      "y": 636.3,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "FUE",
+      "label": "FUE",
+      "x": 301.3,
+      "y": 318.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "HOR",
+      "label": "HOR",
+      "x": 604.4,
+      "y": 541.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "LAT",
+      "label": "LAT",
+      "x": 282.9,
+      "y": 816.3,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MON",
+      "label": "MON",
+      "x": 378.8,
+      "y": 663.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MOR",
+      "label": "MOR",
+      "x": 613.0,
+      "y": 764.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "PVA",
+      "label": "PVA",
+      "x": 578.6,
+      "y": 829.5,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "RET",
+      "label": "RET",
+      "x": 528.4,
+      "y": 756.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "SAL",
+      "label": "SAL",
+      "x": 535.5,
+      "y": 685.5,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "SBL",
+      "label": "SBL",
+      "x": 694.4,
+      "y": 693.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "TET",
+      "label": "TET",
+      "x": 479.4,
+      "y": 600.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "USE",
+      "label": "USE",
+      "x": 470.5,
+      "y": 844.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "VIC",
+      "label": "VIC",
+      "x": 760.3,
+      "y": 800.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "VIL",
+      "label": "VIL",
+      "x": 492.1,
+      "y": 950.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "VVA",
+      "label": "VVA",
+      "x": 667.9,
+      "y": 923.6,
+      "group": null,
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "CEN",
+      "b": "ARG",
+      "kind": "access"
+    },
+    {
+      "a": "CEN",
+      "b": "RET",
+      "kind": "access"
+    },
+    {
+      "a": "CEN",
+      "b": "SAL",
+      "kind": "access"
+    },
+    {
+      "a": "CEN",
+      "b": "CHB",
+      "kind": "access"
+    },
+    {
+      "a": "CEN",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "CEN",
+      "b": "LAT",
+      "kind": "access"
+    },
+    {
+      "a": "ARG",
+      "b": "RET",
+      "kind": "access"
+    },
+    {
+      "a": "ARG",
+      "b": "LAT",
+      "kind": "access"
+    },
+    {
+      "a": "ARG",
+      "b": "CAR",
+      "kind": "access"
+    },
+    {
+      "a": "ARG",
+      "b": "USE",
+      "kind": "access"
+    },
+    {
+      "a": "ARG",
+      "b": "PVA",
+      "kind": "access"
+    },
+    {
+      "a": "RET",
+      "b": "SAL",
+      "kind": "access"
+    },
+    {
+      "a": "RET",
+      "b": "PVA",
+      "kind": "access"
+    },
+    {
+      "a": "RET",
+      "b": "MOR",
+      "kind": "access"
+    },
+    {
+      "a": "SAL",
+      "b": "CHM",
+      "kind": "access"
+    },
+    {
+      "a": "SAL",
+      "b": "CHB",
+      "kind": "access"
+    },
+    {
+      "a": "SAL",
+      "b": "CLI",
+      "kind": "access"
+    },
+    {
+      "a": "CHM",
+      "b": "TET",
+      "kind": "access"
+    },
+    {
+      "a": "CHM",
+      "b": "CHB",
+      "kind": "access"
+    },
+    {
+      "a": "CHM",
+      "b": "FUE",
+      "kind": "access"
+    },
+    {
+      "a": "CHM",
+      "b": "CLI",
+      "kind": "access"
+    },
+    {
+      "a": "TET",
+      "b": "CHB",
+      "kind": "access"
+    },
+    {
+      "a": "TET",
+      "b": "FUE",
+      "kind": "access"
+    },
+    {
+      "a": "TET",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "CHB",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "FUE",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "FUE",
+      "b": "HOR",
+      "kind": "access"
+    },
+    {
+      "a": "MON",
+      "b": "LAT",
+      "kind": "access"
+    },
+    {
+      "a": "LAT",
+      "b": "CAR",
+      "kind": "access"
+    },
+    {
+      "a": "CAR",
+      "b": "USE",
+      "kind": "access"
+    },
+    {
+      "a": "USE",
+      "b": "PVA",
+      "kind": "access"
+    },
+    {
+      "a": "USE",
+      "b": "VIL",
+      "kind": "access"
+    },
+    {
+      "a": "PVA",
+      "b": "MOR",
+      "kind": "access"
+    },
+    {
+      "a": "PVA",
+      "b": "VVA",
+      "kind": "access"
+    },
+    {
+      "a": "PVA",
+      "b": "VIC",
+      "kind": "access"
+    },
+    {
+      "a": "MOR",
+      "b": "CLI",
+      "kind": "access"
+    },
+    {
+      "a": "MOR",
+      "b": "VIC",
+      "kind": "access"
+    },
+    {
+      "a": "CLI",
+      "b": "HOR",
+      "kind": "access"
+    },
+    {
+      "a": "CLI",
+      "b": "SBL",
+      "kind": "access"
+    },
+    {
+      "a": "HOR",
+      "b": "SBL",
+      "kind": "access"
+    },
+    {
+      "a": "HOR",
+      "b": "BAR",
+      "kind": "access"
+    },
+    {
+      "a": "VIL",
+      "b": "VVA",
+      "kind": "access"
+    },
+    {
+      "a": "VVA",
+      "b": "VIC",
+      "kind": "access"
+    },
+    {
+      "a": "VIC",
+      "b": "SBL",
+      "kind": "access"
+    },
+    {
+      "a": "SBL",
+      "b": "BAR",
+      "kind": "access"
+    }
+  ],
+  "groups": [],
+  "origins": [
+    "CEN"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "integration",
+    "planOpacity": 0.9,
+    "planVisible": true
+  }
+}
