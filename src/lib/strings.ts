@@ -202,6 +202,9 @@ export const en = {
   startBlank: 'Start blank',
   sampleStats: (s: number, l: number, f: number) =>
     `${s} spaces · ${l} links${f > 1 ? ` · ${f} floors` : ''}`,
+  largeGraph: (n: number) =>
+    `Large graph (${n} spaces): the drawing can get crowded and hard to read, but every measure is still computed exactly. The table and exports give the full numbers.`,
+  largeSample: 'Over 50 spaces: the drawing gets crowded; the measures stay exact.',
   searchSamples: 'Search samples',
   levelLabel: 'Level',
   noSamplesMatch: 'No sample matches.',

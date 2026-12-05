@@ -36,6 +36,8 @@
   let tab = $state<'plan' | 'jgraph' | 'table' | 'info'>('plan');
   let showRefs = $state(false);
   let showSamples = $state(false);
+  /** Above this many spaces the J-graph drawing gets crowded (the measures don't change). */
+  const LARGE = 50;
   let topH = $state(0);
   let ready = $state(false);
   let planSvg = $state<SVGSVGElement>();
@@ -575,6 +577,7 @@
         <div class="notes">
           <span class:warn={!a.origins.length} class:ext={a.origins.length > 1}>{originNote}</span>
           {#if comps > 1}<span class="warn">{t.disconnected(comps)}</span>{/if}
+          {#if p.nodes.length > LARGE}<span class="large" data-large>{t.largeGraph(p.nodes.length)}</span>{/if}
           {#if store.pickOrigins}<span class="pick">{t.pickOriginsHint}</span>{/if}
           <Legend />
         </div>
@@ -849,6 +852,11 @@
   .notes .ext {
     color: #111;
     border-left: 2px solid var(--accent);
+    padding-left: 6px;
+  }
+  .notes .large {
+    color: #8a5a00;
+    border-left: 2px solid #d9a441;
     padding-left: 6px;
   }
   .notes .pick {

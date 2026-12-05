@@ -109,3 +109,12 @@ test('sample library: in-tool panel, start from the graph or blank, attribution 
   await expect(pg.locator('.plan-pane .attr')).toHaveCount(0);
   expect(errs).toEqual([]);
 });
+
+test('large graphs say the drawing may be crowded, small ones do not', async ({ page }) => {
+  await page.goto(BASE + '#/app/sample/madrid-barrios');
+  await expect(page.locator('[data-large]')).toContainText('131 spaces');
+  await page.goto(BASE + '#/app/sample/casa-rio-frio');
+  page.on('dialog', (d) => d.accept());
+  await expect(page.locator('.plan-pane .attr')).toContainText('Salmona');
+  await expect(page.locator('[data-large]')).toHaveCount(0);
+});

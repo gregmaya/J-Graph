@@ -116,6 +116,7 @@
             {#if s.stats.spaces}{t.sampleStats(s.stats.spaces, s.stats.links, s.stats.floors)} · <span class="badge">{t.withGraph}</span>
             {:else}<span class="badge">{t.drawYourself}</span>{/if}
           </p>
+          {#if s.stats.spaces > 50}<p class="large">{t.largeSample}</p>{/if}
           <p class="attr">{s.attribution}</p>
           <div class="btns">
             {#if s.stats.spaces}
@@ -289,6 +290,9 @@
   }
   .badge {
     color: var(--accent);
+  }
+  .large {
+    color: #8a5a00;
   }
   .attr {
     color: #777;
