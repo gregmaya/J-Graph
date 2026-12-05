@@ -139,6 +139,45 @@ export const en = {
 
   close: 'Close',
 
+  // home page
+  home: 'Home',
+  homeLead:
+    'Draw a building’s access graph over its plan, then read its justified graph (J-graph) and the basic Space Syntax measures straight away.',
+  homePrivacy: 'Free, and it runs entirely in your browser: plans never leave your computer.',
+  startExample: 'Open the example',
+  startExampleNote: 'Casa en Río Frío, Rogelio Salmona (2000), with two scenarios',
+  startNew: 'Start a new project',
+  startNewNote: 'Load a plan image and place spaces',
+  openFile: 'Open a project file…',
+  continueSaved: (name: string) => `Continue “${name}”`,
+  continueNote: (n: number) => `Saved in this browser · ${n} spaces`,
+  whatTitle: 'What it does',
+  what: [
+    'Place a node in each space of a plan, and link the spaces you can walk between.',
+    'Pick one or several origins: the J-graph redraws as you go.',
+    'Depth, mean depth, RA, RRA, integration and A–D space types, each explained where it appears and defined on the Methods page.',
+    'Groups, scenarios and side-by-side comparison of design options.',
+    'An experimental layer of visual links, for topological intervisibility.',
+    'Export figures (SVG, PNG) and data (CSV), or carry on in Python with the companion notebook.',
+  ],
+  contextTitle: 'Context',
+  context: [
+    'J-Graph grows out of teaching. Greg Maya first used justified graphs in on-site workshops during a 2019 residency on the work of Rogelio Salmona, with students rebuilding the access graph of Casa en Río Frío (Cota, Colombia) by hand.',
+    'Notebooks followed in 2022 and 2024. This tool turns them into something a student can open in a lecture and an architect can use on their own plans, with every number traceable to its formula and to an independent Python calculation.',
+    'The experimental visual-links layer follows Greg’s hand-drawn study of topological intervisibility at Tate Modern.',
+  ],
+  creditsTitle: 'Credits',
+  credits: [
+    ['Concept, method and design', 'Greg Maya'],
+    ['Example', 'Casa en Río Frío, Rogelio Salmona (2000). Plans from Greg Maya’s 2019 workshop material.'],
+    ['Licence', 'MIT. Source code, Python companion and notebook on GitHub.'],
+  ] as [string, string][],
+  portfolio: 'Greg Maya’s portfolio',
+  sourceCode: 'Source on GitHub',
+  notebook: 'Walkthrough notebook (Colab)',
+  readMethods: 'Read the Methods',
+  referencesTitle: 'References',
+
   // scenarios
   scenario: 'Scenario',
   scenarios: 'Scenarios',

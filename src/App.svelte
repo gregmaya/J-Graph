@@ -18,8 +18,11 @@
   import ReferencesPanel from './components/ReferencesPanel.svelte';
   import ScenarioBar from './components/ScenarioBar.svelte';
   import CompareView from './components/CompareView.svelte';
+  import HomePage from './components/HomePage.svelte';
 
-  let route = $state(location.hash.startsWith('#/methods') ? 'methods' : 'app');
+  type Route = 'home' | 'app' | 'methods';
+  const routeOf = (h: string): Route => (h.startsWith('#/methods') ? 'methods' : h.startsWith('#/app') ? 'app' : 'home');
+  let route = $state<Route>(routeOf(location.hash));
   let tab = $state<'plan' | 'jgraph' | 'table' | 'info'>('plan');
   let showRefs = $state(false);
   let ready = $state(false);
@@ -45,13 +48,19 @@
     const h = location.hash;
     if (h.startsWith('#/example/') || h.startsWith('#example=')) {
       loadExample();
-      history.replaceState(null, '', '#/');
+      history.replaceState(null, '', '#/app');
       route = 'app';
       return;
     }
-    route = h.startsWith('#/methods') ? 'methods' : 'app';
-    if (route === 'methods') window.scrollTo(0, 0);
+    route = routeOf(h);
+    if (route !== 'app') window.scrollTo(0, 0);
   }
+
+  const go = (r: '#/app' | '#/') => {
+    location.hash = r;
+  };
+  const saved = $derived(p.nodes.length ? { name: p.name, spaces: p.nodes.length } : null);
+  let openFromHome = false;
 
   onMount(() => {
     const mq = window.matchMedia('(max-width: 760px)');
@@ -100,6 +109,8 @@
     if (!f) return;
     try {
       store.load(parseProject(await readFile(f, 'text')));
+      if (openFromHome) go('#/app');
+      openFromHome = false;
     } catch (err) {
       alert(t.openError + (err instanceof ProjectError ? ` (${err.message})` : ''));
     }
@@ -245,12 +256,35 @@
 
 <svelte:window onkeydown={onKey} />
 
+<input bind:this={projectInput} type="file" accept=".json,application/json" hidden onchange={openProject} />
+<input bind:this={imageInput} type="file" accept="image/png,image/jpeg,image/webp" hidden onchange={loadPlan} />
+
 {#if route === 'methods'}
   <MethodsPage />
+{:else if route === 'home'}
+  {#if ready}
+    <HomePage
+      {saved}
+      onexample={() => {
+        loadExample();
+        go('#/app');
+      }}
+      onnew={() => {
+        if (p.nodes.length && !confirm(t.confirmNew)) return;
+        store.load(emptyProject());
+        go('#/app');
+      }}
+      onopen={() => {
+        openFromHome = true;
+        projectInput.click();
+      }}
+      oncontinue={() => go('#/app')}
+    />
+  {/if}
 {:else}
   <div class="app" data-tab={tab} class:bottom-closed={!store.bottomOpen}>
     <header class="top">
-      <h1><a href="#/">{t.appTitle}</a></h1>
+      <h1><a href="#/" title={t.home}>{t.appTitle}</a></h1>
       <input class="pname" value={p.name} aria-label={t.projectName} disabled={store.readonly} onchange={(e) => { const v = (e.target as HTMLInputElement).value.trim() || 'Untitled'; store.edit((pp) => { pp.name = v; }); }} />
       <nav>
         <details bind:this={fileMenu} class="menu">
@@ -277,11 +311,10 @@
             <button onclick={exportJsonNoPlan}>{t.exportJson}</button>
           </div>
         </details>
+        <a href="#/">{t.home}</a>
         <a href="#/methods">{t.methods}</a>
         <button class="link" onclick={() => (showRefs = !showRefs)}>{t.references}</button>
       </nav>
-      <input bind:this={projectInput} type="file" accept=".json,application/json" hidden onchange={openProject} />
-      <input bind:this={imageInput} type="file" accept="image/png,image/jpeg,image/webp" hidden onchange={loadPlan} />
     </header>
 
     {#if !store.readonly && store.view === 'edit'}

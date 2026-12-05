@@ -7,7 +7,7 @@
 </script>
 
 <article class="methods">
-  <p><a href="#/">← {t.back}</a></p>
+  <p><a href="#/app">← {t.back}</a> · <a href="#/">{t.home}</a></p>
   <h1>Methods</h1>
   <p>
     Every number in the tool is defined here, and every one is reproduced by the companion Python module

@@ -2,7 +2,7 @@
 
 A small, free, browser-based tool for drawing a building's access graph over its plan and reading the basic Space Syntax measures from it: justified graphs (J-graphs), depth, mean depth, RA, RRA, integration and A–D space types, with an experimental layer of visual links.
 
-**Open the tool:** https://gregmaya.github.io/J-Graph/ · [Casa Río Frío example](https://gregmaya.github.io/J-Graph/#/example/casa-rio-frio) · [Methods](https://gregmaya.github.io/J-Graph/#/methods)
+**Open the tool:** https://gregmaya.github.io/J-Graph/ (home page) · [straight to the tool](https://gregmaya.github.io/J-Graph/#/app) · [Casa Río Frío example](https://gregmaya.github.io/J-Graph/#/example/casa-rio-frio) · [Methods](https://gregmaya.github.io/J-Graph/#/methods)
 
 Everything runs in your browser. Plan images are never uploaded.
 
