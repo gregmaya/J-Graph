@@ -23,7 +23,8 @@
         "title": { "type": "string" },
         "kind": { "enum": ["spatial", "relational"], "description": "Relational samples have no background." },
         "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Tag colour for the gallery." },
-        "description": { "type": "string" }
+        "description": { "type": "string" },
+        "featured": { "$ref": "#/$defs/id", "description": "The sample the home page shows for this category." }
       }
     },
     "image": {

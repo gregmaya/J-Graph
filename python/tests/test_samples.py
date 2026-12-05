@@ -200,3 +200,18 @@ def test_metro_short_labels_are_unique():
     assert len(set(labels.values())) == len(names)
     assert all(2 <= len(l) <= 4 and l.isalnum() and l.isupper() for l in labels.values())
     assert labels["0"] == "SOL" and labels["7"] == "OPE"
+
+
+def test_every_category_features_a_sample_and_relational_samples_have_no_background():
+    index = json.loads((common.SAMPLES / "index.json").read_text("utf-8"))
+    ids = {s["id"] for s in index["samples"]}
+    assert all(c.get("featured") in ids for c in index["categories"])
+    rel = [s for s in index["samples"] if s["category"] == "relational"]
+    assert {s["id"] for s in rel} == {"florentine-families", "karate-club", "les-miserables"}
+    for s in rel:
+        assert s["images"] == []
+        p = json.loads((common.SAMPLES / s["project"]).read_text("utf-8"))
+        assert all(f["imageId"] is None for f in p["floors"])
+        assert all(n.get("name") for n in p["nodes"])
+    flor = json.loads((common.SAMPLES / "relational" / "florentine-families.jgraph.json").read_text("utf-8"))
+    assert [sc["origins"] for sc in flor["scenarios"]] == [["MED"], ["STR"]]

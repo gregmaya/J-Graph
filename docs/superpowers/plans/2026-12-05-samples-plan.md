@@ -122,6 +122,15 @@ Greg (5 Dec): allow Wikidata; no Denmark bridges. Built by `python/samples/metro
 
 The original plan:
 
+### Relational networks (built 5 Dec)
+
+Greg (5 Dec): try non-spatial networks before tagging a stable version, and show one example per category on the home page. Built by `python/samples/relational.py` from NetworkX's datasets:
+- **Florentine families** (Padgett and Ansell 1993): 15 families, marriages; beginner. Two scenarios: from the Medici and from the Strozzi.
+- **Zachary's karate club** (1977): 34 members; the two factions as groups; scenarios from the instructor and from the officer.
+- **Les Misérables** (Knuth 1993): 77 characters, co-appearance; root Valjean.
+
+No background: positions are a seeded spring layout, the floor is called "Diagram" and has no image, and the panel offers only "Start from the graph" (a blank start would leave nothing to draw over). Every category now names a `featured` sample, and the home page shows one card per category.
+
 ### PR 4: Metro systems (Madrid, London, Paris, Mexico City; open question 3)
 
 - **Data:** Wikidata (CC0) for stations, lines (P81) and adjacency (P197); OSM only where coordinates are missing, which makes the sample ODbL.

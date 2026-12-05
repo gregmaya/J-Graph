@@ -122,7 +122,10 @@
             {#if s.stats.spaces}
               <button class="primary" disabled={!!busy} onclick={() => open(s, 'graph')}>{busy === s.id + 'graph' ? '…' : t.startFromGraph}</button>
             {/if}
-            <button class:primary={!s.stats.spaces} disabled={!!busy} onclick={() => open(s, 'blank')}>{busy === s.id + 'blank' ? '…' : t.startBlank}</button>
+            {#if s.images.length}
+              <!-- a relational sample has no plan to draw over, so no blank start -->
+              <button class:primary={!s.stats.spaces} disabled={!!busy} onclick={() => open(s, 'blank')}>{busy === s.id + 'blank' ? '…' : t.startBlank}</button>
+            {/if}
           </div>
         </div>
       </div>

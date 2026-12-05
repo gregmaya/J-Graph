@@ -6,6 +6,7 @@
       "title": "Canon buildings",
       "kind": "spatial",
       "color": "#a5486e",
+      "featured": "casa-rio-frio",
       "description": "Well-known buildings, redrawn as diagrams, with a graph to start from."
     },
     {
@@ -13,6 +14,7 @@
       "title": "Everyday dwellings",
       "kind": "spatial",
       "color": "#2f6aa3",
+      "featured": "resplan-06390",
       "description": "Ordinary flats, with the rooms and doors read from the plan."
     },
     {
@@ -20,13 +22,24 @@
       "title": "Transport networks",
       "kind": "spatial",
       "color": "#3c8a4e",
+      "featured": "metro-madrid-stations",
       "description": "Metro networks: stations as spaces (depth = stops), or lines as spaces (depth = changes)."
     },
     {
       "id": "territories",
       "title": "Territories",
       "kind": "spatial",
-      "color": "#8a6d3b"
+      "color": "#8a6d3b",
+      "featured": "spain-communities",
+      "description": "Regions as spaces, shared land borders as links; sea crossings as visual links."
+    },
+    {
+      "id": "relational",
+      "title": "Relational networks",
+      "kind": "relational",
+      "color": "#6b5aa5",
+      "featured": "florentine-families",
+      "description": "Graphs with no plan behind them (families, friends, characters), laid out automatically."
     }
   ],
   "samples": [
@@ -2368,6 +2381,91 @@
         "links": 324,
         "floors": 1
       }
+    },
+    {
+      "id": "florentine-families",
+      "title": "Florentine families: marriages (1430s)",
+      "description": "15 leading families of Renaissance Florence, linked by marriage. Two scenarios read the same graph from the Medici and from the Strozzi, their richer rivals: compare them to see why Padgett and Ansell argued the Medici's position in the network, not their wealth, made them. No plan: positions are an automatic layout.",
+      "source": {
+        "name": "NetworkX example datasets",
+        "url": "https://networkx.org/documentation/stable/reference/generators.html#module-networkx.generators.social"
+      },
+      "licence": "LicenseRef-published-research-data",
+      "attribution": "Data: Padgett and Ansell (1993), via NetworkX. Laid out for J-Graph.",
+      "images": [],
+      "thumbnail": "relational/florentine-families.thumb.png",
+      "level": "beginner",
+      "tags": [
+        "relational",
+        "social",
+        "history"
+      ],
+      "rootHint": null,
+      "category": "relational",
+      "project": "relational/florentine-families.jgraph.json",
+      "stats": {
+        "spaces": 15,
+        "links": 20,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "karate-club",
+      "title": "Zachary's karate club: friendships",
+      "description": "34 members of a university karate club (1970s), linked where they met outside the club. A dispute split the club in two; the groups show which side each member joined. Two scenarios read the graph from the instructor (1) and from the club officer (34). No plan: positions are an automatic layout.",
+      "source": {
+        "name": "NetworkX example datasets",
+        "url": "https://networkx.org/documentation/stable/reference/generators.html#module-networkx.generators.social"
+      },
+      "licence": "LicenseRef-published-research-data",
+      "attribution": "Data: Zachary (1977), via NetworkX. Laid out for J-Graph.",
+      "images": [],
+      "thumbnail": "relational/karate-club.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "relational",
+        "social"
+      ],
+      "rootHint": null,
+      "category": "relational",
+      "project": "relational/karate-club.jgraph.json",
+      "stats": {
+        "spaces": 34,
+        "links": 78,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "les-miserables",
+      "title": "Les Misérables: characters who meet",
+      "description": "77 characters of Victor Hugo's novel, linked when they appear in the same chapter. Root: Jean Valjean. Labels are short codes; hover a space, or see the table, for the name. No plan: positions are an automatic layout.",
+      "source": {
+        "name": "Knuth, The Stanford GraphBase, via NetworkX",
+        "url": "https://www-cs-faculty.stanford.edu/~knuth/sgb.html"
+      },
+      "licence": "LicenseRef-stanford-graphbase",
+      "attribution": "Data: Knuth (1993), The Stanford GraphBase, via NetworkX. Laid out for J-Graph.",
+      "images": [],
+      "thumbnail": "relational/les-miserables.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "relational",
+        "literature"
+      ],
+      "rootHint": null,
+      "category": "relational",
+      "project": "relational/les-miserables.jgraph.json",
+      "stats": {
+        "spaces": 77,
+        "links": 254,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
     }
   ]
 }

@@ -1,0 +1,1992 @@
+{
+  "format": 1,
+  "name": "Les Misérables: characters who meet",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Diagram",
+      "imageId": null,
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ANZ",
+      "label": "ANZ",
+      "name": "Anzelma",
+      "x": 527.8,
+      "y": 534.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BAB",
+      "label": "BAB",
+      "name": "Babet",
+      "x": 502.6,
+      "y": 428.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BAH",
+      "label": "BAH",
+      "name": "Bahorel",
+      "x": 600.0,
+      "y": 351.5,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BAM",
+      "label": "BAM",
+      "name": "Bamatabois",
+      "x": 313.3,
+      "y": 391.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BAR",
+      "label": "BAR",
+      "name": "BaronessT",
+      "x": 601.2,
+      "y": 533.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BLA",
+      "label": "BLA",
+      "name": "Blacheville",
+      "x": 306.6,
+      "y": 593.4,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BOS",
+      "label": "BOS",
+      "name": "Bossuet",
+      "x": 553.2,
+      "y": 349.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BOU",
+      "label": "BOU",
+      "name": "Boulatruelle",
+      "x": 614.0,
+      "y": 603.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BRE",
+      "label": "BRE",
+      "name": "Brevet",
+      "x": 264.0,
+      "y": 349.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BRU",
+      "label": "BRU",
+      "name": "Brujon",
+      "x": 559.8,
+      "y": 461.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CHA",
+      "label": "CHA",
+      "name": "Champmathieu",
+      "x": 314.0,
+      "y": 341.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CHE",
+      "label": "CHE",
+      "name": "Chenildieu",
+      "x": 282.2,
+      "y": 331.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CHI",
+      "label": "CHI",
+      "name": "Child1",
+      "x": 736.3,
+      "y": 360.3,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CHL",
+      "label": "CHL",
+      "name": "Child2",
+      "x": 728.0,
+      "y": 325.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CHM",
+      "label": "CHM",
+      "name": "Champtercier",
+      "x": 150.4,
+      "y": 82.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CLA",
+      "label": "CLA",
+      "name": "Claquesous",
+      "x": 494.9,
+      "y": 452.5,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "COC",
+      "label": "COC",
+      "name": "Cochepaille",
+      "x": 268.7,
+      "y": 374.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "COM",
+      "label": "COM",
+      "name": "Combeferre",
+      "x": 566.9,
+      "y": 364.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CON",
+      "label": "CON",
+      "name": "CountessDeLo",
+      "x": 193.5,
+      "y": 65.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "COR",
+      "label": "COR",
+      "name": "Courfeyrac",
+      "x": 558.5,
+      "y": 370.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "COS",
+      "label": "COS",
+      "name": "Cosette",
+      "x": 429.4,
+      "y": 421.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "COU",
+      "label": "COU",
+      "name": "Count",
+      "x": 152.9,
+      "y": 170.5,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CRA",
+      "label": "CRA",
+      "name": "Cravatte",
+      "x": 112.9,
+      "y": 104.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "DAH",
+      "label": "DAH",
+      "name": "Dahlia",
+      "x": 298.2,
+      "y": 572.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "ENJ",
+      "label": "ENJ",
+      "name": "Enjolras",
+      "x": 531.1,
+      "y": 363.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "EPO",
+      "label": "EPO",
+      "name": "Eponine",
+      "x": 532.1,
+      "y": 462.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "FAM",
+      "label": "FAM",
+      "name": "Fameuil",
+      "x": 288.8,
+      "y": 598.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "FAN",
+      "label": "FAN",
+      "name": "Fantine",
+      "x": 336.3,
+      "y": 492.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "FAU",
+      "label": "FAU",
+      "name": "Fauchelevent",
+      "x": 395.2,
+      "y": 287.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "FAV",
+      "label": "FAV",
+      "name": "Favourite",
+      "x": 284.2,
+      "y": 559.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "FEU",
+      "label": "FEU",
+      "name": "Feuilly",
+      "x": 570.3,
+      "y": 331.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "GAV",
+      "label": "GAV",
+      "name": "Gavroche",
+      "x": 592.1,
+      "y": 372.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "GEB",
+      "label": "GEB",
+      "name": "Geborand",
+      "x": 60.0,
+      "y": 224.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "GER",
+      "label": "GER",
+      "name": "Gervais",
+      "x": 369.7,
+      "y": 183.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "GIL",
+      "label": "GIL",
+      "name": "Gillenormand",
+      "x": 472.3,
+      "y": 472.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "GRA",
+      "label": "GRA",
+      "name": "Grantaire",
+      "x": 607.0,
+      "y": 314.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "GRI",
+      "label": "GRI",
+      "name": "Gribier",
+      "x": 391.5,
+      "y": 135.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "GUE",
+      "label": "GUE",
+      "name": "Gueulemer",
+      "x": 515.3,
+      "y": 444.3,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "ISA",
+      "label": "ISA",
+      "name": "Isabeau",
+      "x": 313.4,
+      "y": 198.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "JAV",
+      "label": "JAV",
+      "name": "Javert",
+      "x": 428.9,
+      "y": 405.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "JOL",
+      "label": "JOL",
+      "name": "Joly",
+      "x": 582.6,
+      "y": 345.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "JON",
+      "label": "JON",
+      "name": "Jondrette",
+      "x": 940.0,
+      "y": 259.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "JUD",
+      "label": "JUD",
+      "name": "Judge",
+      "x": 300.9,
+      "y": 361.3,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "LAB",
+      "label": "LAB",
+      "name": "Labarre",
+      "x": 183.6,
+      "y": 384.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "LIS",
+      "label": "LIS",
+      "name": "Listolier",
+      "x": 272.5,
+      "y": 587.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "LTG",
+      "label": "LTG",
+      "name": "LtGillenormand",
+      "x": 465.8,
+      "y": 546.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MAB",
+      "label": "MAB",
+      "name": "Mabeuf",
+      "x": 635.4,
+      "y": 394.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MAG",
+      "label": "MAG",
+      "name": "Magnon",
+      "x": 453.8,
+      "y": 615.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MAI",
+      "label": "MAI",
+      "name": "Marius",
+      "x": 487.3,
+      "y": 411.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MAR",
+      "label": "MAR",
+      "name": "Marguerite",
+      "x": 250.9,
+      "y": 474.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MLE",
+      "label": "MLE",
+      "name": "MlleGillenormand",
+      "x": 479.5,
+      "y": 505.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MLL",
+      "label": "MLL",
+      "name": "MlleBaptistine",
+      "x": 300.2,
+      "y": 273.5,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MLV",
+      "label": "MLV",
+      "name": "MlleVaubois",
+      "x": 572.1,
+      "y": 694.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MMD",
+      "label": "MMD",
+      "name": "MmeDeR",
+      "x": 476.0,
+      "y": 194.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MME",
+      "label": "MME",
+      "name": "MmeBurgon",
+      "x": 775.4,
+      "y": 310.3,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MMH",
+      "label": "MMH",
+      "name": "MmeHucheloup",
+      "x": 644.4,
+      "y": 305.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MMM",
+      "label": "MMM",
+      "name": "MmeMagloire",
+      "x": 282.2,
+      "y": 281.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MMP",
+      "label": "MMP",
+      "name": "MmePontmercy",
+      "x": 526.4,
+      "y": 680.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MMT",
+      "label": "MMT",
+      "name": "MmeThenardier",
+      "x": 435.2,
+      "y": 458.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MOH",
+      "label": "MOH",
+      "name": "MotherPlutarch",
+      "x": 752.5,
+      "y": 422.4,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MON",
+      "label": "MON",
+      "name": "Montparnasse",
+      "x": 529.0,
+      "y": 417.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MOT",
+      "label": "MOT",
+      "name": "MotherInnocent",
+      "x": 389.9,
+      "y": 230.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MYR",
+      "label": "MYR",
+      "name": "Myriel",
+      "x": 244.6,
+      "y": 245.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "NAP",
+      "label": "NAP",
+      "name": "Napoleon",
+      "x": 66.8,
+      "y": 178.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "OLD",
+      "label": "OLD",
+      "name": "OldMan",
+      "x": 85.5,
+      "y": 138.3,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "PER",
+      "label": "PER",
+      "name": "Perpetue",
+      "x": 197.8,
+      "y": 513.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "PON",
+      "label": "PON",
+      "name": "Pontmercy",
+      "x": 533.1,
+      "y": 584.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "PRO",
+      "label": "PRO",
+      "name": "Prouvaire",
+      "x": 580.9,
+      "y": 307.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "SCA",
+      "label": "SCA",
+      "name": "Scaufflaire",
+      "x": 432.2,
+      "y": 182.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "SIM",
+      "label": "SIM",
+      "name": "Simplice",
+      "x": 300.5,
+      "y": 452.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "THE",
+      "label": "THE",
+      "name": "Thenardier",
+      "x": 468.6,
+      "y": 445.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "THO",
+      "label": "THO",
+      "name": "Tholomyes",
+      "x": 327.4,
+      "y": 550.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "TOU",
+      "label": "TOU",
+      "name": "Toussaint",
+      "x": 377.5,
+      "y": 470.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "VAL",
+      "label": "VAL",
+      "name": "Valjean",
+      "x": 395.6,
+      "y": 379.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "WOA",
+      "label": "WOA",
+      "name": "Woman2",
+      "x": 409.7,
+      "y": 327.9,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "WOM",
+      "label": "WOM",
+      "name": "Woman1",
+      "x": 336.0,
+      "y": 421.7,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "ZEP",
+      "label": "ZEP",
+      "name": "Zephine",
+      "x": 267.8,
+      "y": 565.1,
+      "group": null,
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "ANZ",
+      "b": "EPO",
+      "kind": "access"
+    },
+    {
+      "a": "ANZ",
+      "b": "MMT",
+      "kind": "access"
+    },
+    {
+      "a": "ANZ",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "BRU",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "CLA",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "EPO",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "GUE",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "JAV",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "MMT",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "BAB",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "BOS",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "COM",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "COR",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "ENJ",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "FEU",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "GRA",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "JOL",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "MAB",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "MMH",
+      "kind": "access"
+    },
+    {
+      "a": "BAH",
+      "b": "PRO",
+      "kind": "access"
+    },
+    {
+      "a": "BAM",
+      "b": "BRE",
+      "kind": "access"
+    },
+    {
+      "a": "BAM",
+      "b": "CHA",
+      "kind": "access"
+    },
+    {
+      "a": "BAM",
+      "b": "CHE",
+      "kind": "access"
+    },
+    {
+      "a": "BAM",
+      "b": "COC",
+      "kind": "access"
+    },
+    {
+      "a": "BAM",
+      "b": "FAN",
+      "kind": "access"
+    },
+    {
+      "a": "BAM",
+      "b": "JAV",
+      "kind": "access"
+    },
+    {
+      "a": "BAM",
+      "b": "JUD",
+      "kind": "access"
+    },
+    {
+      "a": "BAM",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "BAR",
+      "b": "GIL",
+      "kind": "access"
+    },
+    {
+      "a": "BAR",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "BLA",
+      "b": "DAH",
+      "kind": "access"
+    },
+    {
+      "a": "BLA",
+      "b": "FAM",
+      "kind": "access"
+    },
+    {
+      "a": "BLA",
+      "b": "FAN",
+      "kind": "access"
+    },
+    {
+      "a": "BLA",
+      "b": "FAV",
+      "kind": "access"
+    },
+    {
+      "a": "BLA",
+      "b": "LIS",
+      "kind": "access"
+    },
+    {
+      "a": "BLA",
+      "b": "THO",
+      "kind": "access"
+    },
+    {
+      "a": "BLA",
+      "b": "ZEP",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "COM",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "COR",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "ENJ",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "FEU",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "GRA",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "JOL",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "MAB",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "MMH",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "PRO",
+      "kind": "access"
+    },
+    {
+      "a": "BOS",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "BOU",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "BRE",
+      "b": "CHA",
+      "kind": "access"
+    },
+    {
+      "a": "BRE",
+      "b": "CHE",
+      "kind": "access"
+    },
+    {
+      "a": "BRE",
+      "b": "COC",
+      "kind": "access"
+    },
+    {
+      "a": "BRE",
+      "b": "JUD",
+      "kind": "access"
+    },
+    {
+      "a": "BRE",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "BRU",
+      "b": "CLA",
+      "kind": "access"
+    },
+    {
+      "a": "BRU",
+      "b": "EPO",
+      "kind": "access"
+    },
+    {
+      "a": "BRU",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "BRU",
+      "b": "GUE",
+      "kind": "access"
+    },
+    {
+      "a": "BRU",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "BRU",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "CHE",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "COC",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "JUD",
+      "kind": "access"
+    },
+    {
+      "a": "CHA",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "CHE",
+      "b": "COC",
+      "kind": "access"
+    },
+    {
+      "a": "CHE",
+      "b": "JUD",
+      "kind": "access"
+    },
+    {
+      "a": "CHE",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "CHI",
+      "b": "CHL",
+      "kind": "access"
+    },
+    {
+      "a": "CHI",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "CHL",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "CHM",
+      "b": "MYR",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "ENJ",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "EPO",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "GUE",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "JAV",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "MMT",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "CLA",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "COC",
+      "b": "JUD",
+      "kind": "access"
+    },
+    {
+      "a": "COC",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "COM",
+      "b": "COR",
+      "kind": "access"
+    },
+    {
+      "a": "COM",
+      "b": "ENJ",
+      "kind": "access"
+    },
+    {
+      "a": "COM",
+      "b": "FEU",
+      "kind": "access"
+    },
+    {
+      "a": "COM",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "COM",
+      "b": "GRA",
+      "kind": "access"
+    },
+    {
+      "a": "COM",
+      "b": "JOL",
+      "kind": "access"
+    },
+    {
+      "a": "COM",
+      "b": "MAB",
+      "kind": "access"
+    },
+    {
+      "a": "COM",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "COM",
+      "b": "PRO",
+      "kind": "access"
+    },
+    {
+      "a": "CON",
+      "b": "MYR",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "ENJ",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "EPO",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "FEU",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "GRA",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "JOL",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "MAB",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "MMH",
+      "kind": "access"
+    },
+    {
+      "a": "COR",
+      "b": "PRO",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "GIL",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "JAV",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "LTG",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "MLE",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "MMT",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "THO",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "TOU",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "COS",
+      "b": "WOA",
+      "kind": "access"
+    },
+    {
+      "a": "COU",
+      "b": "MYR",
+      "kind": "access"
+    },
+    {
+      "a": "CRA",
+      "b": "MYR",
+      "kind": "access"
+    },
+    {
+      "a": "DAH",
+      "b": "FAM",
+      "kind": "access"
+    },
+    {
+      "a": "DAH",
+      "b": "FAN",
+      "kind": "access"
+    },
+    {
+      "a": "DAH",
+      "b": "FAV",
+      "kind": "access"
+    },
+    {
+      "a": "DAH",
+      "b": "LIS",
+      "kind": "access"
+    },
+    {
+      "a": "DAH",
+      "b": "THO",
+      "kind": "access"
+    },
+    {
+      "a": "DAH",
+      "b": "ZEP",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "FEU",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "GRA",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "JAV",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "JOL",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "MAB",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "MMH",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "PRO",
+      "kind": "access"
+    },
+    {
+      "a": "ENJ",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "EPO",
+      "b": "GUE",
+      "kind": "access"
+    },
+    {
+      "a": "EPO",
+      "b": "MAB",
+      "kind": "access"
+    },
+    {
+      "a": "EPO",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "EPO",
+      "b": "MMT",
+      "kind": "access"
+    },
+    {
+      "a": "EPO",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "EPO",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "FAM",
+      "b": "FAN",
+      "kind": "access"
+    },
+    {
+      "a": "FAM",
+      "b": "FAV",
+      "kind": "access"
+    },
+    {
+      "a": "FAM",
+      "b": "LIS",
+      "kind": "access"
+    },
+    {
+      "a": "FAM",
+      "b": "THO",
+      "kind": "access"
+    },
+    {
+      "a": "FAM",
+      "b": "ZEP",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "FAV",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "JAV",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "LIS",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "MAR",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "MMT",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "PER",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "SIM",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "THO",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "FAN",
+      "b": "ZEP",
+      "kind": "access"
+    },
+    {
+      "a": "FAU",
+      "b": "GRI",
+      "kind": "access"
+    },
+    {
+      "a": "FAU",
+      "b": "JAV",
+      "kind": "access"
+    },
+    {
+      "a": "FAU",
+      "b": "MOT",
+      "kind": "access"
+    },
+    {
+      "a": "FAU",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "FAV",
+      "b": "LIS",
+      "kind": "access"
+    },
+    {
+      "a": "FAV",
+      "b": "THO",
+      "kind": "access"
+    },
+    {
+      "a": "FAV",
+      "b": "ZEP",
+      "kind": "access"
+    },
+    {
+      "a": "FEU",
+      "b": "GAV",
+      "kind": "access"
+    },
+    {
+      "a": "FEU",
+      "b": "GRA",
+      "kind": "access"
+    },
+    {
+      "a": "FEU",
+      "b": "JOL",
+      "kind": "access"
+    },
+    {
+      "a": "FEU",
+      "b": "MAB",
+      "kind": "access"
+    },
+    {
+      "a": "FEU",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "FEU",
+      "b": "PRO",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "GRA",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "GUE",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "JAV",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "JOL",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "MAB",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "MME",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "MMH",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "PRO",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "GAV",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "GEB",
+      "b": "MYR",
+      "kind": "access"
+    },
+    {
+      "a": "GER",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "GIL",
+      "b": "LTG",
+      "kind": "access"
+    },
+    {
+      "a": "GIL",
+      "b": "MAG",
+      "kind": "access"
+    },
+    {
+      "a": "GIL",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "GIL",
+      "b": "MLE",
+      "kind": "access"
+    },
+    {
+      "a": "GIL",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "GRA",
+      "b": "JOL",
+      "kind": "access"
+    },
+    {
+      "a": "GRA",
+      "b": "MMH",
+      "kind": "access"
+    },
+    {
+      "a": "GRA",
+      "b": "PRO",
+      "kind": "access"
+    },
+    {
+      "a": "GUE",
+      "b": "JAV",
+      "kind": "access"
+    },
+    {
+      "a": "GUE",
+      "b": "MMT",
+      "kind": "access"
+    },
+    {
+      "a": "GUE",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "GUE",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "GUE",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "ISA",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "JAV",
+      "b": "MMT",
+      "kind": "access"
+    },
+    {
+      "a": "JAV",
+      "b": "MON",
+      "kind": "access"
+    },
+    {
+      "a": "JAV",
+      "b": "SIM",
+      "kind": "access"
+    },
+    {
+      "a": "JAV",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "JAV",
+      "b": "TOU",
+      "kind": "access"
+    },
+    {
+      "a": "JAV",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "JAV",
+      "b": "WOA",
+      "kind": "access"
+    },
+    {
+      "a": "JAV",
+      "b": "WOM",
+      "kind": "access"
+    },
+    {
+      "a": "JOL",
+      "b": "MAB",
+      "kind": "access"
+    },
+    {
+      "a": "JOL",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "JOL",
+      "b": "MMH",
+      "kind": "access"
+    },
+    {
+      "a": "JOL",
+      "b": "PRO",
+      "kind": "access"
+    },
+    {
+      "a": "JON",
+      "b": "MME",
+      "kind": "access"
+    },
+    {
+      "a": "JUD",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "LAB",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "LIS",
+      "b": "THO",
+      "kind": "access"
+    },
+    {
+      "a": "LIS",
+      "b": "ZEP",
+      "kind": "access"
+    },
+    {
+      "a": "LTG",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "LTG",
+      "b": "MLE",
+      "kind": "access"
+    },
+    {
+      "a": "MAB",
+      "b": "MAI",
+      "kind": "access"
+    },
+    {
+      "a": "MAB",
+      "b": "MOH",
+      "kind": "access"
+    },
+    {
+      "a": "MAG",
+      "b": "MMT",
+      "kind": "access"
+    },
+    {
+      "a": "MAI",
+      "b": "MLE",
+      "kind": "access"
+    },
+    {
+      "a": "MAI",
+      "b": "PON",
+      "kind": "access"
+    },
+    {
+      "a": "MAI",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "MAI",
+      "b": "THO",
+      "kind": "access"
+    },
+    {
+      "a": "MAI",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "MAR",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "MLE",
+      "b": "MLV",
+      "kind": "access"
+    },
+    {
+      "a": "MLE",
+      "b": "MMP",
+      "kind": "access"
+    },
+    {
+      "a": "MLE",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "MLL",
+      "b": "MMM",
+      "kind": "access"
+    },
+    {
+      "a": "MLL",
+      "b": "MYR",
+      "kind": "access"
+    },
+    {
+      "a": "MLL",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "MMD",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "MMM",
+      "b": "MYR",
+      "kind": "access"
+    },
+    {
+      "a": "MMM",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "MMP",
+      "b": "PON",
+      "kind": "access"
+    },
+    {
+      "a": "MMT",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "MMT",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "MON",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "MON",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "MOT",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "MYR",
+      "b": "NAP",
+      "kind": "access"
+    },
+    {
+      "a": "MYR",
+      "b": "OLD",
+      "kind": "access"
+    },
+    {
+      "a": "MYR",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "PER",
+      "b": "SIM",
+      "kind": "access"
+    },
+    {
+      "a": "PON",
+      "b": "THE",
+      "kind": "access"
+    },
+    {
+      "a": "SCA",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "SIM",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "THE",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "THO",
+      "b": "ZEP",
+      "kind": "access"
+    },
+    {
+      "a": "TOU",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "VAL",
+      "b": "WOA",
+      "kind": "access"
+    },
+    {
+      "a": "VAL",
+      "b": "WOM",
+      "kind": "access"
+    }
+  ],
+  "groups": [],
+  "origins": [
+    "VAL"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "integration",
+    "planOpacity": 0.9,
+    "planVisible": true
+  }
+}

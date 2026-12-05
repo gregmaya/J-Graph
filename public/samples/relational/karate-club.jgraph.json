@@ -1,0 +1,2153 @@
+{
+  "format": 1,
+  "name": "Zachary's karate club: friendships",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Diagram",
+      "imageId": null,
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1",
+      "label": "1",
+      "name": "the instructor (Mr Hi)",
+      "x": 444.1,
+      "y": 249.1,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "10",
+      "label": "10",
+      "name": "member 10",
+      "x": 731.8,
+      "y": 520.3,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "11",
+      "label": "11",
+      "name": "member 11",
+      "x": 267.9,
+      "y": 192.9,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "12",
+      "label": "12",
+      "name": "member 12",
+      "x": 410.9,
+      "y": 91.9,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "13",
+      "label": "13",
+      "name": "member 13",
+      "x": 577.6,
+      "y": 119.0,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "14",
+      "label": "14",
+      "name": "member 14",
+      "x": 510.1,
+      "y": 351.7,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "15",
+      "label": "15",
+      "name": "member 15",
+      "x": 607.7,
+      "y": 670.6,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "16",
+      "label": "16",
+      "name": "member 16",
+      "x": 554.1,
+      "y": 627.5,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "17",
+      "label": "17",
+      "name": "member 17",
+      "x": 220.5,
+      "y": 60.0,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "18",
+      "label": "18",
+      "name": "member 18",
+      "x": 491.0,
+      "y": 113.1,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "19",
+      "label": "19",
+      "name": "member 19",
+      "x": 469.3,
+      "y": 669.7,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "name": "member 2",
+      "x": 491.9,
+      "y": 296.1,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "20",
+      "label": "20",
+      "name": "member 20",
+      "x": 412.2,
+      "y": 372.5,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "21",
+      "label": "21",
+      "name": "member 21",
+      "x": 548.4,
+      "y": 700.0,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "22",
+      "label": "22",
+      "name": "member 22",
+      "x": 430.8,
+      "y": 172.6,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "23",
+      "label": "23",
+      "name": "member 23",
+      "x": 482.2,
+      "y": 604.3,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "24",
+      "label": "24",
+      "name": "member 24",
+      "x": 666.2,
+      "y": 545.1,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "25",
+      "label": "25",
+      "name": "member 25",
+      "x": 779.5,
+      "y": 432.0,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "26",
+      "label": "26",
+      "name": "member 26",
+      "x": 719.6,
+      "y": 470.2,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "27",
+      "label": "27",
+      "name": "member 27",
+      "x": 701.7,
+      "y": 680.5,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "28",
+      "label": "28",
+      "name": "member 28",
+      "x": 672.5,
+      "y": 467.6,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "29",
+      "label": "29",
+      "name": "member 29",
+      "x": 664.3,
+      "y": 386.1,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "name": "member 3",
+      "x": 555.8,
+      "y": 352.8,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "30",
+      "label": "30",
+      "name": "member 30",
+      "x": 661.3,
+      "y": 624.2,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "31",
+      "label": "31",
+      "name": "member 31",
+      "x": 498.7,
+      "y": 475.9,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "32",
+      "label": "32",
+      "name": "member 32",
+      "x": 624.8,
+      "y": 437.9,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "33",
+      "label": "33",
+      "name": "member 33",
+      "x": 575.1,
+      "y": 556.4,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "34",
+      "label": "34",
+      "name": "the club officer",
+      "x": 582.7,
+      "y": 526.4,
+      "group": "off",
+      "floor": "f1"
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "name": "member 4",
+      "x": 533.4,
+      "y": 233.5,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "name": "member 5",
+      "x": 306.7,
+      "y": 228.8,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "name": "member 6",
+      "x": 310.1,
+      "y": 120.8,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "7",
+      "label": "7",
+      "name": "member 7",
+      "x": 297.0,
+      "y": 150.4,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "8",
+      "label": "8",
+      "name": "member 8",
+      "x": 558.2,
+      "y": 262.6,
+      "group": "hi",
+      "floor": "f1"
+    },
+    {
+      "id": "9",
+      "label": "9",
+      "name": "member 9",
+      "x": 526.3,
+      "y": 430.7,
+      "group": "hi",
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "1",
+      "b": "11",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "12",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "13",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "14",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "18",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "2",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "20",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "22",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "32",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "1",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "10",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "5",
+      "kind": "access"
+    },
+    {
+      "a": "11",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "13",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "14",
+      "b": "2",
+      "kind": "access"
+    },
+    {
+      "a": "14",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "14",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "14",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "15",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "15",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "16",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "16",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "17",
+      "b": "6",
+      "kind": "access"
+    },
+    {
+      "a": "17",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "18",
+      "b": "2",
+      "kind": "access"
+    },
+    {
+      "a": "19",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "19",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "20",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "22",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "31",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "2",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "20",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "21",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "21",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "23",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "23",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "24",
+      "b": "26",
+      "kind": "access"
+    },
+    {
+      "a": "24",
+      "b": "28",
+      "kind": "access"
+    },
+    {
+      "a": "24",
+      "b": "30",
+      "kind": "access"
+    },
+    {
+      "a": "24",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "24",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "25",
+      "b": "26",
+      "kind": "access"
+    },
+    {
+      "a": "25",
+      "b": "28",
+      "kind": "access"
+    },
+    {
+      "a": "25",
+      "b": "32",
+      "kind": "access"
+    },
+    {
+      "a": "26",
+      "b": "32",
+      "kind": "access"
+    },
+    {
+      "a": "27",
+      "b": "30",
+      "kind": "access"
+    },
+    {
+      "a": "27",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "28",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "28",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "29",
+      "b": "3",
+      "kind": "access"
+    },
+    {
+      "a": "29",
+      "b": "32",
+      "kind": "access"
+    },
+    {
+      "a": "29",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "4",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "3",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "30",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "30",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "31",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "31",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "31",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "32",
+      "b": "33",
+      "kind": "access"
+    },
+    {
+      "a": "32",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "33",
+      "b": "34",
+      "kind": "access"
+    },
+    {
+      "a": "33",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "34",
+      "b": "9",
+      "kind": "access"
+    },
+    {
+      "a": "4",
+      "b": "8",
+      "kind": "access"
+    },
+    {
+      "a": "5",
+      "b": "7",
+      "kind": "access"
+    },
+    {
+      "a": "6",
+      "b": "7",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "hi",
+      "name": "Mr Hi's faction",
+      "color": "#3b6ea5"
+    },
+    {
+      "id": "off",
+      "name": "Officer's faction",
+      "color": "#c0504d"
+    }
+  ],
+  "origins": [
+    "1"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.9,
+    "planVisible": true
+  },
+  "scenarios": [
+    {
+      "id": "hi",
+      "name": "from the instructor",
+      "nodes": [
+        {
+          "id": "1",
+          "label": "1",
+          "name": "the instructor (Mr Hi)",
+          "x": 444.1,
+          "y": 249.1,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "name": "member 10",
+          "x": 731.8,
+          "y": 520.3,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "11",
+          "label": "11",
+          "name": "member 11",
+          "x": 267.9,
+          "y": 192.9,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "12",
+          "label": "12",
+          "name": "member 12",
+          "x": 410.9,
+          "y": 91.9,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "13",
+          "label": "13",
+          "name": "member 13",
+          "x": 577.6,
+          "y": 119.0,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "14",
+          "label": "14",
+          "name": "member 14",
+          "x": 510.1,
+          "y": 351.7,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "name": "member 15",
+          "x": 607.7,
+          "y": 670.6,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "16",
+          "label": "16",
+          "name": "member 16",
+          "x": 554.1,
+          "y": 627.5,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "17",
+          "label": "17",
+          "name": "member 17",
+          "x": 220.5,
+          "y": 60.0,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "18",
+          "label": "18",
+          "name": "member 18",
+          "x": 491.0,
+          "y": 113.1,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "19",
+          "label": "19",
+          "name": "member 19",
+          "x": 469.3,
+          "y": 669.7,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "2",
+          "label": "2",
+          "name": "member 2",
+          "x": 491.9,
+          "y": 296.1,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "name": "member 20",
+          "x": 412.2,
+          "y": 372.5,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "21",
+          "label": "21",
+          "name": "member 21",
+          "x": 548.4,
+          "y": 700.0,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "22",
+          "label": "22",
+          "name": "member 22",
+          "x": 430.8,
+          "y": 172.6,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "23",
+          "label": "23",
+          "name": "member 23",
+          "x": 482.2,
+          "y": 604.3,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "24",
+          "label": "24",
+          "name": "member 24",
+          "x": 666.2,
+          "y": 545.1,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "25",
+          "label": "25",
+          "name": "member 25",
+          "x": 779.5,
+          "y": 432.0,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "26",
+          "label": "26",
+          "name": "member 26",
+          "x": 719.6,
+          "y": 470.2,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "27",
+          "label": "27",
+          "name": "member 27",
+          "x": 701.7,
+          "y": 680.5,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "28",
+          "label": "28",
+          "name": "member 28",
+          "x": 672.5,
+          "y": 467.6,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "29",
+          "label": "29",
+          "name": "member 29",
+          "x": 664.3,
+          "y": 386.1,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "3",
+          "label": "3",
+          "name": "member 3",
+          "x": 555.8,
+          "y": 352.8,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "name": "member 30",
+          "x": 661.3,
+          "y": 624.2,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "31",
+          "label": "31",
+          "name": "member 31",
+          "x": 498.7,
+          "y": 475.9,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "32",
+          "label": "32",
+          "name": "member 32",
+          "x": 624.8,
+          "y": 437.9,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "33",
+          "label": "33",
+          "name": "member 33",
+          "x": 575.1,
+          "y": 556.4,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "34",
+          "label": "34",
+          "name": "the club officer",
+          "x": 582.7,
+          "y": 526.4,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "4",
+          "label": "4",
+          "name": "member 4",
+          "x": 533.4,
+          "y": 233.5,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "5",
+          "label": "5",
+          "name": "member 5",
+          "x": 306.7,
+          "y": 228.8,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "6",
+          "label": "6",
+          "name": "member 6",
+          "x": 310.1,
+          "y": 120.8,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "7",
+          "label": "7",
+          "name": "member 7",
+          "x": 297.0,
+          "y": 150.4,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "8",
+          "label": "8",
+          "name": "member 8",
+          "x": 558.2,
+          "y": 262.6,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "9",
+          "label": "9",
+          "name": "member 9",
+          "x": 526.3,
+          "y": 430.7,
+          "group": "hi",
+          "floor": "f1"
+        }
+      ],
+      "links": [
+        {
+          "a": "1",
+          "b": "11",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "12",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "13",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "14",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "18",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "2",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "20",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "22",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "32",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "5",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "6",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "7",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "8",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "10",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "10",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "11",
+          "b": "5",
+          "kind": "access"
+        },
+        {
+          "a": "11",
+          "b": "6",
+          "kind": "access"
+        },
+        {
+          "a": "13",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "14",
+          "b": "2",
+          "kind": "access"
+        },
+        {
+          "a": "14",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "14",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "14",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "15",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "15",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "16",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "16",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "17",
+          "b": "6",
+          "kind": "access"
+        },
+        {
+          "a": "17",
+          "b": "7",
+          "kind": "access"
+        },
+        {
+          "a": "18",
+          "b": "2",
+          "kind": "access"
+        },
+        {
+          "a": "19",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "19",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "20",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "22",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "31",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "8",
+          "kind": "access"
+        },
+        {
+          "a": "20",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "21",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "21",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "23",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "23",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "26",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "28",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "30",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "25",
+          "b": "26",
+          "kind": "access"
+        },
+        {
+          "a": "25",
+          "b": "28",
+          "kind": "access"
+        },
+        {
+          "a": "25",
+          "b": "32",
+          "kind": "access"
+        },
+        {
+          "a": "26",
+          "b": "32",
+          "kind": "access"
+        },
+        {
+          "a": "27",
+          "b": "30",
+          "kind": "access"
+        },
+        {
+          "a": "27",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "28",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "28",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "29",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "29",
+          "b": "32",
+          "kind": "access"
+        },
+        {
+          "a": "29",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "3",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "3",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "3",
+          "b": "8",
+          "kind": "access"
+        },
+        {
+          "a": "3",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "30",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "30",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "31",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "31",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "31",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "32",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "32",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "33",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "33",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "34",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "4",
+          "b": "8",
+          "kind": "access"
+        },
+        {
+          "a": "5",
+          "b": "7",
+          "kind": "access"
+        },
+        {
+          "a": "6",
+          "b": "7",
+          "kind": "access"
+        }
+      ],
+      "origins": [
+        "1"
+      ]
+    },
+    {
+      "id": "officer",
+      "name": "from the officer",
+      "nodes": [
+        {
+          "id": "1",
+          "label": "1",
+          "name": "the instructor (Mr Hi)",
+          "x": 444.1,
+          "y": 249.1,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "10",
+          "label": "10",
+          "name": "member 10",
+          "x": 731.8,
+          "y": 520.3,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "11",
+          "label": "11",
+          "name": "member 11",
+          "x": 267.9,
+          "y": 192.9,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "12",
+          "label": "12",
+          "name": "member 12",
+          "x": 410.9,
+          "y": 91.9,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "13",
+          "label": "13",
+          "name": "member 13",
+          "x": 577.6,
+          "y": 119.0,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "14",
+          "label": "14",
+          "name": "member 14",
+          "x": 510.1,
+          "y": 351.7,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "name": "member 15",
+          "x": 607.7,
+          "y": 670.6,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "16",
+          "label": "16",
+          "name": "member 16",
+          "x": 554.1,
+          "y": 627.5,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "17",
+          "label": "17",
+          "name": "member 17",
+          "x": 220.5,
+          "y": 60.0,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "18",
+          "label": "18",
+          "name": "member 18",
+          "x": 491.0,
+          "y": 113.1,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "19",
+          "label": "19",
+          "name": "member 19",
+          "x": 469.3,
+          "y": 669.7,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "2",
+          "label": "2",
+          "name": "member 2",
+          "x": 491.9,
+          "y": 296.1,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "20",
+          "label": "20",
+          "name": "member 20",
+          "x": 412.2,
+          "y": 372.5,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "21",
+          "label": "21",
+          "name": "member 21",
+          "x": 548.4,
+          "y": 700.0,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "22",
+          "label": "22",
+          "name": "member 22",
+          "x": 430.8,
+          "y": 172.6,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "23",
+          "label": "23",
+          "name": "member 23",
+          "x": 482.2,
+          "y": 604.3,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "24",
+          "label": "24",
+          "name": "member 24",
+          "x": 666.2,
+          "y": 545.1,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "25",
+          "label": "25",
+          "name": "member 25",
+          "x": 779.5,
+          "y": 432.0,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "26",
+          "label": "26",
+          "name": "member 26",
+          "x": 719.6,
+          "y": 470.2,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "27",
+          "label": "27",
+          "name": "member 27",
+          "x": 701.7,
+          "y": 680.5,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "28",
+          "label": "28",
+          "name": "member 28",
+          "x": 672.5,
+          "y": 467.6,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "29",
+          "label": "29",
+          "name": "member 29",
+          "x": 664.3,
+          "y": 386.1,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "3",
+          "label": "3",
+          "name": "member 3",
+          "x": 555.8,
+          "y": 352.8,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "30",
+          "label": "30",
+          "name": "member 30",
+          "x": 661.3,
+          "y": 624.2,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "31",
+          "label": "31",
+          "name": "member 31",
+          "x": 498.7,
+          "y": 475.9,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "32",
+          "label": "32",
+          "name": "member 32",
+          "x": 624.8,
+          "y": 437.9,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "33",
+          "label": "33",
+          "name": "member 33",
+          "x": 575.1,
+          "y": 556.4,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "34",
+          "label": "34",
+          "name": "the club officer",
+          "x": 582.7,
+          "y": 526.4,
+          "group": "off",
+          "floor": "f1"
+        },
+        {
+          "id": "4",
+          "label": "4",
+          "name": "member 4",
+          "x": 533.4,
+          "y": 233.5,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "5",
+          "label": "5",
+          "name": "member 5",
+          "x": 306.7,
+          "y": 228.8,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "6",
+          "label": "6",
+          "name": "member 6",
+          "x": 310.1,
+          "y": 120.8,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "7",
+          "label": "7",
+          "name": "member 7",
+          "x": 297.0,
+          "y": 150.4,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "8",
+          "label": "8",
+          "name": "member 8",
+          "x": 558.2,
+          "y": 262.6,
+          "group": "hi",
+          "floor": "f1"
+        },
+        {
+          "id": "9",
+          "label": "9",
+          "name": "member 9",
+          "x": 526.3,
+          "y": 430.7,
+          "group": "hi",
+          "floor": "f1"
+        }
+      ],
+      "links": [
+        {
+          "a": "1",
+          "b": "11",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "12",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "13",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "14",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "18",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "2",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "20",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "22",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "32",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "5",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "6",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "7",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "8",
+          "kind": "access"
+        },
+        {
+          "a": "1",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "10",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "10",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "11",
+          "b": "5",
+          "kind": "access"
+        },
+        {
+          "a": "11",
+          "b": "6",
+          "kind": "access"
+        },
+        {
+          "a": "13",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "14",
+          "b": "2",
+          "kind": "access"
+        },
+        {
+          "a": "14",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "14",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "14",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "15",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "15",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "16",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "16",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "17",
+          "b": "6",
+          "kind": "access"
+        },
+        {
+          "a": "17",
+          "b": "7",
+          "kind": "access"
+        },
+        {
+          "a": "18",
+          "b": "2",
+          "kind": "access"
+        },
+        {
+          "a": "19",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "19",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "20",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "22",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "31",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "2",
+          "b": "8",
+          "kind": "access"
+        },
+        {
+          "a": "20",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "21",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "21",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "23",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "23",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "26",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "28",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "30",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "24",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "25",
+          "b": "26",
+          "kind": "access"
+        },
+        {
+          "a": "25",
+          "b": "28",
+          "kind": "access"
+        },
+        {
+          "a": "25",
+          "b": "32",
+          "kind": "access"
+        },
+        {
+          "a": "26",
+          "b": "32",
+          "kind": "access"
+        },
+        {
+          "a": "27",
+          "b": "30",
+          "kind": "access"
+        },
+        {
+          "a": "27",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "28",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "28",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "29",
+          "b": "3",
+          "kind": "access"
+        },
+        {
+          "a": "29",
+          "b": "32",
+          "kind": "access"
+        },
+        {
+          "a": "29",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "3",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "3",
+          "b": "4",
+          "kind": "access"
+        },
+        {
+          "a": "3",
+          "b": "8",
+          "kind": "access"
+        },
+        {
+          "a": "3",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "30",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "30",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "31",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "31",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "31",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "32",
+          "b": "33",
+          "kind": "access"
+        },
+        {
+          "a": "32",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "33",
+          "b": "34",
+          "kind": "access"
+        },
+        {
+          "a": "33",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "34",
+          "b": "9",
+          "kind": "access"
+        },
+        {
+          "a": "4",
+          "b": "8",
+          "kind": "access"
+        },
+        {
+          "a": "5",
+          "b": "7",
+          "kind": "access"
+        },
+        {
+          "a": "6",
+          "b": "7",
+          "kind": "access"
+        }
+      ],
+      "origins": [
+        "34"
+      ]
+    }
+  ],
+  "activeScenario": "hi"
+}

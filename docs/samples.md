@@ -46,7 +46,7 @@ Schema: [`samples.schema.json`](samples.schema.json).
 | Key | Meaning |
 |---|---|
 | `id` | Unique, lowercase, `a-z0-9-`. |
-| `category` | One of `categories[].id`. The sample panel shows only categories that have samples, so a new adapter needs no app change. Each category may set a `color` (`#rrggbb`), used to tag its chip and list rows. |
+| `category` | One of `categories[].id`. The sample panel shows only categories that have samples, so a new adapter needs no app change. Each category may set a `color` (`#rrggbb`), used to tag its chip and list rows, and a `featured` sample id, shown on the home page. A category's `kind` is `spatial` (a plan or map behind the graph) or `relational` (no background: `images` is empty, floors have `imageId: null`, positions are an automatic layout, and the panel offers no blank start). |
 | `source`, `licence`, `attribution` | Where it came from, the SPDX-style licence id, and the line shown to people. **Required for every sample.** |
 | `project` | A `.jgraph.json` project (see [file-format.md](file-format.md)) with no embedded images: its `images` list is empty, and its floors refer to this sample's `images` by `imageId`. A project with no spaces makes a background-only sample. |
 | `images` | The background files, each with its pixel size. Several floors may use one image with different crops. |

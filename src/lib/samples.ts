@@ -37,6 +37,8 @@ export interface SampleCategory {
   description?: string;
   /** Tag colour (#rrggbb). */
   color?: string;
+  /** The sample the home page shows for this category. */
+  featured?: string;
 }
 
 export interface SampleManifest {

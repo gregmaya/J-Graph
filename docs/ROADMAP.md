@@ -33,7 +33,7 @@ Roughly in priority order.
 
 ## Sample library
 
-In progress; plan in [`docs/superpowers/plans/2026-12-05-samples-plan.md`](superpowers/plans/2026-12-05-samples-plan.md). Done: the format, attribution, an in-tool sample panel (search, category and level filters, preview) with three picks on the home page, Casa Río Frío, 50 ResPlan flats, territories (Spain, Europe, Colombia, Denmark, Madrid) and metro networks (Glasgow, Mexico City, Madrid, London, Paris). Next: more canon buildings, and relational samples with no background.
+In progress; plan in [`docs/superpowers/plans/2026-12-05-samples-plan.md`](superpowers/plans/2026-12-05-samples-plan.md). Done: the format, attribution, an in-tool sample panel (search, category and level filters, preview) with one featured sample per category on the home page, Casa Río Frío, 50 ResPlan flats, territories (Spain, Europe, Colombia, Denmark, Madrid), metro networks (Glasgow, Mexico City, Madrid, London, Paris) and relational networks with no plan (Florentine families, Zachary's karate club, Les Misérables). Next: more canon buildings.
 
 ## Pipeline (from the brief, still open)
 

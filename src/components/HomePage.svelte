@@ -25,15 +25,14 @@
     onsample: (id: string) => void;
   } = $props();
 
-  // three picks across scales: a flat, a house, a country
-  const PICKS = ['resplan-06390', 'casa-rio-frio', 'spain-communities'];
-  let picks = $state<{ s: SampleRecord; color: string }[]>([]);
+  // one featured sample per category, in the library's order
+  let picks = $state<{ s: SampleRecord; color: string; cat: string }[]>([]);
   onMount(async () => {
     try {
       const m = await fetchManifest();
-      picks = PICKS.flatMap((id) => {
-        const s = m.samples.find((x) => x.id === id);
-        return s ? [{ s, color: m.categories.find((c) => c.id === s.category)?.color ?? '#777' }] : [];
+      picks = m.categories.flatMap((c) => {
+        const s = m.samples.find((x) => x.id === c.featured);
+        return s ? [{ s, color: c.color ?? '#777', cat: c.title }] : [];
       });
     } catch {
       picks = [];
@@ -113,8 +112,9 @@
         <button class="link" onclick={onsamples}>{t.browseAll}</button>
       </div>
       <div class="ex-row">
-        {#each picks as { s, color } (s.id)}
+        {#each picks as { s, color, cat } (s.id)}
           <button class="ex" style:--c={color} data-pick={s.id} onclick={() => onsample(s.id)}>
+            <span class="ex-cat">{cat}</span>
             <img src={samplesBase() + s.thumbnail} alt="" />
             <span class="ex-title">{s.title}</span>
             <span class="ex-meta">{t.sampleStats(s.stats.spaces, s.stats.links, s.stats.floors)}</span>
@@ -223,7 +223,7 @@
   }
   .ex-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 14px;
     margin-top: 12px;
   }
@@ -241,6 +241,10 @@
     aspect-ratio: 4 / 3;
     object-fit: contain;
     background: #fafafa;
+  }
+  .ex-cat {
+    font: 11px var(--mono);
+    color: var(--c);
   }
   .ex-title {
     font-size: 13.5px;

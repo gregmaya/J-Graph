@@ -15,13 +15,21 @@ ALLOWED_LICENCES = {"CC-BY-4.0", "CC0-1.0", "ODbL-1.0", "PDDL-1.0", "MIT"}
 
 CATEGORIES = {
     # colours: distinct from the tool's orange accent and readable as text on white
-    "canon": {"id": "canon", "title": "Canon buildings", "kind": "spatial", "color": "#a5486e",
+    # featured: the sample the home page shows for the category
+    "canon": {"id": "canon", "title": "Canon buildings", "kind": "spatial", "color": "#a5486e", "featured": "casa-rio-frio",
               "description": "Well-known buildings, redrawn as diagrams, with a graph to start from."},
     "dwellings": {"id": "dwellings", "title": "Everyday dwellings", "kind": "spatial", "color": "#2f6aa3",
+                  "featured": "resplan-06390",
                   "description": "Ordinary flats, with the rooms and doors read from the plan."},
     "transport": {"id": "transport", "title": "Transport networks", "kind": "spatial", "color": "#3c8a4e",
+                  "featured": "metro-madrid-stations",
                   "description": "Metro networks: stations as spaces (depth = stops), or lines as spaces (depth = changes)."},
-    "territories": {"id": "territories", "title": "Territories", "kind": "spatial", "color": "#8a6d3b"},
+    "territories": {"id": "territories", "title": "Territories", "kind": "spatial", "color": "#8a6d3b",
+                    "featured": "spain-communities",
+                    "description": "Regions as spaces, shared land borders as links; sea crossings as visual links."},
+    "relational": {"id": "relational", "title": "Relational networks", "kind": "relational", "color": "#6b5aa5",
+                   "featured": "florentine-families",
+                   "description": "Graphs with no plan behind them (families, friends, characters), laid out automatically."},
 }
 
 
@@ -76,7 +84,8 @@ def build_index() -> Path:
     for part in sorted(SAMPLES.glob("*/manifest*.part.json")):
         d = json.loads(part.read_text(encoding="utf-8"))
         if d["category"]["id"] not in {c["id"] for c in cats}:
-            cats.append(d["category"])
+            # the category's details come from CATEGORIES when it is listed there (one place to edit)
+            cats.append(CATEGORIES.get(d["category"]["id"], d["category"]))
         samples.extend(d["samples"])
     order = list(CATEGORIES)
     cats.sort(key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
@@ -95,7 +104,11 @@ def make_thumbnail(image: Path, project: dict, out: Path, width: int = 320) -> N
     """A small PNG: the background, with the graph drawn lightly over it (needs Pillow)."""
     from PIL import Image, ImageDraw
 
-    im = Image.open(image).convert("RGB")
+    if image is None:  # a relational sample: no background, just the graph
+        im = Image.new("RGB", (int(max(n["x"] for n in project["nodes"]) + 40),
+                               int(max(n["y"] for n in project["nodes"]) + 40)), "white")
+    else:
+        im = Image.open(image).convert("RGB")
     W, H = im.size
     # include spaces lying off the image (e.g. the exterior)
     xs = [n["x"] for n in project["nodes"]] + [0, W]
@@ -133,6 +146,10 @@ def check_library(samples_dir: Optional[Path] = None) -> list[str]:
     jsonschema.validate(index, json.loads(MANIFEST_SCHEMA.read_text(encoding="utf-8")))
     project_schema = json.loads(PROJECT_SCHEMA.read_text(encoding="utf-8"))
     cat_ids = {c["id"] for c in index["categories"]}
+    sample_ids = {s["id"] for s in index["samples"]}
+    for c in index["categories"]:
+        if c.get("featured") and c["featured"] not in sample_ids:
+            problems.append(f"category {c['id']}: featured sample {c['featured']} is not in the library")
     seen = set()
     for s in index["samples"]:
         sid = s["id"]

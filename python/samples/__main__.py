@@ -4,7 +4,8 @@ import sys
 from . import common
 
 ADAPTERS = {"canon": "samples.canon", "dwellings": "samples.resplan", "territories": "samples.territories", "madrid": "samples.madrid",
-            "denmark": "samples.denmark", "metros": "samples.metros"}
+            "denmark": "samples.denmark", "metros": "samples.metros",
+            "relational": "samples.relational"}
 
 
 def main(argv: list[str]) -> int:

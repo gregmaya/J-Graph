@@ -1,0 +1,759 @@
+{
+  "format": 1,
+  "name": "Florentine families: marriages",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Diagram",
+      "imageId": null,
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ACC",
+      "label": "ACC",
+      "name": "Acciaiuoli",
+      "x": 626.3,
+      "y": 265.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "ALB",
+      "label": "ALB",
+      "name": "Albizzi",
+      "x": 389.6,
+      "y": 450.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BAR",
+      "label": "BAR",
+      "name": "Barbadori",
+      "x": 695.9,
+      "y": 451.3,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "BIS",
+      "label": "BIS",
+      "name": "Bischeri",
+      "x": 565.1,
+      "y": 686.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "CAS",
+      "label": "CAS",
+      "name": "Castellani",
+      "x": 744.8,
+      "y": 589.8,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "GIN",
+      "label": "GIN",
+      "name": "Ginori",
+      "x": 255.2,
+      "y": 415.5,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "GUA",
+      "label": "GUA",
+      "name": "Guadagni",
+      "x": 426.6,
+      "y": 601.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "LAM",
+      "label": "LAM",
+      "name": "Lamberteschi",
+      "x": 324.4,
+      "y": 697.4,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "MED",
+      "label": "MED",
+      "name": "Medici",
+      "x": 548.2,
+      "y": 373.1,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "PAZ",
+      "label": "PAZ",
+      "name": "Pazzi",
+      "x": 503.0,
+      "y": 60.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "PER",
+      "label": "PER",
+      "name": "Peruzzi",
+      "x": 693.5,
+      "y": 700.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "RID",
+      "label": "RID",
+      "name": "Ridolfi",
+      "x": 589.8,
+      "y": 499.6,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "SAL",
+      "label": "SAL",
+      "name": "Salviati",
+      "x": 518.6,
+      "y": 193.5,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "STR",
+      "label": "STR",
+      "name": "Strozzi",
+      "x": 654.3,
+      "y": 625.0,
+      "group": null,
+      "floor": "f1"
+    },
+    {
+      "id": "TOR",
+      "label": "TOR",
+      "name": "Tornabuoni",
+      "x": 495.1,
+      "y": 490.0,
+      "group": null,
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "ACC",
+      "b": "MED",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "GIN",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "GUA",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "MED",
+      "kind": "access"
+    },
+    {
+      "a": "BAR",
+      "b": "CAS",
+      "kind": "access"
+    },
+    {
+      "a": "BAR",
+      "b": "MED",
+      "kind": "access"
+    },
+    {
+      "a": "BIS",
+      "b": "GUA",
+      "kind": "access"
+    },
+    {
+      "a": "BIS",
+      "b": "PER",
+      "kind": "access"
+    },
+    {
+      "a": "BIS",
+      "b": "STR",
+      "kind": "access"
+    },
+    {
+      "a": "CAS",
+      "b": "PER",
+      "kind": "access"
+    },
+    {
+      "a": "CAS",
+      "b": "STR",
+      "kind": "access"
+    },
+    {
+      "a": "GUA",
+      "b": "LAM",
+      "kind": "access"
+    },
+    {
+      "a": "GUA",
+      "b": "TOR",
+      "kind": "access"
+    },
+    {
+      "a": "MED",
+      "b": "RID",
+      "kind": "access"
+    },
+    {
+      "a": "MED",
+      "b": "SAL",
+      "kind": "access"
+    },
+    {
+      "a": "MED",
+      "b": "TOR",
+      "kind": "access"
+    },
+    {
+      "a": "PAZ",
+      "b": "SAL",
+      "kind": "access"
+    },
+    {
+      "a": "PER",
+      "b": "STR",
+      "kind": "access"
+    },
+    {
+      "a": "RID",
+      "b": "STR",
+      "kind": "access"
+    },
+    {
+      "a": "RID",
+      "b": "TOR",
+      "kind": "access"
+    }
+  ],
+  "groups": [],
+  "origins": [
+    "MED"
+  ],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "integration",
+    "planOpacity": 0.9,
+    "planVisible": true
+  },
+  "scenarios": [
+    {
+      "id": "medici",
+      "name": "from the Medici",
+      "nodes": [
+        {
+          "id": "ACC",
+          "label": "ACC",
+          "name": "Acciaiuoli",
+          "x": 626.3,
+          "y": 265.8,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "ALB",
+          "label": "ALB",
+          "name": "Albizzi",
+          "x": 389.6,
+          "y": 450.2,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "BAR",
+          "label": "BAR",
+          "name": "Barbadori",
+          "x": 695.9,
+          "y": 451.3,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "BIS",
+          "label": "BIS",
+          "name": "Bischeri",
+          "x": 565.1,
+          "y": 686.6,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "CAS",
+          "label": "CAS",
+          "name": "Castellani",
+          "x": 744.8,
+          "y": 589.8,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "GIN",
+          "label": "GIN",
+          "name": "Ginori",
+          "x": 255.2,
+          "y": 415.5,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "GUA",
+          "label": "GUA",
+          "name": "Guadagni",
+          "x": 426.6,
+          "y": 601.0,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "LAM",
+          "label": "LAM",
+          "name": "Lamberteschi",
+          "x": 324.4,
+          "y": 697.4,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "MED",
+          "label": "MED",
+          "name": "Medici",
+          "x": 548.2,
+          "y": 373.1,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "PAZ",
+          "label": "PAZ",
+          "name": "Pazzi",
+          "x": 503.0,
+          "y": 60.0,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "PER",
+          "label": "PER",
+          "name": "Peruzzi",
+          "x": 693.5,
+          "y": 700.0,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "RID",
+          "label": "RID",
+          "name": "Ridolfi",
+          "x": 589.8,
+          "y": 499.6,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "SAL",
+          "label": "SAL",
+          "name": "Salviati",
+          "x": 518.6,
+          "y": 193.5,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "STR",
+          "label": "STR",
+          "name": "Strozzi",
+          "x": 654.3,
+          "y": 625.0,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "TOR",
+          "label": "TOR",
+          "name": "Tornabuoni",
+          "x": 495.1,
+          "y": 490.0,
+          "group": null,
+          "floor": "f1"
+        }
+      ],
+      "links": [
+        {
+          "a": "ACC",
+          "b": "MED",
+          "kind": "access"
+        },
+        {
+          "a": "ALB",
+          "b": "GIN",
+          "kind": "access"
+        },
+        {
+          "a": "ALB",
+          "b": "GUA",
+          "kind": "access"
+        },
+        {
+          "a": "ALB",
+          "b": "MED",
+          "kind": "access"
+        },
+        {
+          "a": "BAR",
+          "b": "CAS",
+          "kind": "access"
+        },
+        {
+          "a": "BAR",
+          "b": "MED",
+          "kind": "access"
+        },
+        {
+          "a": "BIS",
+          "b": "GUA",
+          "kind": "access"
+        },
+        {
+          "a": "BIS",
+          "b": "PER",
+          "kind": "access"
+        },
+        {
+          "a": "BIS",
+          "b": "STR",
+          "kind": "access"
+        },
+        {
+          "a": "CAS",
+          "b": "PER",
+          "kind": "access"
+        },
+        {
+          "a": "CAS",
+          "b": "STR",
+          "kind": "access"
+        },
+        {
+          "a": "GUA",
+          "b": "LAM",
+          "kind": "access"
+        },
+        {
+          "a": "GUA",
+          "b": "TOR",
+          "kind": "access"
+        },
+        {
+          "a": "MED",
+          "b": "RID",
+          "kind": "access"
+        },
+        {
+          "a": "MED",
+          "b": "SAL",
+          "kind": "access"
+        },
+        {
+          "a": "MED",
+          "b": "TOR",
+          "kind": "access"
+        },
+        {
+          "a": "PAZ",
+          "b": "SAL",
+          "kind": "access"
+        },
+        {
+          "a": "PER",
+          "b": "STR",
+          "kind": "access"
+        },
+        {
+          "a": "RID",
+          "b": "STR",
+          "kind": "access"
+        },
+        {
+          "a": "RID",
+          "b": "TOR",
+          "kind": "access"
+        }
+      ],
+      "origins": [
+        "MED"
+      ]
+    },
+    {
+      "id": "strozzi",
+      "name": "from the Strozzi",
+      "nodes": [
+        {
+          "id": "ACC",
+          "label": "ACC",
+          "name": "Acciaiuoli",
+          "x": 626.3,
+          "y": 265.8,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "ALB",
+          "label": "ALB",
+          "name": "Albizzi",
+          "x": 389.6,
+          "y": 450.2,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "BAR",
+          "label": "BAR",
+          "name": "Barbadori",
+          "x": 695.9,
+          "y": 451.3,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "BIS",
+          "label": "BIS",
+          "name": "Bischeri",
+          "x": 565.1,
+          "y": 686.6,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "CAS",
+          "label": "CAS",
+          "name": "Castellani",
+          "x": 744.8,
+          "y": 589.8,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "GIN",
+          "label": "GIN",
+          "name": "Ginori",
+          "x": 255.2,
+          "y": 415.5,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "GUA",
+          "label": "GUA",
+          "name": "Guadagni",
+          "x": 426.6,
+          "y": 601.0,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "LAM",
+          "label": "LAM",
+          "name": "Lamberteschi",
+          "x": 324.4,
+          "y": 697.4,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "MED",
+          "label": "MED",
+          "name": "Medici",
+          "x": 548.2,
+          "y": 373.1,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "PAZ",
+          "label": "PAZ",
+          "name": "Pazzi",
+          "x": 503.0,
+          "y": 60.0,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "PER",
+          "label": "PER",
+          "name": "Peruzzi",
+          "x": 693.5,
+          "y": 700.0,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "RID",
+          "label": "RID",
+          "name": "Ridolfi",
+          "x": 589.8,
+          "y": 499.6,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "SAL",
+          "label": "SAL",
+          "name": "Salviati",
+          "x": 518.6,
+          "y": 193.5,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "STR",
+          "label": "STR",
+          "name": "Strozzi",
+          "x": 654.3,
+          "y": 625.0,
+          "group": null,
+          "floor": "f1"
+        },
+        {
+          "id": "TOR",
+          "label": "TOR",
+          "name": "Tornabuoni",
+          "x": 495.1,
+          "y": 490.0,
+          "group": null,
+          "floor": "f1"
+        }
+      ],
+      "links": [
+        {
+          "a": "ACC",
+          "b": "MED",
+          "kind": "access"
+        },
+        {
+          "a": "ALB",
+          "b": "GIN",
+          "kind": "access"
+        },
+        {
+          "a": "ALB",
+          "b": "GUA",
+          "kind": "access"
+        },
+        {
+          "a": "ALB",
+          "b": "MED",
+          "kind": "access"
+        },
+        {
+          "a": "BAR",
+          "b": "CAS",
+          "kind": "access"
+        },
+        {
+          "a": "BAR",
+          "b": "MED",
+          "kind": "access"
+        },
+        {
+          "a": "BIS",
+          "b": "GUA",
+          "kind": "access"
+        },
+        {
+          "a": "BIS",
+          "b": "PER",
+          "kind": "access"
+        },
+        {
+          "a": "BIS",
+          "b": "STR",
+          "kind": "access"
+        },
+        {
+          "a": "CAS",
+          "b": "PER",
+          "kind": "access"
+        },
+        {
+          "a": "CAS",
+          "b": "STR",
+          "kind": "access"
+        },
+        {
+          "a": "GUA",
+          "b": "LAM",
+          "kind": "access"
+        },
+        {
+          "a": "GUA",
+          "b": "TOR",
+          "kind": "access"
+        },
+        {
+          "a": "MED",
+          "b": "RID",
+          "kind": "access"
+        },
+        {
+          "a": "MED",
+          "b": "SAL",
+          "kind": "access"
+        },
+        {
+          "a": "MED",
+          "b": "TOR",
+          "kind": "access"
+        },
+        {
+          "a": "PAZ",
+          "b": "SAL",
+          "kind": "access"
+        },
+        {
+          "a": "PER",
+          "b": "STR",
+          "kind": "access"
+        },
+        {
+          "a": "RID",
+          "b": "STR",
+          "kind": "access"
+        },
+        {
+          "a": "RID",
+          "b": "TOR",
+          "kind": "access"
+        }
+      ],
+      "origins": [
+        "STR"
+      ]
+    }
+  ],
+  "activeScenario": "medici"
+}

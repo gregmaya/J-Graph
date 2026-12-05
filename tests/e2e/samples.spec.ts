@@ -17,13 +17,13 @@ test('sample library: in-tool panel, start from the graph or blank, attribution 
 
   // home: three picks across scales, and a way into the whole library
   await pg.goto(BASE + '#/');
-  await expect(pg.locator('[data-pick]')).toHaveCount(3);
+  await expect(pg.locator('[data-pick]')).toHaveCount(5); // one per category
   ok(await pg.locator('[data-pick] img').first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), 'pick thumbnail loads');
   await pg.getByRole('button', { name: /Browse all samples/ }).click();
   await expect(pg).toHaveURL(/#\/app/);
   await expect(panel).toBeVisible();
-  await expect(panel.locator('.chips [role=tab]')).toHaveText(['All', 'Canon buildings', 'Everyday dwellings', 'Transport networks', 'Territories']);
-  await expect(panel.locator('h3')).toHaveCount(4);
+  await expect(panel.locator('.chips [role=tab]')).toHaveText(['All', 'Canon buildings', 'Everyday dwellings', 'Transport networks', 'Territories', 'Relational networks']);
+  await expect(panel.locator('h3')).toHaveCount(5);
 
   // preview a sample: stats, thumbnail, attribution
   await row('casa-rio-frio').click();
@@ -132,5 +132,21 @@ test('metro samples: stations carry their full names; large graphs label on hove
   ok((await page.locator('svg[aria-label="Plan view"] .lbl').count()) <= 1, 'no labels on the dots (at most the one under the mouse)');
   await page.locator('svg[aria-label="Plan view"] g.nd[data-id="SOL"]').dispatchEvent('pointerenter');
   await expect(page.locator('svg[aria-label="Plan view"] .lbl.side', { hasText: 'SOL · Sol' })).toHaveCount(1);
+  expect(errs).toEqual([]);
+});
+
+test('relational samples: no plan behind them, no blank start, rivals as scenarios', async ({ page }) => {
+  const errs = trackErrors(page);
+  await page.goto(BASE + '#/samples');
+  const panel = page.locator('aside.panel-s');
+  await panel.locator('.cat-chip', { hasText: 'Relational networks' }).click();
+  await expect(panel.locator('[data-sample]')).toHaveCount(3);
+  await panel.locator('[data-sample="florentine-families"]').click();
+  await expect(panel.locator('.preview').getByRole('button', { name: 'Start blank' })).toHaveCount(0);
+  await panel.locator('.preview').getByRole('button', { name: 'Start from the graph' }).click();
+  await expect(page.locator('svg[aria-label="Plan view"] image')).toHaveCount(0);
+  await expect(page.locator('.plan-pane .attr')).toContainText('Padgett');
+  await expect(page.locator('.bar [role=tab]')).toHaveText(['from the Medici', 'from the Strozzi']);
+  await expect(page.locator('.notes')).toContainText('Origin: MED');
   expect(errs).toEqual([]);
 });
