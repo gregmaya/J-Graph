@@ -57,7 +57,6 @@ export const en = {
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
   loadPlan: 'Load plan image…',
-  removePlan: 'Remove plan',
   planOpacity: 'Plan opacity',
   showPlan: 'Show plan',
   planPrivate: 'The image stays on this computer. Nothing is uploaded.',

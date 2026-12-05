@@ -476,7 +476,6 @@
           {#if curImg}
             <label><input type="checkbox" checked={p.settings.planVisible} onchange={(e) => store.edit((pp) => { pp.settings.planVisible = (e.target as HTMLInputElement).checked; })} /> {t.showPlan}</label>
             <label>{t.planOpacity} <input type="range" min="0.05" max="1" step="0.05" value={p.settings.planOpacity} oninput={(e) => (store.project.settings.planOpacity = +(e.target as HTMLInputElement).value)} /></label>
-            <button onclick={() => store.useImage(store.currentFloor(), null)}>{t.removePlan}</button>
           {/if}
         </div>
         <span class="hint" title={modeHint}>{modeHint}</span>

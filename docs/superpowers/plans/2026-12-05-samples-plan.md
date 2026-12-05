@@ -81,11 +81,9 @@ The original plan for this PR:
   - Ids are listed in `python/samples/resplan_ids.txt` for review.
 - **Render:** our own drawing style. Tests use tiny hand-made plan shapes, so CI never needs the pickle.
 
-### PR 3: Swiss Dwellings (open question 3)
+### ~~PR 3: Swiss Dwellings~~ (dropped for now)
 
-- Archilyse Swiss Dwellings v3.0.0 (Zenodo 7788422, CC BY 4.0), downloaded to a git-ignored `data/` folder.
-- **Links from doors:** buffer each door by ~10 cm and intersect with the room areas on the same floor. A door touching two areas makes a link; one touching a single area on the outline is an entrance. Doors touching 0 or 3+ areas are logged, not guessed.
-- **Whole floors**, with stairs and corridors, so several flats share a floor. Later: whole buildings on several floors, using J-Graph's floors.
+Greg (5 Dec): with 50 ResPlan flats, another set of dwellings adds little. Strive for **diversity of categories** instead. Swiss Dwellings stays possible later, e.g. for whole multi-floor buildings.
 
 ### PR 4: Metro systems (Madrid, London, Paris, Mexico City; open question 3)
 
@@ -96,7 +94,11 @@ The original plan for this PR:
   - lines as spaces, interchanges as links (depth = number of changes), placed at the mean position of each line's stations.
 - **Backgrounds:** our own render from Natural Earth (OSM water where needed), Web Mercator fitted to the network. London's station graph is ~270 spaces; if it's too dense, ship the Underground alone and say so.
 
-### PR 5: Territories (Spain first)
+### PR 5: Territories (Spain first; reachable now via Natural Earth on GitHub)
+
+Planned graph: **regions as spaces, shared land borders as links** (Spain's provinces, with Madrid as the root; Europe's countries), which works without OSM. Rail links from OSM can come later as a second variant.
+
+Original note:
 
 Natural Earth cities and outline (public domain). Rail links from OSM where practical (ODbL); otherwise a background-only sample with city nodes.
 
