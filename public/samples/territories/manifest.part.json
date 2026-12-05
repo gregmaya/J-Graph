@@ -89,6 +89,47 @@
       }
     },
     {
+      "id": "colombia-departments",
+      "title": "Colombia: departments by shared border",
+      "description": "32 mainland departments and Bogotá (DC), linked where they share a land border. Labels are the ISO codes (ANT Antioquia, VAC Valle del Cauca, CUN Cundinamarca…). Root: Bogotá.",
+      "source": {
+        "name": "Natural Earth",
+        "url": "https://www.naturalearthdata.com/"
+      },
+      "licence": "LicenseRef-public-domain",
+      "attribution": "Map data: Natural Earth (public domain). Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "territories/colombia-departments.png",
+          "width": 826,
+          "height": 1100
+        }
+      ],
+      "bounds": {
+        "west": -79.3,
+        "south": -4.4,
+        "east": -66.7,
+        "north": 12.6
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "territories/colombia-departments.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "map",
+        "Colombia",
+        "borders"
+      ],
+      "rootHint": null,
+      "category": "territories",
+      "project": "territories/colombia-departments.jgraph.json",
+      "stats": {
+        "spaces": 32,
+        "links": 71,
+        "floors": 1
+      }
+    },
+    {
       "id": "europe-countries",
       "title": "Europe: countries by land border",
       "description": "43 European countries (Natural Earth's list), linked where they share a land border. Labels are ISO codes. Root: Germany; pick any other with Pick origins. The UK and Ireland border each other but not the continent, so they form a separate part of the graph.",

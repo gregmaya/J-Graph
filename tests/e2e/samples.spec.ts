@@ -17,7 +17,7 @@ test('sample library: gallery, start from the graph or blank, attribution everyw
 
   // categories: chips appear once there is more than one
   const chips = pg.locator('.chips:not(.levels) [role=tab]');
-  await expect(pg.locator('.chips:not(.levels) [role=tab]')).toHaveText(['All', 'Canon buildings 1', 'Everyday dwellings 50', 'Territories 3']);
+  await expect(pg.locator('.chips:not(.levels) [role=tab]')).toHaveText(['All', 'Canon buildings 1', 'Everyday dwellings 50', 'Territories 4']);
   await chips.filter({ hasText: 'Everyday dwellings' }).click();
   const flats = pg.locator('[data-sample^="resplan-"]');
   await expect(flats).toHaveCount(50);

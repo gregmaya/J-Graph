@@ -194,6 +194,21 @@ def spain(data: Path):
     return provinces, names, comm, context
 
 
+def colombia(data: Path):
+    """Colombia's departments and Bogotá (Natural Earth gives Bogotá Cundinamarca's code; it is DC)."""
+    depts, names, context = {}, {}, []
+    for p, g in _features(data, "ne_10m_admin_1_states_provinces.geojson"):
+        if p.get("iso_a2") != "CO" or not p.get("name"):
+            continue
+        code = "DC" if p["name"] == "Bogota" else (p.get("iso_3166_2") or "").split("-")[-1]
+        depts[code] = g
+        names[code] = p["name"]
+    for p, g in _features(data, "ne_50m_admin_0_countries.geojson"):
+        if p.get("ISO_A2_EH") in {"VE", "BR", "PE", "EC", "PA"}:
+            context.append(g)
+    return depts, names, context
+
+
 def europe(data: Path):
     countries, names, sub = {}, {}, {}
     context = []
@@ -276,6 +291,20 @@ def build(data: Path = DATA) -> list[dict]:
          "intermediate", frame, regions, context, proj, ["map", "Spain", "borders"],
          "Communities are unions of their mainland provinces.")
 
+    # Colombia: departments by shared border
+    depts, dnames, cctx = colombia(data)
+    frame = Frame(-79.3, -4.4, -66.7, 12.6)
+    dlinks = adjacency(depts, tol=0.005)
+    depts, dlinks, dropped = _connected_core(depts, dlinks)
+    proj = _project("Colombia: departments by shared border", frame, depts, dlinks, {c: c for c in depts},
+                    origins=["DC"], colour_by="integration")
+    save("colombia-departments", "Colombia: departments by shared border",
+         f"{len(depts)} mainland departments and Bogotá (DC), linked where they share a land border. Labels "
+         "are the ISO codes (ANT Antioquia, VAC Valle del Cauca, CUN Cundinamarca…). Root: Bogotá.",
+         "advanced", frame, depts, cctx, proj, ["map", "Colombia", "borders"],
+         f"No land border, left out: {', '.join(f'{c} ({dnames.get(c, c)})' for c in dropped) or 'none'}. "
+         "Natural Earth gives Bogotá Cundinamarca's code; here it is DC.")
+
     # Europe: countries by land border
     countries, cnames, sub, ctx = europe(data)
     frame = Frame(-25, 34, 45, 71.5)
@@ -304,7 +333,9 @@ def build(data: Path = DATA) -> list[dict]:
         "- Regions are spaces; two are linked when they share a stretch of land border",
         "  (both shapes grown by a small tolerance; a point contact is not a link).",
         "- Positions: each region's representative point (largest part), Web Mercator fitted to the bounds.",
-        "- Background: our own drawing; sea, neighbouring land, and the regions.", "",
+        "- Background: our own drawing; sea, neighbouring land, and the regions.",
+        "- Natural Earth is simplified (1:10m for provinces and departments, 1:50m for countries): a very",
+        "  short real border can be missed (e.g. Bogotá also touches Huila in Sumapaz).", "",
         "## This build", "", *notes, "",
     ]), encoding="utf-8")
     return records
