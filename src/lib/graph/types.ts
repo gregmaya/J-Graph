@@ -1,6 +1,6 @@
 /** Project document, `.jgraph.json` format 1. */
 export type LinkKind = 'access' | 'visual';
-export type ColourBy = 'group' | 'integration' | 'depth';
+export type ColourBy = 'group' | 'integration' | 'depth' | 'none';
 
 export interface GNode {
   id: string;
@@ -38,15 +38,31 @@ export interface Settings {
   planVisible: boolean;
 }
 
+/**
+ * A variant of the graph on the same plan (e.g. a design option, or other entrances).
+ * Spaces are matched across scenarios by node id.
+ */
+export interface Scenario {
+  id: string;
+  name: string;
+  nodes: GNode[];
+  links: GLink[];
+  origins: string[];
+}
+
 export interface Project {
   format: 1;
   name: string;
   plan: Plan | null;
+  /** The active scenario's graph. Tools that know nothing of scenarios read these. */
   nodes: GNode[];
   links: GLink[];
   groups: Group[];
   origins: string[];
   settings: Settings;
+  /** Optional. All scenarios; the entry for `activeScenario` mirrors the top-level graph. */
+  scenarios?: Scenario[];
+  activeScenario?: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {

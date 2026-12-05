@@ -16,6 +16,8 @@
   import Help from './components/Help.svelte';
   import MethodsPage from './components/MethodsPage.svelte';
   import ReferencesPanel from './components/ReferencesPanel.svelte';
+  import ScenarioBar from './components/ScenarioBar.svelte';
+  import CompareView from './components/CompareView.svelte';
 
   let route = $state(location.hash.startsWith('#/methods') ? 'methods' : 'app');
   let tab = $state<'plan' | 'jgraph' | 'table' | 'info'>('plan');
@@ -185,6 +187,11 @@
       else store.undo();
       return;
     }
+    if (mod && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      store.selectAll();
+      return;
+    }
     if (mod && e.key.toLowerCase() === 'y') {
       e.preventDefault();
       store.redo();
@@ -277,7 +284,7 @@
       <input bind:this={imageInput} type="file" accept="image/png,image/jpeg,image/webp" hidden onchange={loadPlan} />
     </header>
 
-    {#if !store.readonly}
+    {#if !store.readonly && store.view === 'edit'}
       <div class="toolbar" role="toolbar">
         <div class="seg">
           <button class:on={store.mode === 'select' && !store.pickOrigins} onclick={() => setMode('select')} title="S">{t.modeSelect}</button>
@@ -302,9 +309,10 @@
         </div>
         <span class="hint">{modeHint}</span>
       </div>
-    {:else}
+    {:else if store.readonly}
       <p class="ro-note">{t.editOnDesktop}</p>
     {/if}
+    <ScenarioBar />
 
     <nav class="tabs" aria-label="Views">
       <button class:on={tab === 'plan'} onclick={() => (tab = 'plan')}>{t.planView}</button>
@@ -313,6 +321,9 @@
       <button class:on={tab === 'info'} onclick={() => (tab = 'info')}>{t.infoView}</button>
     </nav>
 
+    {#if store.view === 'compare'}
+      <CompareView {tab} />
+    {:else}
     <main class="grid">
       <section class="pane plan-pane">
         <div class="pane-hd">
@@ -349,6 +360,7 @@
                 <option value="group">{t.colourGroup}</option>
                 <option value="integration">{t.colourIntegration}</option>
                 <option value="depth">{t.colourDepth}</option>
+                <option value="none">{t.colourNone}</option>
               </select>
             </label>
             <button onclick={() => jView.zoom(0.8)} aria-label={t.zoomIn}>+</button>
@@ -379,6 +391,7 @@
         <VisualPanel />
       </aside>
     </main>
+    {/if}
   </div>
   {#if showRefs}<ReferencesPanel onclose={() => (showRefs = false)} />{/if}
 {/if}

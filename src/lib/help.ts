@@ -41,6 +41,11 @@ export const help: Record<string, HelpTopic> = {
     body: 'A visual link joins two spaces that see each other but are not directly walkable. The labels then read as access type plus visibility count, e.g. B3: a B space that sees three spaces. Every access neighbour counts as visible. Visual links never change the access measures.',
     cite: [],
   },
+  compare: {
+    title: 'Comparing scenarios',
+    body: 'Scenarios can differ in size, so the comparison uses measures that do not grow with the number of spaces. Integration is already normalised for size by the D-value. The integration rank places each space between 0 (least integrated) and 100 (most) within its own scenario. Depth is in steps, and space types are given as shares. Spaces are matched by identity, so a space keeps its row even if it is relabelled.',
+    cite: ['hillier-hanson-1984'],
+  },
   countself: {
     title: 'Count itself',
     body: 'Whether a space "sees itself" is debatable, so it is a setting, off by default. When on, each space adds 1 to its visibility count and gets a dotted halo (B3 becomes B4).',

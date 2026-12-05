@@ -95,6 +95,40 @@
     fewest crossings. Links between spaces in the same row are drawn as arcs.
   </p>
 
+  <h2>Comparing scenarios</h2>
+  <p>
+    A project can hold several scenarios: variants of the graph on the same plan, such as a design option with a door
+    closed, a space added, or other entrances. Spaces are matched between scenarios by identity, so a space keeps its row
+    in the comparison even if it is relabelled; spaces that exist in only one scenario are marked new or removed.
+  </p>
+  <p>
+    The scenarios may have different numbers of spaces, so the comparison works with quantities that do not grow with
+    <i>k</i>:
+  </p>
+  <ul>
+    <li><strong>Integration</strong> (1/RRA) and <strong>RRA</strong>: already normalised for size by the D-value.</li>
+    <li>
+      <strong>Integration rank</strong>: the percentile of a space's integration within its own scenario,
+      (number of spaces with lower integration + (ties − 1)/2) / (n − 1) × 100, from 0 (least integrated) to
+      100 (most). The exterior is left out. It shows whether a space became more or less central relative to the rest
+      of its building, whatever the size of either scenario. It is one of the colourings offered in the comparison.
+    </li>
+    <li><strong>Depth</strong> from origins: in steps, a unit that means the same in both scenarios.</li>
+    <li><strong>Space types</strong>: as shares of all spaces, not counts.</li>
+    <li><strong>Access links per space</strong>: a simple measure of how ringy the graph is.</li>
+  </ul>
+  <p>
+    TD, MD, the number of spaces and links, the maximum depth and the mean depth from origins grow with the size of the
+    graph. They are shown for each scenario and marked †, but should be compared with care when the scenarios differ in
+    size.
+  </p>
+  <p>
+    <strong>Mean depth from origins</strong> is the mean depth of the J-graph read from its root: the depths of all
+    other spaces divided by their number. With one origin this is the origin's own MD, TD/(k − 1). With m origins, all
+    at depth 0, they act together as the root, so the divisor is k − m. As in every summary, the exterior is not counted
+    among the spaces; for Casa Río Frío from the exterior this gives 56/20 = 2.8.
+  </p>
+
   <h2>Visual links (experimental)</h2>
   <p>
     Following Greg Maya's study of topological intervisibility at Tate Modern, a second, dotted link type records two

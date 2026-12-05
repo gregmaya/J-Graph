@@ -1,4 +1,18 @@
-import { analyse, emptyProject, jLayout, summaries, visibility, type GLink, type LinkKind, type Project } from './graph';
+import {
+  allScenarios,
+  analyse,
+  BASE_ID,
+  compare,
+  emptyProject,
+  jLayout,
+  scenarioProject,
+  summaries,
+  visibility,
+  type GLink,
+  type LinkKind,
+  type Project,
+  type Scenario,
+} from './graph';
 import { GROUP_PALETTE } from './colour';
 import { idbGet, idbSet } from './idb';
 import { t } from './strings';
@@ -28,6 +42,21 @@ class Store {
   layout = $derived(
     jLayout(this.analysis.adj, new Map([...this.analysis.nodes].map(([id, m]) => [id, m.depth]))),
   );
+  // --- scenarios and comparison ----------------------------------------------
+  view = $state<'edit' | 'compare'>('edit');
+  /** Colouring in the comparison; null = follow the project's own Colour by. */
+  compareColour = $state<'change' | 'group' | 'integration' | 'depth' | 'none' | null>(null);
+  compareA = $state<string>(BASE_ID);
+  compareB = $state<string>(BASE_ID);
+  scenarios = $derived(allScenarios(this.project));
+  activeScenarioId = $derived(this.project.activeScenario ?? BASE_ID);
+  comparePair = $derived.by(() => {
+    const find = (id: string) => this.scenarios.find((s) => s.id === id) ?? this.scenarios[0];
+    const a = scenarioProject(this.project, find(this.compareA));
+    const b = scenarioProject(this.project, find(this.compareB));
+    return { a, b, comparison: compare(a, b) };
+  });
+
   canUndo = $derived(this.undoStack.length > 0);
   canRedo = $derived(this.redoStack.length > 0);
 
@@ -69,6 +98,8 @@ class Store {
   load(p: Project) {
     this.checkpoint();
     this.project = p;
+    this.view = 'edit';
+    this.compareA = this.compareB = p.activeScenario ?? BASE_ID;
     this.selected = [];
     this.selectedLink = null;
     this.syncNextId();
@@ -201,6 +232,104 @@ class Store {
 
   label(id: string) {
     return this.project.nodes.find((n) => n.id === id)?.label ?? id;
+  }
+
+  /** Write the top-level graph back into the active scenario's entry. */
+  private syncActive(p: Project) {
+    if (!p.scenarios?.length) {
+      p.scenarios = [{ id: BASE_ID, name: 'Base', nodes: p.nodes, links: p.links, origins: p.origins }];
+      p.activeScenario = BASE_ID;
+      return;
+    }
+    const s = p.scenarios.find((x) => x.id === p.activeScenario);
+    if (s) {
+      s.nodes = p.nodes;
+      s.links = p.links;
+      s.origins = p.origins;
+    }
+  }
+
+  switchScenario(id: string) {
+    if (id === this.activeScenarioId) return;
+    this.edit((p) => {
+      this.syncActive(p);
+      const s = p.scenarios!.find((x) => x.id === id);
+      if (!s) return;
+      p.activeScenario = id;
+      p.nodes = $state.snapshot(s.nodes) as Scenario['nodes'];
+      p.links = $state.snapshot(s.links) as Scenario['links'];
+      p.origins = [...s.origins];
+    });
+    this.pruneSelection();
+  }
+
+  /** Copy the active scenario into a new one and switch to it. */
+  duplicateScenario(name: string) {
+    let id = '';
+    this.edit((p) => {
+      this.syncActive(p);
+      let i = p.scenarios!.length + 1;
+      id = `s${i}`;
+      while (p.scenarios!.some((x) => x.id === id)) id = `s${++i}`;
+      const snap = $state.snapshot({ nodes: p.nodes, links: p.links, origins: p.origins }) as Pick<Scenario, 'nodes' | 'links' | 'origins'>;
+      const prev = p.activeScenario!;
+      p.scenarios!.push({ id, name, ...snap });
+      p.activeScenario = id;
+      // keep the new one's own copies on top; the previous entry keeps its graph
+      const old = p.scenarios!.find((x) => x.id === prev)!;
+      old.nodes = $state.snapshot(old.nodes) as Scenario['nodes'];
+      old.links = $state.snapshot(old.links) as Scenario['links'];
+      old.origins = [...old.origins];
+      this.compareA = prev;
+      this.compareB = id;
+    });
+    return id;
+  }
+
+  renameScenario(id: string, name: string) {
+    if (!name.trim()) return;
+    this.edit((p) => {
+      this.syncActive(p);
+      const s = p.scenarios!.find((x) => x.id === id);
+      if (s) s.name = name.trim();
+    });
+  }
+
+  deleteScenario(id: string) {
+    if (this.scenarios.length < 2) return;
+    const other = this.scenarios.find((s) => s.id !== id)!.id;
+    if (id === this.activeScenarioId) this.switchScenario(other);
+    this.edit((p) => {
+      p.scenarios = p.scenarios!.filter((x) => x.id !== id);
+    });
+    if (this.compareA === id) this.compareA = this.activeScenarioId;
+    if (this.compareB === id) this.compareB = this.activeScenarioId;
+    if (this.scenarios.length < 2) this.view = 'edit';
+  }
+
+  // --- groups and selection ---------------------------------------------------
+  assignGroup(ids: string[], gid: string | null) {
+    if (!ids.length) return;
+    const set = new Set(ids);
+    this.edit((p) => {
+      for (const n of p.nodes) if (set.has(n.id)) n.group = gid;
+    });
+  }
+
+  selectAll() {
+    this.selectedLink = null;
+    this.selected = this.project.nodes.map((n) => n.id);
+  }
+
+  selectGroup(gid: string) {
+    this.selectedLink = null;
+    this.selected = this.project.nodes.filter((n) => n.group === gid).map((n) => n.id);
+  }
+
+  /** Box selection: replace, or add to the selection with additive. */
+  selectMany(ids: string[], additive: boolean) {
+    this.selectedLink = null;
+    this.selected = additive ? [...new Set([...this.selected, ...ids])] : ids;
   }
 
   // --- autosave -----------------------------------------------------------

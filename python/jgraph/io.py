@@ -15,6 +15,7 @@ class Project:
     groups: list = field(default_factory=list)
     origins: list = field(default_factory=list)
     settings: dict = field(default_factory=dict)
+    raw: dict = field(default_factory=dict, repr=False)
 
     @property
     def exterior(self) -> Optional[str]:
@@ -40,6 +41,7 @@ def loads(text: str) -> Project:
         groups=raw.get("groups", []),
         origins=raw.get("origins", []),
         settings=raw.get("settings", {}),
+        raw=raw,
     )
 
 

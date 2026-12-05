@@ -29,12 +29,9 @@
   }
 
   function setGroup(e: Event) {
-    if (!one) return;
-    const v = (e.target as HTMLSelectElement).value || null;
-    const ids = [...store.selected];
-    store.edit((pp) => {
-      for (const n of pp.nodes) if (ids.includes(n.id)) n.group = v;
-    });
+    const el = e.target as HTMLSelectElement;
+    store.assignGroup([...store.selected], el.value || null);
+    if (store.selected.length > 1) el.selectedIndex = 0; // back to "Assign to group…"
   }
 </script>
 
@@ -96,8 +93,8 @@
             <button onclick={() => store.toggleLinkSelected('visual')}>{t.visualSelected}</button>
           {/if}
         {/if}
-        <select aria-label={t.group} onchange={setGroup}>
-          <option value="" disabled selected>{t.group}…</option>
+        <select aria-label={t.assignTo} onchange={setGroup}>
+          <option value="" disabled selected>{t.assignTo}</option>
           <option value="">{t.noGroup}</option>
           {#each p.groups as g (g.id)}
             <option value={g.id}>{g.name}</option>

@@ -1,0 +1,295 @@
+<script lang="ts">
+  import { store } from '../lib/state.svelte';
+  import { analyse, jLayout, toCsv, visibility, type Project } from '../lib/graph';
+  import { jGeometry } from '../lib/jgraphGeometry';
+  import { diverging, viridisStops } from '../lib/colour';
+  import { nodeFill, sharedScale } from '../lib/nodeStyle';
+  import { fmt } from '../lib/format';
+  import { download, slug } from '../lib/exporting';
+  import { t } from '../lib/strings';
+  import JGraphView from './JGraphView.svelte';
+  import ComparePlan from './ComparePlan.svelte';
+  import CompareTable from './CompareTable.svelte';
+  import CompareSummary from './CompareSummary.svelte';
+  import Help from './Help.svelte';
+
+  let { tab = 'jgraph' }: { tab?: string } = $props();
+
+  const pair = $derived(store.comparePair);
+  const cmp = $derived(pair.comparison);
+  const name = (id: string) => store.scenarios.find((s) => s.id === id)?.name ?? '';
+  const nameA = $derived(name(store.compareA));
+  const nameB = $derived(name(store.compareB));
+
+  function source(p: Project) {
+    const a = analyse(p);
+    return {
+      project: p,
+      analysis: a,
+      visibility: visibility(p),
+      layout: jLayout(a.adj, new Map([...a.nodes].map(([id, m]) => [id, m.depth]))),
+    };
+  }
+  const srcA = $derived(source(pair.a));
+  const srcB = $derived(source(pair.b));
+  const frame = $derived.by(() => {
+    const ga = jGeometry(srcA.layout);
+    const gb = jGeometry(srcB.layout);
+    return { width: Math.max(ga.width, gb.width), height: Math.max(ga.height, gb.height) };
+  });
+
+  const maxD = $derived(Math.max(10, ...cmp.rows.map((r) => Math.abs(r.dPct ?? 0))));
+  const byId = $derived(new Map(cmp.rows.map((r) => [r.id, r])));
+  const mode = $derived(store.compareColour ?? store.project.settings.colourBy);
+  const scale = $derived(
+    sharedScale(mode === 'change' ? 'none' : mode, [
+      { p: srcA.project, a: srcA.analysis },
+      { p: srcB.project, a: srcB.analysis },
+    ]),
+  );
+  const changeColour = (id: string) => {
+    const r = byId.get(id);
+    if (!r || r.dPct === null) return '#dddddd';
+    return diverging(r.dPct / maxD);
+  };
+  // one function per scenario: integration and depth are that scenario's own values, on the shared scale
+  const colourA = $derived((id: string) => (mode === 'change' ? changeColour(id) : nodeFill(srcA.project, srcA.analysis, scale, id)));
+  const colourB = $derived((id: string) => (mode === 'change' ? changeColour(id) : nodeFill(srcB.project, srcB.analysis, scale, id)));
+  const colourPlan = $derived((id: string) => (srcB.project.nodes.some((n) => n.id === id) ? colourB(id) : colourA(id)));
+
+  const added = $derived(cmp.rows.filter((r) => r.status === 'added').length);
+  const removed = $derived(cmp.rows.filter((r) => r.status === 'removed').length);
+
+  function swap() {
+    [store.compareA, store.compareB] = [store.compareB, store.compareA];
+  }
+
+  function exportCsv() {
+    const rows = cmp.rows.map((r) => [
+      r.label, r.status, r.exterior ? 1 : 0, r.a?.type ?? '', r.b?.type ?? '',
+      r.a?.depth ?? null, r.b?.depth ?? null, r.dDepth,
+      r.a?.integration ?? null, r.b?.integration ?? null, r.dIntegration,
+      r.pctA, r.pctB, r.dPct,
+    ]);
+    download(
+      `${slug(store.project.name)}-${slug(nameA)}-vs-${slug(nameB)}.csv`,
+      toCsv(['space', 'change', 'exterior', 'type_a', 'type_b', 'depth_a', 'depth_b', 'depth_delta', 'integration_a', 'integration_b', 'integration_delta', 'int_rank_a', 'int_rank_b', 'int_rank_delta'], rows),
+      'text/csv',
+    );
+  }
+</script>
+
+<div class="cmp" data-tab={tab}>
+  <div class="hd">
+    <h2>{t.compareTitle}<Help topic="compare" /></h2>
+    <label>A <select bind:value={store.compareA}>{#each store.scenarios as s (s.id)}<option value={s.id}>{s.name}</option>{/each}</select></label>
+    <button onclick={swap} aria-label={t.swap} title={t.swap}>⇄</button>
+    <label>B <select bind:value={store.compareB}>{#each store.scenarios as s (s.id)}<option value={s.id}>{s.name}</option>{/each}</select></label>
+    {#if store.compareA === store.compareB}
+      <span class="warn">{t.sameScenario}</span>
+    {:else}
+      <span class="muted">{t.changesSummary(added, removed, cmp.linksAdded.length, cmp.linksRemoved.length)}</span>
+    {/if}
+    <button class="csv" onclick={exportCsv}>CSV</button>
+    <span class="legend">
+      <label>{t.colourBy}
+        <select value={mode} onchange={(e) => (store.compareColour = (e.target as HTMLSelectElement).value as typeof store.compareColour)}>
+          <option value="group">{t.colourGroup}</option>
+          <option value="integration">{t.colourIntegration}</option>
+          <option value="depth">{t.colourDepth}</option>
+          <option value="change">{t.colourChange}</option>
+          <option value="none">{t.colourNone}</option>
+        </select>
+      </label>
+      {#if mode === 'change'}
+        <span>{t.lessCentral}</span>
+        <span class="bar" style:background={`linear-gradient(90deg, ${diverging(-1)}, #fff, ${diverging(1)})`}></span>
+        <span>{t.moreCentral}</span>
+      {:else if mode === 'integration' || mode === 'depth'}
+        <span class="num">{fmt(scale.min, 2)}</span>
+        <span class="bar" style:background={`linear-gradient(90deg, ${viridisStops.join(',')})`}></span>
+        <span class="num">{fmt(scale.max, 2)}</span>
+      {:else if mode === 'group'}
+        {#each store.project.groups as g (g.id)}<span class="sw" style:background={g.color}></span>{g.name}{/each}
+      {/if}
+    </span>
+  </div>
+
+  <div class="grid">
+    <section class="pane ja">
+      <div class="phd"><h3>A · {nameA}</h3></div>
+      <div class="canvas"><JGraphView source={srcA} {frame} nodeColour={colourA} label={`J-graph A: ${nameA}`} /></div>
+    </section>
+    <section class="pane jb">
+      <div class="phd"><h3>B · {nameB}</h3></div>
+      <div class="canvas"><JGraphView source={srcB} {frame} nodeColour={colourB} label={`J-graph B: ${nameB}`} /></div>
+    </section>
+    <section class="pane plan">
+      <div class="phd">
+        <h3>{t.planView}</h3>
+        <span class="small muted"><span class="ln add"></span>{t.linkAdded} <span class="ln rem"></span>{t.linkRemoved}</span>
+      </div>
+      <div class="canvas"><ComparePlan a={pair.a} b={pair.b} comparison={cmp} nodeColour={colourPlan} /></div>
+    </section>
+    <section class="pane table"><CompareTable rows={cmp.rows} /></section>
+    <aside class="side"><CompareSummary rows={cmp.summary} {nameA} {nameB} /></aside>
+  </div>
+</div>
+
+<style>
+  .cmp {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .hd {
+    display: flex;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 4px 14px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    border-bottom: 1px solid #ddd;
+  }
+  .hd h2 {
+    margin: 0;
+  }
+  .hd label {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-family: var(--mono);
+  }
+  .warn {
+    color: #a23b00;
+  }
+  .legend {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 11px;
+    margin-left: auto;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hd select {
+    max-width: 100%;
+  }
+  .legend label {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-size: 12px;
+  }
+  .sw {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #111;
+    display: inline-block;
+    margin-left: 6px;
+  }
+  .bar {
+    width: 90px;
+    height: 8px;
+    border: 1px solid #111;
+  }
+  .grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 310px;
+    grid-template-rows: 1fr minmax(200px, 40%);
+    grid-template-areas: 'ja jb side' 'plan table side';
+  }
+  .pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    border-right: 1px solid #ddd;
+  }
+  .ja {
+    grid-area: ja;
+  }
+  .jb {
+    grid-area: jb;
+  }
+  .plan {
+    grid-area: plan;
+    border-top: 1px solid #ddd;
+  }
+  .table {
+    grid-area: table;
+    border-top: 1px solid #ddd;
+  }
+  .side {
+    grid-area: side;
+    overflow: auto;
+    border-left: 1px solid #111;
+    padding: 0 12px 20px;
+  }
+  .phd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 10px;
+    gap: 8px;
+  }
+  h3 {
+    margin: 0;
+    font: 12px var(--mono);
+    color: #111;
+  }
+  .canvas {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+  .ln {
+    display: inline-block;
+    width: 18px;
+    height: 0;
+    vertical-align: middle;
+    margin: 0 4px 0 10px;
+  }
+  .ln.add {
+    border-top: 3px solid #e07a1f;
+  }
+  .ln.rem {
+    border-top: 2px dashed #3b6ea5;
+  }
+
+  @media (max-width: 760px) {
+    .grid {
+      display: block;
+      position: relative;
+    }
+    .pane,
+    .side {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border: 0;
+    }
+    .cmp[data-tab='jgraph'] .ja,
+    .cmp[data-tab='plan'] .plan,
+    .cmp[data-tab='table'] .table {
+      display: flex;
+    }
+    .cmp[data-tab='jgraph'] .ja {
+      bottom: 50%;
+    }
+    .cmp[data-tab='jgraph'] .jb {
+      display: flex;
+      top: 50%;
+    }
+    .cmp[data-tab='info'] .side {
+      display: block;
+    }
+    .legend {
+      margin-left: 0;
+    }
+  }
+</style>

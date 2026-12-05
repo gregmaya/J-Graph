@@ -92,21 +92,9 @@
   },
   "expected": {
     "nodes": {
-      "r6": {
+      "r1": {
         "component_size": 6,
-        "depth": 1,
-        "td": 9,
-        "md": 1.8,
-        "ra": 0.4,
-        "rra": 1.146058,
-        "integration": 0.872556,
-        "type": "C",
-        "visibility": 2,
-        "view_outside": false
-      },
-      "r5": {
-        "component_size": 6,
-        "depth": 2,
+        "depth": 0,
         "td": 9,
         "md": 1.8,
         "ra": 0.4,
@@ -128,18 +116,6 @@
         "visibility": 2,
         "view_outside": false
       },
-      "r4": {
-        "component_size": 6,
-        "depth": 3,
-        "td": 9,
-        "md": 1.8,
-        "ra": 0.4,
-        "rra": 1.146058,
-        "integration": 0.872556,
-        "type": "C",
-        "visibility": 2,
-        "view_outside": false
-      },
       "r3": {
         "component_size": 6,
         "depth": 2,
@@ -152,9 +128,33 @@
         "visibility": 2,
         "view_outside": false
       },
-      "r1": {
+      "r4": {
         "component_size": 6,
-        "depth": 0,
+        "depth": 3,
+        "td": 9,
+        "md": 1.8,
+        "ra": 0.4,
+        "rra": 1.146058,
+        "integration": 0.872556,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "r5": {
+        "component_size": 6,
+        "depth": 2,
+        "td": 9,
+        "md": 1.8,
+        "ra": 0.4,
+        "rra": 1.146058,
+        "integration": 0.872556,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "r6": {
+        "component_size": 6,
+        "depth": 1,
         "td": 9,
         "md": 1.8,
         "ra": 0.4,

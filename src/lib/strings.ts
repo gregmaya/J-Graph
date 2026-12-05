@@ -78,6 +78,8 @@ export const en = {
   colourGroup: 'Group',
   colourIntegration: 'Integration',
   colourDepth: 'Depth',
+  colourNone: 'None',
+  colourChange: 'Change in integration rank',
   noOrigin: 'Choose an origin: mark a space as exterior, or use "Pick origins".',
   defaultOrigin: 'Origin: the exterior (default).',
   oneOrigin: (l: string) => `Origin: ${l}.`,
@@ -132,6 +134,64 @@ export const en = {
   visOutsideShare: 'Share with a view outside',
 
   close: 'Close',
+
+  // scenarios
+  scenario: 'Scenario',
+  scenarios: 'Scenarios',
+  newScenario: 'Duplicate as new scenario',
+  newScenarioName: (n: number) => `Option ${n}`,
+  renameScenario: 'Rename scenario',
+  renamePrompt: 'Scenario name',
+  deleteScenario: 'Delete scenario',
+  confirmDeleteScenario: (name: string) => `Delete the scenario "${name}"? You can undo this.`,
+  compare: 'Compare',
+  compareHint: 'Duplicate a scenario, change doors or origins, then compare.',
+  backToEdit: 'Back to editing',
+  compareTitle: 'Compare scenarios',
+  swap: 'Swap',
+  vs: 'vs',
+  sameScenario: 'Pick two different scenarios to compare.',
+  changesSummary: (added: number, removed: number, la: number, lr: number) => {
+    const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+    return `${n(added, 'space', 'spaces')} added, ${removed} removed · ${n(la, 'access link', 'access links')} added, ${lr} removed`;
+  },
+
+  // comparison table
+  status: 'Change',
+  stAdded: 'new',
+  stRemoved: 'removed',
+  stChanged: 'links changed',
+  stSame: '',
+  colIntRank: 'Int. rank',
+  delta: 'Δ',
+  cmpMeasure: 'Measure',
+  cmpDelta: 'B − A',
+  cmpSizeNote: '† grows with the number of spaces: compare with care when the scenarios differ in size.',
+  cmpRows: {
+    spaces: 'Spaces',
+    links: 'Access links',
+    linksPerSpace: 'Access links per space',
+    maxDepth: 'Max depth from origins',
+    meanDepthOrigins: 'Mean depth from origins',
+    meanMd: 'Mean MD',
+    meanRra: 'Mean RRA',
+    meanIntegration: 'Mean integration',
+    typeA: 'Share of A spaces',
+    typeB: 'Share of B spaces',
+    typeC: 'Share of C spaces',
+    typeD: 'Share of D spaces',
+  } as Record<string, string>,
+
+  lessCentral: 'less central',
+  moreCentral: 'more central',
+  linkAdded: 'link added',
+  linkRemoved: 'link removed',
+
+  // groups
+  assignSelection: (n: number) => `Assign ${n} selected`,
+  selectMembers: 'Select its spaces',
+  assignTo: 'Assign to group…',
+  boxSelectHint: 'Shift-drag on the background to select several spaces.',
 };
 
 export type Strings = typeof en;

@@ -1,0 +1,108 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { store } from '../lib/state.svelte';
+  import { Viewport, attachPanZoom } from '../lib/viewport.svelte';
+  import { inkOn } from '../lib/colour';
+  import { svgStyle } from '../lib/nodeStyle';
+  import type { Project, Comparison } from '../lib/graph';
+
+  let {
+    a,
+    b,
+    comparison,
+    nodeColour,
+    svgEl = $bindable(),
+  }: { a: Project; b: Project; comparison: Comparison; nodeColour: (id: string) => string; svgEl?: SVGSVGElement } = $props();
+
+  const vp = new Viewport();
+  let size = $state({ w: 600, h: 400 });
+  const unit = $derived(Math.max(vp.w / size.w, vp.h / size.h));
+  const plan = $derived(b.plan);
+  const pos = $derived(new Map([...a.nodes, ...b.nodes].map((n) => [n.id, n])));
+  const removedIds = $derived(new Set(comparison.rows.filter((r) => r.status === 'removed').map((r) => r.id)));
+  const selectedSet = $derived(new Set(store.selected));
+
+  export function fit() {
+    const all = [...a.nodes, ...b.nodes];
+    const xs = all.map((n) => n.x);
+    const ys = all.map((n) => n.y);
+    if (plan) xs.push(0, plan.width), ys.push(0, plan.height);
+    if (!xs.length) return vp.set(0, 0, 1000, 700);
+    vp.fit(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), plan ? Math.max(plan.width, plan.height) * 0.03 : 60);
+  }
+  $effect(() => {
+    void a;
+    void b;
+    fit();
+  });
+
+  onMount(() => {
+    const ro = new ResizeObserver(([e]) => {
+      if (e.contentRect.width > 0) size = { w: e.contentRect.width, h: e.contentRect.height };
+    });
+    ro.observe(svgEl!);
+    const off = attachPanZoom(svgEl!, vp, (e) => e.target instanceof Element && e.target.hasAttribute('data-bg'));
+    return () => {
+      ro.disconnect();
+      off();
+    };
+  });
+</script>
+
+<svg bind:this={svgEl} class="view" viewBox={vp.viewBox} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plan: changes between scenarios">
+  {@html `<style>${svgStyle}</style>`}
+  <rect role="presentation" data-bg data-ui x="-100000" y="-100000" width="200000" height="200000" fill="#fff" onpointerdown={() => (store.selected = [])} />
+  {#if plan && b.settings.planVisible}
+    <image href={plan.image} x="0" y="0" width={plan.width} height={plan.height} opacity={b.settings.planOpacity} pointer-events="none" />
+  {/if}
+  {#each b.links.filter((l) => l.kind === 'access') as l (l.a + '|' + l.b)}
+    {@const p = pos.get(l.a)}
+    {@const q = pos.get(l.b)}
+    {#if p && q}
+      {@const added = comparison.linksAdded.some(([x, y]) => (x === l.a && y === l.b) || (x === l.b && y === l.a))}
+      <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={added ? '#e07a1f' : '#111'} stroke-width={(added ? 3 : 1.1) * unit} />
+    {/if}
+  {/each}
+  {#each comparison.linksRemoved as [x, y] (x + '|' + y)}
+    {@const p = pos.get(x)}
+    {@const q = pos.get(y)}
+    {#if p && q}
+      <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#3b6ea5" stroke-width={2 * unit} stroke-dasharray={`${5 * unit} ${4 * unit}`} />
+    {/if}
+  {/each}
+  {#each [...b.nodes, ...a.nodes.filter((n) => removedIds.has(n.id))] as n (n.id)}
+    {@const removed = removedIds.has(n.id)}
+    {@const fill = n.exterior ? '#111111' : removed ? '#ffffff' : nodeColour(n.id)}
+    <g
+      class="nd"
+      role="button"
+      tabindex="-1"
+      aria-label={n.label}
+      onpointerdown={(e) => {
+        e.stopPropagation();
+        store.select(n.id, e.shiftKey || e.metaKey || e.ctrlKey);
+      }}
+      onpointerenter={() => (store.hovered = n.id)}
+      onpointerleave={() => (store.hovered = null)}
+    >
+      {#if selectedSet.has(n.id) || store.hovered === n.id}
+        <circle data-ui cx={n.x} cy={n.y} r={16 * unit} fill="#e07a1f" opacity={selectedSet.has(n.id) ? 0.9 : 0.35} />
+      {/if}
+      <circle cx={n.x} cy={n.y} r={11 * unit} fill={fill} stroke="#111" stroke-width={1.1 * unit} stroke-dasharray={removed ? `${3 * unit} ${2 * unit}` : 'none'} />
+      <text class="lbl" x={n.x} y={n.y} font-size={(n.label.length > 2 ? 8 : 10) * unit} fill={inkOn(fill)}>{n.label}</text>
+    </g>
+  {/each}
+</svg>
+
+<style>
+  .view {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    user-select: none;
+  }
+  .nd {
+    cursor: pointer;
+  }
+</style>

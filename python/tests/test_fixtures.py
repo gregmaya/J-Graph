@@ -64,3 +64,27 @@ def test_draw_runs():
     p = jgraph.load(Path(__file__).resolve().parents[2] / "fixtures" / "two-rings-chain.json")
     jgraph.draw(p)
     jgraph.draw(p, color_by="depth")
+    jgraph.draw(p, color_by="none")
+
+
+def test_compare_scenarios():
+    path = Path(__file__).resolve().parents[2] / "fixtures" / "scenarios-pair.json"
+    fx = json.loads(path.read_text(encoding="utf-8"))
+    a, b = jgraph.scenarios(jgraph.load(path))
+    c = jgraph.compare(a, b)
+    e = fx["expected_compare"]
+    for n, x in e["rows"].items():
+        r = c["rows"][n]
+        for k in ("pct_a", "pct_b", "d_depth", "d_integration"):
+            close(r[k], x[k])
+        if x["status"]:
+            assert r["status"] == x["status"]
+    close(c["mean_depth_from_origins"][0], e["mean_depth_from_origins"][0])
+    close(c["mean_depth_from_origins"][1], e["mean_depth_from_origins"][1])
+    for t, v in e["type_shares_b"].items():
+        close(c["type_shares"][1][t], v)
+
+
+def test_project_without_scenarios_has_one():
+    p = jgraph.load(Path(__file__).resolve().parents[2] / "fixtures" / "ring.json")
+    assert len(jgraph.scenarios(p)) == 1

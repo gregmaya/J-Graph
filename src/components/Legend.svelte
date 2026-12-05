@@ -16,7 +16,7 @@
       {/each}
     </div>
   {/if}
-{:else}
+{:else if s.kind !== 'none'}
   <div class="legend">
     <span>{s.kind === 'depth' ? t.colourDepth : t.colourIntegration}</span>
     <span class="num">{fmt(s.min, 2)}</span>

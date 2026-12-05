@@ -45,7 +45,7 @@ def jgraph_layout(p: Project, table: Optional[dict] = None, sweeps: int = 8) -> 
 
 def draw(p: Project, table: Optional[dict] = None, ax=None, color_by: str = "integration",
          show_types: bool = True, cmap: str = "viridis"):
-    """Draw the J-graph. ``color_by`` is "integration", "depth" or "group"."""
+    """Draw the J-graph. ``color_by`` is "integration", "depth", "group" or "none"."""
     import math
 
     import matplotlib.pyplot as plt
@@ -57,7 +57,9 @@ def draw(p: Project, table: Optional[dict] = None, ax=None, color_by: str = "int
     if ax is None:
         _, ax = plt.subplots(figsize=(8, 6))
     groups = {g["id"]: g["color"] for g in p.groups}
-    if color_by == "group":
+    if color_by == "none":
+        colors = ["#ffffff" for n in G]
+    elif color_by == "group":
         colors = [groups.get(table[n]["group"], "#ffffff") for n in G]
     else:
         vals = [table[n][color_by] for n in G]

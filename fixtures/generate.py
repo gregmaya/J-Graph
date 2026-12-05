@@ -145,7 +145,7 @@ def expected(p, count_self=False):
         "visual_relations": sum(out[n]["visibility"] for n in spaces),
         "spaces_with_view_outside": sum(1 for n in spaces if out[n]["view_outside"]),
     }
-    return {"nodes": out, "summary": summary}
+    return {"nodes": dict(sorted(out.items())), "summary": summary}
 
 
 CRF = "M–L, L–K, K–Q, O–Q, Q–P, N–Q, Q–C, C–E, T–R, S–R, J–B, J–F, B–R, B–C, B–A, R–D, C–D, C–F, G–H, G–F, F–I, A–X, D–H, D–X, H–X, I–X"
@@ -182,7 +182,80 @@ FIXTURES = {
     ),
 }
 
+def percentile(ex):
+    """Integration rank 0-100 within one scenario (exterior and n/a excluded)."""
+    vals = {n: v["integration"] for n, v in ex["nodes"].items() if v["integration"] is not None and not v.get("_ext")}
+    num = {n: (math.inf if v == "inf" else v) for n, v in vals.items()}
+    out = {}
+    if len(num) == 1:
+        out = {n: 50.0 for n in num}
+    elif len(num) > 1:
+        for n, v in num.items():
+            below = sum(1 for w in num.values() if w < v)
+            equal = sum(1 for w in num.values() if w == v)
+            out[n] = round((below + (equal - 1) / 2) / (len(num) - 1) * 100, 6)
+    return out
+
+
+def compare_fixture():
+    """Two scenarios of Casa Rio Frio: the base, and one with the A-X door closed and a new space Z off B."""
+    base = FIXTURES["casa-rio-frio"]
+    opt = json.loads(json.dumps(base))
+    opt["links"] = [l for l in opt["links"] if {l["a"], l["b"]} != {"A", "X"}]
+    opt["nodes"].append({"id": "Z", "label": "Z", "x": 0, "y": 0, "group": None})
+    opt["links"].append({"a": "B", "b": "Z", "kind": "access"})
+    p = json.loads(json.dumps(base))
+    p["name"] = "Casa Rio Frio, two scenarios"
+    p["scenarios"] = [
+        {"id": "base", "name": "Base", "nodes": base["nodes"], "links": base["links"], "origins": base["origins"]},
+        {"id": "opt", "name": "Closed garden door", "nodes": opt["nodes"], "links": opt["links"], "origins": opt["origins"]},
+    ]
+    p["activeScenario"] = "base"
+    ea, eb = expected(base), expected(opt)
+    for e, proj in ((ea, base), (eb, opt)):
+        ext = next((n["id"] for n in proj["nodes"] if n.get("exterior")), None)
+        if ext:
+            e["nodes"][ext]["_ext"] = True
+    pa, pb = percentile(ea), percentile(eb)
+
+    def mean_depth_from_origins(e, proj):
+        orig = set(proj["origins"])
+        ds = [v["depth"] for n, v in e["nodes"].items()
+              if not v.get("_ext") and n not in orig and v["depth"] is not None]
+        return round(sum(ds) / len(ds), 6) if ds else None
+
+    def num(x):
+        return math.inf if x == "inf" else x
+
+    rows = {}
+    for n in sorted(set(ea["nodes"]) | set(eb["nodes"])):
+        a, b = ea["nodes"].get(n), eb["nodes"].get(n)
+        d = lambda k: (None if a is None or b is None or a[k] is None or b[k] is None
+                       or math.isinf(num(a[k])) or math.isinf(num(b[k])) else round(num(b[k]) - num(a[k]), 6))
+        rows[n] = {
+            "status": "added" if a is None else "removed" if b is None else None,
+            "pct_a": pa.get(n), "pct_b": pb.get(n),
+            "d_depth": d("depth"), "d_integration": d("integration"),
+        }
+    for e in (ea, eb):
+        for v in e["nodes"].values():
+            v.pop("_ext", None)
+    return {
+        "fixture": "scenarios-pair",
+        "project": p,
+        "expected": ea,
+        "expected_compare": {
+            "rows": rows,
+            "mean_depth_from_origins": [mean_depth_from_origins(ea, base), mean_depth_from_origins(eb, opt)],
+            "type_shares_b": {t: round(eb["summary"]["types"][t] / eb["summary"]["spaces"], 6) for t in "ABCD"},
+        },
+    }
+
+
 if __name__ == "__main__":
+    cf = compare_fixture()
+    (HERE / "scenarios-pair.json").write_text(json.dumps(cf, indent=2, ensure_ascii=False) + "\n")
+    print("wrote scenarios-pair")
     for key, p in FIXTURES.items():
         data = {"fixture": key, "project": p, "expected": expected(p)}
         if p["settings"]["visualLayer"]:

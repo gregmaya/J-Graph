@@ -26,3 +26,11 @@ export function inkOn(fill: string): string {
 }
 
 export const GROUP_PALETTE = ['#e07a1f', '#3b6ea5', '#5a9a57', '#a5486e', '#8a6d3b', '#6b5aa5', '#3a9a9a', '#b5a12a'];
+
+/** Diverging scale for changes: blue = decrease, white = none, orange = increase. t in [−1, 1]. */
+export function diverging(t: number): string {
+  const x = Math.max(-1, Math.min(1, t));
+  const end = x < 0 ? [59, 110, 165] : [224, 122, 31];
+  const k = Math.abs(x);
+  return '#' + end.map((v) => Math.round(255 + (v - 255) * k).toString(16).padStart(2, '0')).join('');
+}

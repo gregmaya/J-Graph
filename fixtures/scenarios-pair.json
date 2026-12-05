@@ -1,0 +1,1328 @@
+{
+  "fixture": "scenarios-pair",
+  "project": {
+    "format": 1,
+    "name": "Casa Rio Frio, two scenarios",
+    "plan": null,
+    "nodes": [
+      {
+        "id": "M",
+        "label": "M",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "L",
+        "label": "L",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "K",
+        "label": "K",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "Q",
+        "label": "Q",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "O",
+        "label": "O",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "P",
+        "label": "P",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "N",
+        "label": "N",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "C",
+        "label": "C",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "E",
+        "label": "E",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "T",
+        "label": "T",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "R",
+        "label": "R",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "S",
+        "label": "S",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "J",
+        "label": "J",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "B",
+        "label": "B",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "F",
+        "label": "F",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "A",
+        "label": "A",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "D",
+        "label": "D",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "G",
+        "label": "G",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "H",
+        "label": "H",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "I",
+        "label": "I",
+        "x": 0,
+        "y": 0,
+        "group": null
+      },
+      {
+        "id": "X",
+        "label": "X",
+        "x": 0,
+        "y": 0,
+        "group": null,
+        "exterior": true
+      }
+    ],
+    "links": [
+      {
+        "a": "M",
+        "b": "L",
+        "kind": "access"
+      },
+      {
+        "a": "L",
+        "b": "K",
+        "kind": "access"
+      },
+      {
+        "a": "K",
+        "b": "Q",
+        "kind": "access"
+      },
+      {
+        "a": "O",
+        "b": "Q",
+        "kind": "access"
+      },
+      {
+        "a": "Q",
+        "b": "P",
+        "kind": "access"
+      },
+      {
+        "a": "N",
+        "b": "Q",
+        "kind": "access"
+      },
+      {
+        "a": "Q",
+        "b": "C",
+        "kind": "access"
+      },
+      {
+        "a": "C",
+        "b": "E",
+        "kind": "access"
+      },
+      {
+        "a": "T",
+        "b": "R",
+        "kind": "access"
+      },
+      {
+        "a": "S",
+        "b": "R",
+        "kind": "access"
+      },
+      {
+        "a": "J",
+        "b": "B",
+        "kind": "access"
+      },
+      {
+        "a": "J",
+        "b": "F",
+        "kind": "access"
+      },
+      {
+        "a": "B",
+        "b": "R",
+        "kind": "access"
+      },
+      {
+        "a": "B",
+        "b": "C",
+        "kind": "access"
+      },
+      {
+        "a": "B",
+        "b": "A",
+        "kind": "access"
+      },
+      {
+        "a": "R",
+        "b": "D",
+        "kind": "access"
+      },
+      {
+        "a": "C",
+        "b": "D",
+        "kind": "access"
+      },
+      {
+        "a": "C",
+        "b": "F",
+        "kind": "access"
+      },
+      {
+        "a": "G",
+        "b": "H",
+        "kind": "access"
+      },
+      {
+        "a": "G",
+        "b": "F",
+        "kind": "access"
+      },
+      {
+        "a": "F",
+        "b": "I",
+        "kind": "access"
+      },
+      {
+        "a": "A",
+        "b": "X",
+        "kind": "access"
+      },
+      {
+        "a": "D",
+        "b": "H",
+        "kind": "access"
+      },
+      {
+        "a": "D",
+        "b": "X",
+        "kind": "access"
+      },
+      {
+        "a": "H",
+        "b": "X",
+        "kind": "access"
+      },
+      {
+        "a": "I",
+        "b": "X",
+        "kind": "access"
+      }
+    ],
+    "groups": [],
+    "origins": [
+      "X"
+    ],
+    "settings": {
+      "visualLayer": false,
+      "countSelf": false,
+      "colourBy": "group"
+    },
+    "scenarios": [
+      {
+        "id": "base",
+        "name": "Base",
+        "nodes": [
+          {
+            "id": "M",
+            "label": "M",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "L",
+            "label": "L",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "K",
+            "label": "K",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "Q",
+            "label": "Q",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "O",
+            "label": "O",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "P",
+            "label": "P",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "N",
+            "label": "N",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "E",
+            "label": "E",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "T",
+            "label": "T",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "R",
+            "label": "R",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "S",
+            "label": "S",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "J",
+            "label": "J",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "F",
+            "label": "F",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "A",
+            "label": "A",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "D",
+            "label": "D",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "G",
+            "label": "G",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "H",
+            "label": "H",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "I",
+            "label": "I",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "X",
+            "label": "X",
+            "x": 0,
+            "y": 0,
+            "group": null,
+            "exterior": true
+          }
+        ],
+        "links": [
+          {
+            "a": "M",
+            "b": "L",
+            "kind": "access"
+          },
+          {
+            "a": "L",
+            "b": "K",
+            "kind": "access"
+          },
+          {
+            "a": "K",
+            "b": "Q",
+            "kind": "access"
+          },
+          {
+            "a": "O",
+            "b": "Q",
+            "kind": "access"
+          },
+          {
+            "a": "Q",
+            "b": "P",
+            "kind": "access"
+          },
+          {
+            "a": "N",
+            "b": "Q",
+            "kind": "access"
+          },
+          {
+            "a": "Q",
+            "b": "C",
+            "kind": "access"
+          },
+          {
+            "a": "C",
+            "b": "E",
+            "kind": "access"
+          },
+          {
+            "a": "T",
+            "b": "R",
+            "kind": "access"
+          },
+          {
+            "a": "S",
+            "b": "R",
+            "kind": "access"
+          },
+          {
+            "a": "J",
+            "b": "B",
+            "kind": "access"
+          },
+          {
+            "a": "J",
+            "b": "F",
+            "kind": "access"
+          },
+          {
+            "a": "B",
+            "b": "R",
+            "kind": "access"
+          },
+          {
+            "a": "B",
+            "b": "C",
+            "kind": "access"
+          },
+          {
+            "a": "B",
+            "b": "A",
+            "kind": "access"
+          },
+          {
+            "a": "R",
+            "b": "D",
+            "kind": "access"
+          },
+          {
+            "a": "C",
+            "b": "D",
+            "kind": "access"
+          },
+          {
+            "a": "C",
+            "b": "F",
+            "kind": "access"
+          },
+          {
+            "a": "G",
+            "b": "H",
+            "kind": "access"
+          },
+          {
+            "a": "G",
+            "b": "F",
+            "kind": "access"
+          },
+          {
+            "a": "F",
+            "b": "I",
+            "kind": "access"
+          },
+          {
+            "a": "A",
+            "b": "X",
+            "kind": "access"
+          },
+          {
+            "a": "D",
+            "b": "H",
+            "kind": "access"
+          },
+          {
+            "a": "D",
+            "b": "X",
+            "kind": "access"
+          },
+          {
+            "a": "H",
+            "b": "X",
+            "kind": "access"
+          },
+          {
+            "a": "I",
+            "b": "X",
+            "kind": "access"
+          }
+        ],
+        "origins": [
+          "X"
+        ]
+      },
+      {
+        "id": "opt",
+        "name": "Closed garden door",
+        "nodes": [
+          {
+            "id": "M",
+            "label": "M",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "L",
+            "label": "L",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "K",
+            "label": "K",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "Q",
+            "label": "Q",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "O",
+            "label": "O",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "P",
+            "label": "P",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "N",
+            "label": "N",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "E",
+            "label": "E",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "T",
+            "label": "T",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "R",
+            "label": "R",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "S",
+            "label": "S",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "J",
+            "label": "J",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "F",
+            "label": "F",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "A",
+            "label": "A",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "D",
+            "label": "D",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "G",
+            "label": "G",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "H",
+            "label": "H",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "I",
+            "label": "I",
+            "x": 0,
+            "y": 0,
+            "group": null
+          },
+          {
+            "id": "X",
+            "label": "X",
+            "x": 0,
+            "y": 0,
+            "group": null,
+            "exterior": true
+          },
+          {
+            "id": "Z",
+            "label": "Z",
+            "x": 0,
+            "y": 0,
+            "group": null
+          }
+        ],
+        "links": [
+          {
+            "a": "M",
+            "b": "L",
+            "kind": "access"
+          },
+          {
+            "a": "L",
+            "b": "K",
+            "kind": "access"
+          },
+          {
+            "a": "K",
+            "b": "Q",
+            "kind": "access"
+          },
+          {
+            "a": "O",
+            "b": "Q",
+            "kind": "access"
+          },
+          {
+            "a": "Q",
+            "b": "P",
+            "kind": "access"
+          },
+          {
+            "a": "N",
+            "b": "Q",
+            "kind": "access"
+          },
+          {
+            "a": "Q",
+            "b": "C",
+            "kind": "access"
+          },
+          {
+            "a": "C",
+            "b": "E",
+            "kind": "access"
+          },
+          {
+            "a": "T",
+            "b": "R",
+            "kind": "access"
+          },
+          {
+            "a": "S",
+            "b": "R",
+            "kind": "access"
+          },
+          {
+            "a": "J",
+            "b": "B",
+            "kind": "access"
+          },
+          {
+            "a": "J",
+            "b": "F",
+            "kind": "access"
+          },
+          {
+            "a": "B",
+            "b": "R",
+            "kind": "access"
+          },
+          {
+            "a": "B",
+            "b": "C",
+            "kind": "access"
+          },
+          {
+            "a": "B",
+            "b": "A",
+            "kind": "access"
+          },
+          {
+            "a": "R",
+            "b": "D",
+            "kind": "access"
+          },
+          {
+            "a": "C",
+            "b": "D",
+            "kind": "access"
+          },
+          {
+            "a": "C",
+            "b": "F",
+            "kind": "access"
+          },
+          {
+            "a": "G",
+            "b": "H",
+            "kind": "access"
+          },
+          {
+            "a": "G",
+            "b": "F",
+            "kind": "access"
+          },
+          {
+            "a": "F",
+            "b": "I",
+            "kind": "access"
+          },
+          {
+            "a": "D",
+            "b": "H",
+            "kind": "access"
+          },
+          {
+            "a": "D",
+            "b": "X",
+            "kind": "access"
+          },
+          {
+            "a": "H",
+            "b": "X",
+            "kind": "access"
+          },
+          {
+            "a": "I",
+            "b": "X",
+            "kind": "access"
+          },
+          {
+            "a": "B",
+            "b": "Z",
+            "kind": "access"
+          }
+        ],
+        "origins": [
+          "X"
+        ]
+      }
+    ],
+    "activeScenario": "base"
+  },
+  "expected": {
+    "nodes": {
+      "A": {
+        "component_size": 21,
+        "depth": 1,
+        "td": 59,
+        "md": 2.95,
+        "ra": 0.205263,
+        "rra": 0.935014,
+        "integration": 1.069502,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": true
+      },
+      "B": {
+        "component_size": 21,
+        "depth": 2,
+        "td": 48,
+        "md": 2.4,
+        "ra": 0.147368,
+        "rra": 0.671292,
+        "integration": 1.489664,
+        "type": "D",
+        "visibility": 4,
+        "view_outside": false
+      },
+      "C": {
+        "component_size": 21,
+        "depth": 2,
+        "td": 40,
+        "md": 2.0,
+        "ra": 0.105263,
+        "rra": 0.479495,
+        "integration": 2.085529,
+        "type": "D",
+        "visibility": 5,
+        "view_outside": false
+      },
+      "D": {
+        "component_size": 21,
+        "depth": 1,
+        "td": 46,
+        "md": 2.3,
+        "ra": 0.136842,
+        "rra": 0.623343,
+        "integration": 1.604253,
+        "type": "D",
+        "visibility": 4,
+        "view_outside": true
+      },
+      "E": {
+        "component_size": 21,
+        "depth": 3,
+        "td": 59,
+        "md": 2.95,
+        "ra": 0.205263,
+        "rra": 0.935014,
+        "integration": 1.069502,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "F": {
+        "component_size": 21,
+        "depth": 2,
+        "td": 51,
+        "md": 2.55,
+        "ra": 0.163158,
+        "rra": 0.743217,
+        "integration": 1.345503,
+        "type": "D",
+        "visibility": 4,
+        "view_outside": false
+      },
+      "G": {
+        "component_size": 21,
+        "depth": 2,
+        "td": 62,
+        "md": 3.1,
+        "ra": 0.221053,
+        "rra": 1.006939,
+        "integration": 0.993109,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "H": {
+        "component_size": 21,
+        "depth": 1,
+        "td": 58,
+        "md": 2.9,
+        "ra": 0.2,
+        "rra": 0.91104,
+        "integration": 1.097647,
+        "type": "D",
+        "visibility": 3,
+        "view_outside": true
+      },
+      "I": {
+        "component_size": 21,
+        "depth": 1,
+        "td": 61,
+        "md": 3.05,
+        "ra": 0.215789,
+        "rra": 0.982964,
+        "integration": 1.017331,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": true
+      },
+      "J": {
+        "component_size": 21,
+        "depth": 3,
+        "td": 60,
+        "md": 3.0,
+        "ra": 0.210526,
+        "rra": 0.958989,
+        "integration": 1.042765,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "K": {
+        "component_size": 21,
+        "depth": 4,
+        "td": 62,
+        "md": 3.1,
+        "ra": 0.221053,
+        "rra": 1.006939,
+        "integration": 0.993109,
+        "type": "B",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "L": {
+        "component_size": 21,
+        "depth": 5,
+        "td": 79,
+        "md": 3.95,
+        "ra": 0.310526,
+        "rra": 1.414509,
+        "integration": 0.706959,
+        "type": "B",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "M": {
+        "component_size": 21,
+        "depth": 6,
+        "td": 98,
+        "md": 4.9,
+        "ra": 0.410526,
+        "rra": 1.870029,
+        "integration": 0.534751,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "N": {
+        "component_size": 21,
+        "depth": 4,
+        "td": 66,
+        "md": 3.3,
+        "ra": 0.242105,
+        "rra": 1.102837,
+        "integration": 0.906752,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "O": {
+        "component_size": 21,
+        "depth": 4,
+        "td": 66,
+        "md": 3.3,
+        "ra": 0.242105,
+        "rra": 1.102837,
+        "integration": 0.906752,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "P": {
+        "component_size": 21,
+        "depth": 4,
+        "td": 66,
+        "md": 3.3,
+        "ra": 0.242105,
+        "rra": 1.102837,
+        "integration": 0.906752,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "Q": {
+        "component_size": 21,
+        "depth": 3,
+        "td": 47,
+        "md": 2.35,
+        "ra": 0.142105,
+        "rra": 0.647318,
+        "integration": 1.544837,
+        "type": "B",
+        "visibility": 5,
+        "view_outside": false
+      },
+      "R": {
+        "component_size": 21,
+        "depth": 2,
+        "td": 56,
+        "md": 2.8,
+        "ra": 0.189474,
+        "rra": 0.86309,
+        "integration": 1.158627,
+        "type": "C",
+        "visibility": 4,
+        "view_outside": false
+      },
+      "S": {
+        "component_size": 21,
+        "depth": 3,
+        "td": 75,
+        "md": 3.75,
+        "ra": 0.289474,
+        "rra": 1.31861,
+        "integration": 0.758374,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "T": {
+        "component_size": 21,
+        "depth": 3,
+        "td": 75,
+        "md": 3.75,
+        "ra": 0.289474,
+        "rra": 1.31861,
+        "integration": 0.758374,
+        "type": "A",
+        "visibility": 1,
+        "view_outside": false
+      },
+      "X": {
+        "component_size": 21,
+        "depth": 0,
+        "td": 56,
+        "md": 2.8,
+        "ra": 0.189474,
+        "rra": 0.86309,
+        "integration": 1.158627,
+        "type": "D",
+        "visibility": 4,
+        "view_outside": false
+      }
+    },
+    "summary": {
+      "spaces": 20,
+      "access_links": 26,
+      "visual_links": 0,
+      "components": 1,
+      "max_depth": 6,
+      "mean_md": 3.085,
+      "mean_integration": 1.099505,
+      "types": {
+        "A": 7,
+        "B": 3,
+        "C": 5,
+        "D": 5
+      },
+      "visual_relations": 48,
+      "spaces_with_view_outside": 4
+    }
+  },
+  "expected_compare": {
+    "rows": {
+      "A": {
+        "status": null,
+        "pct_a": 60.526316,
+        "pct_b": 30.0,
+        "d_depth": 3,
+        "d_integration": -0.151135
+      },
+      "B": {
+        "status": null,
+        "pct_a": 84.210526,
+        "pct_b": 90.0,
+        "d_depth": 1,
+        "d_integration": 0.06206
+      },
+      "C": {
+        "status": null,
+        "pct_a": 100.0,
+        "pct_b": 100.0,
+        "d_depth": 0,
+        "d_integration": 0.057328
+      },
+      "D": {
+        "status": null,
+        "pct_a": 94.736842,
+        "pct_b": 90.0,
+        "d_depth": 0,
+        "d_integration": -0.052529
+      },
+      "E": {
+        "status": null,
+        "pct_a": 60.526316,
+        "pct_b": 67.5,
+        "d_depth": 0,
+        "d_integration": 0.028059
+      },
+      "F": {
+        "status": null,
+        "pct_a": 78.947368,
+        "pct_b": 80.0,
+        "d_depth": 0,
+        "d_integration": 0.018133
+      },
+      "G": {
+        "status": null,
+        "pct_a": 39.473684,
+        "pct_b": 47.5,
+        "d_depth": 0,
+        "d_integration": -0.014848
+      },
+      "H": {
+        "status": null,
+        "pct_a": 68.421053,
+        "pct_b": 60.0,
+        "d_depth": 0,
+        "d_integration": -0.051135
+      },
+      "I": {
+        "status": null,
+        "pct_a": 47.368421,
+        "pct_b": 47.5,
+        "d_depth": 0,
+        "d_integration": -0.03907
+      },
+      "J": {
+        "status": null,
+        "pct_a": 52.631579,
+        "pct_b": 67.5,
+        "d_depth": 0,
+        "d_integration": 0.054796
+      },
+      "K": {
+        "status": null,
+        "pct_a": 39.473684,
+        "pct_b": 55.0,
+        "d_depth": 0,
+        "d_integration": 0.006891
+      },
+      "L": {
+        "status": null,
+        "pct_a": 5.263158,
+        "pct_b": 5.0,
+        "d_depth": 0,
+        "d_integration": 0.007327
+      },
+      "M": {
+        "status": null,
+        "pct_a": 0.0,
+        "pct_b": 0.0,
+        "d_depth": 0,
+        "d_integration": 0.007418
+      },
+      "N": {
+        "status": null,
+        "pct_a": 26.315789,
+        "pct_b": 30.0,
+        "d_depth": 0,
+        "d_integration": 0.011615
+      },
+      "O": {
+        "status": null,
+        "pct_a": 26.315789,
+        "pct_b": 30.0,
+        "d_depth": 0,
+        "d_integration": 0.011615
+      },
+      "P": {
+        "status": null,
+        "pct_a": 26.315789,
+        "pct_b": 30.0,
+        "d_depth": 0,
+        "d_integration": 0.011615
+      },
+      "Q": {
+        "status": null,
+        "pct_a": 89.473684,
+        "pct_b": 90.0,
+        "d_depth": 0,
+        "d_integration": 0.006887
+      },
+      "R": {
+        "status": null,
+        "pct_a": 73.684211,
+        "pct_b": 75.0,
+        "d_depth": 0,
+        "d_integration": 0.057589
+      },
+      "S": {
+        "status": null,
+        "pct_a": 13.157895,
+        "pct_b": 12.5,
+        "d_depth": 0,
+        "d_integration": 0.0311
+      },
+      "T": {
+        "status": null,
+        "pct_a": 13.157895,
+        "pct_b": 12.5,
+        "d_depth": 0,
+        "d_integration": 0.0311
+      },
+      "X": {
+        "status": null,
+        "pct_a": null,
+        "pct_b": null,
+        "d_depth": 0,
+        "d_integration": -0.112115
+      },
+      "Z": {
+        "status": "added",
+        "pct_a": null,
+        "pct_b": 30.0,
+        "d_depth": null,
+        "d_integration": null
+      }
+    },
+    "mean_depth_from_origins": [
+      2.8,
+      3.047619
+    ],
+    "type_shares_b": {
+      "A": 0.428571,
+      "B": 0.142857,
+      "C": 0.190476,
+      "D": 0.238095
+    }
+  }
+}

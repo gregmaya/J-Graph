@@ -133,6 +133,30 @@
   },
   "expected": {
     "nodes": {
+      "a": {
+        "component_size": 9,
+        "depth": 0,
+        "td": 27,
+        "md": 3.375,
+        "ra": 0.678571,
+        "rra": 2.141998,
+        "integration": 0.466854,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
+      "b": {
+        "component_size": 9,
+        "depth": 1,
+        "td": 27,
+        "md": 3.375,
+        "ra": 0.678571,
+        "rra": 2.141998,
+        "integration": 0.466854,
+        "type": "C",
+        "visibility": 2,
+        "view_outside": false
+      },
       "c": {
         "component_size": 9,
         "depth": 1,
@@ -145,15 +169,15 @@
         "visibility": 3,
         "view_outside": false
       },
-      "f": {
+      "d": {
         "component_size": 9,
-        "depth": 5,
-        "td": 22,
-        "md": 2.75,
-        "ra": 0.5,
-        "rra": 1.578314,
-        "integration": 0.633587,
-        "type": "C",
+        "depth": 4,
+        "td": 18,
+        "md": 2.25,
+        "ra": 0.357143,
+        "rra": 1.127367,
+        "integration": 0.887022,
+        "type": "D",
         "visibility": 3,
         "view_outside": false
       },
@@ -169,28 +193,16 @@
         "visibility": 2,
         "view_outside": false
       },
-      "d": {
+      "f": {
         "component_size": 9,
-        "depth": 4,
-        "td": 18,
-        "md": 2.25,
-        "ra": 0.357143,
-        "rra": 1.127367,
-        "integration": 0.887022,
-        "type": "D",
-        "visibility": 3,
-        "view_outside": false
-      },
-      "a": {
-        "component_size": 9,
-        "depth": 0,
-        "td": 27,
-        "md": 3.375,
-        "ra": 0.678571,
-        "rra": 2.141998,
-        "integration": 0.466854,
+        "depth": 5,
+        "td": 22,
+        "md": 2.75,
+        "ra": 0.5,
+        "rra": 1.578314,
+        "integration": 0.633587,
         "type": "C",
-        "visibility": 2,
+        "visibility": 3,
         "view_outside": false
       },
       "m1": {
@@ -227,18 +239,6 @@
         "integration": 0.422392,
         "type": "A",
         "visibility": 1,
-        "view_outside": false
-      },
-      "b": {
-        "component_size": 9,
-        "depth": 1,
-        "td": 27,
-        "md": 3.375,
-        "ra": 0.678571,
-        "rra": 2.141998,
-        "integration": 0.466854,
-        "type": "C",
-        "visibility": 2,
         "view_outside": false
       }
     },

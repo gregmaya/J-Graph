@@ -93,3 +93,10 @@ Multiple floors, control/choice, second grouping axis, share-by-link, Spanish, P
 - ~~Casa Río Frío plan image~~ — supplied 2026-12-05 (from the 2019 workshop slides); spaces placed per the labelled plan on slide 23.
 - References list to be checked against the originals before release.
 - ~~Enable GitHub Pages~~ — done; the deploy workflow runs on `main`.
+
+## Additions after v1 (2026-12-05, requested by Greg)
+
+- **Scenarios** (pulls forward pipeline item 8): named variants of the graph on the same plan (doors, spaces, origins). Stored in the same `.jgraph.json` (`scenarios`, `activeScenario`; still `format: 1` — the top-level graph is the active scenario, so older readers keep working).
+- **Comparison view**: two J-graphs on a shared scale, the plan with added/removed links, a Δ table (depth, integration, integration rank) and a summary that keeps to size-independent measures (integration, RRA, rank percentile, type shares, links per space; size-dependent rows marked †). Colour by group, integration, depth, change in rank, or none. Cross-checked by `fixtures/scenarios-pair.json` in both TypeScript and Python (`jgraph.compare`).
+- **Colour by "None"** in the main view.
+- **Group assignment for several spaces**: shift-drag box selection in the plan and J-graph, Ctrl/⌘-A, "assign selection" and "select members" buttons per group, and the multi-selection group menu (which previously did nothing).

@@ -23,6 +23,7 @@
   let drag: { id: string; dx: number; dy: number; moved: boolean } | null = null;
   let linking = $state<{ from: string; x: number; y: number } | null>(null);
   let bgDown: { x: number; y: number } | null = null;
+  let sbox = $state<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
 
   export function fit() {
     // fit the plan and every space (spaces such as the exterior may sit off the image)
@@ -52,7 +53,7 @@
       if (e.contentRect.width > 0) box = { w: e.contentRect.width, h: e.contentRect.height };
     });
     ro.observe(svgEl!);
-    const off = attachPanZoom(svgEl!, vp, (e) => isBg(e.target) && (store.mode !== 'add' || e.button === 1));
+    const off = attachPanZoom(svgEl!, vp, (e) => isBg(e.target) && !e.shiftKey && (store.mode !== 'add' || e.button === 1));
     return () => {
       ro.disconnect();
       off();
@@ -83,6 +84,12 @@
   }
 
   function move(e: PointerEvent) {
+    if (sbox) {
+      const pt = toSvg(svgEl!, e.clientX, e.clientY);
+      sbox.x1 = pt.x;
+      sbox.y1 = pt.y;
+      return;
+    }
     if (drag) {
       const pt = toSvg(svgEl!, e.clientX, e.clientY);
       const n = store.project.nodes.find((x) => x.id === drag!.id);
@@ -99,6 +106,17 @@
   }
 
   function up(e: PointerEvent) {
+    if (sbox) {
+      const [x0, x1] = [Math.min(sbox.x0, sbox.x1), Math.max(sbox.x0, sbox.x1)];
+      const [y0, y1] = [Math.min(sbox.y0, sbox.y1), Math.max(sbox.y0, sbox.y1)];
+      if (x1 - x0 > 2 * unit || y1 - y0 > 2 * unit) {
+        const ids = store.project.nodes.filter((n) => n.x >= x0 && n.x <= x1 && n.y >= y0 && n.y <= y1).map((n) => n.id);
+        store.selectMany(ids, true);
+      }
+      sbox = null;
+      bgDown = null;
+      return;
+    }
     if (drag) {
       if (!drag.moved) store.discardCheckpoint();
       drag = null;
@@ -126,6 +144,11 @@
 
   function bgPointerDown(e: PointerEvent) {
     bgDown = { x: e.clientX, y: e.clientY };
+    if (e.shiftKey && !store.pickOrigins) {
+      const pt = toSvg(svgEl!, e.clientX, e.clientY);
+      sbox = { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
+      svgEl!.setPointerCapture(e.pointerId);
+    }
   }
 
   function linkDown(e: PointerEvent, l: GLink) {
@@ -222,6 +245,20 @@
       </g>
     {/each}
   </g>
+  {#if sbox}
+    <rect
+      data-ui
+      x={Math.min(sbox.x0, sbox.x1)}
+      y={Math.min(sbox.y0, sbox.y1)}
+      width={Math.abs(sbox.x1 - sbox.x0)}
+      height={Math.abs(sbox.y1 - sbox.y0)}
+      fill="#e07a1f22"
+      stroke="#e07a1f"
+      stroke-width={unit}
+      stroke-dasharray={`${4 * unit} ${3 * unit}`}
+      pointer-events="none"
+    />
+  {/if}
 </svg>
 
 <style>

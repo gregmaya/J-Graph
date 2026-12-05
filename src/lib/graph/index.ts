@@ -7,3 +7,5 @@ export * from './summary';
 export * from './layout';
 export * from './project';
 export * from './csv';
+export * from './scenarios';
+export * from './compare';

@@ -25,14 +25,23 @@
     <div class="g">
       <input type="color" value={g.color} disabled={store.readonly} onchange={(e) => recolour(g.id, (e.target as HTMLInputElement).value)} aria-label="Colour" />
       <input class="name" value={g.name} disabled={store.readonly} onchange={(e) => rename(g.id, (e.target as HTMLInputElement).value)} aria-label="Name" />
-      <span class="n">{count(g.id)}</span>
+      <button class="cnt" onclick={() => store.selectGroup(g.id)} title={t.selectMembers} aria-label={`${t.selectMembers}: ${g.name}`}>{count(g.id)}</button>
+      {#if !store.readonly && store.selected.length}
+        <button class="as" onclick={() => store.assignGroup(store.selected, g.id)} title={t.assignSelection(store.selected.length)}>← {store.selected.length}</button>
+      {/if}
       {#if !store.readonly}
         <button class="rm" onclick={() => store.removeGroup(g.id)} aria-label={t.removeGroup} title={t.removeGroup}>×</button>
       {/if}
     </div>
   {/each}
   {#if !store.readonly}
-    <button onclick={() => store.addGroup()}>+ {t.addGroup}</button>
+    <div class="foot">
+      <button onclick={() => store.addGroup()}>+ {t.addGroup}</button>
+      {#if store.selected.length && p.nodes.some((n) => store.selected.includes(n.id) && n.group)}
+        <button class="as" onclick={() => store.assignGroup(store.selected, null)}>{t.noGroup} ← {store.selected.length}</button>
+      {/if}
+    </div>
+    <p class="muted small">{t.boxSelectHint}</p>
   {/if}
 </section>
 
@@ -54,12 +63,27 @@
     flex: 1;
     min-width: 0;
   }
-  .n {
+  .cnt {
     font-family: var(--mono);
     font-size: 11px;
     color: #777;
-    width: 2em;
+    min-width: 2.4em;
     text-align: right;
+    border: 0;
+    padding: 0 2px;
+    text-decoration: underline dotted;
+  }
+  .as {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 6px;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .foot {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
   }
   .rm {
     border: 0;
