@@ -9,7 +9,7 @@
     {
       "id": "spain-provinces",
       "title": "Spain: provinces by shared border",
-      "description": "47 mainland provinces; two are linked when they share a land border. Labels are the ISO codes (M Madrid, B Barcelona, SE Sevilla…). Root: Madrid. Coloured by autonomous community.",
+      "description": "Spain's 50 provinces and its two cities in Africa (Ceuta, Melilla). Two are linked when they share a land border; the islands, Ceuta and Melilla are joined to the nearest land by visual links (sea crossings), which don't change the measures. Labels are the ISO codes (M Madrid, B Barcelona, SE Sevilla…). Root: Madrid. Coloured by autonomous community. The Canaries are in an inset.",
       "source": {
         "name": "Natural Earth",
         "url": "https://www.naturalearthdata.com/"
@@ -21,13 +21,13 @@
           "id": "map",
           "path": "territories/spain-provinces.png",
           "width": 1100,
-          "height": 904
+          "height": 934
         }
       ],
       "bounds": {
-        "west": -9.6,
-        "south": 35.8,
-        "east": 3.6,
+        "west": -9.9,
+        "south": 34.6,
+        "east": 4.6,
         "north": 44.0
       },
       "projection": "EPSG:3857",
@@ -36,13 +36,14 @@
       "tags": [
         "map",
         "Spain",
-        "borders"
+        "borders",
+        "islands"
       ],
       "rootHint": null,
       "category": "territories",
       "project": "territories/spain-provinces.jgraph.json",
       "stats": {
-        "spaces": 47,
+        "spaces": 52,
         "links": 110,
         "floors": 1
       }
@@ -50,7 +51,7 @@
     {
       "id": "spain-communities",
       "title": "Spain: autonomous communities by shared border",
-      "description": "The 15 mainland autonomous communities, linked where they share a land border. Labels are the ISO codes (MD Madrid, CT Cataluña, AN Andalucía…). Root: Madrid.",
+      "description": "Spain's 17 autonomous communities and 2 autonomous cities, linked where they share a land border; the islands, Ceuta and Melilla are joined to the nearest land by visual links (sea crossings). Labels are the ISO codes (MD Madrid, CT Cataluña, AN Andalucía, IB Baleares…). Root: Madrid.",
       "source": {
         "name": "Natural Earth",
         "url": "https://www.naturalearthdata.com/"
@@ -62,13 +63,13 @@
           "id": "map",
           "path": "territories/spain-communities.png",
           "width": 1100,
-          "height": 904
+          "height": 934
         }
       ],
       "bounds": {
-        "west": -9.6,
-        "south": 35.8,
-        "east": 3.6,
+        "west": -9.9,
+        "south": 34.6,
+        "east": 4.6,
         "north": 44.0
       },
       "projection": "EPSG:3857",
@@ -77,13 +78,14 @@
       "tags": [
         "map",
         "Spain",
-        "borders"
+        "borders",
+        "islands"
       ],
       "rootHint": null,
       "category": "territories",
       "project": "territories/spain-communities.jgraph.json",
       "stats": {
-        "spaces": 15,
+        "spaces": 19,
         "links": 29,
         "floors": 1
       }
@@ -91,7 +93,7 @@
     {
       "id": "colombia-departments",
       "title": "Colombia: departments by shared border",
-      "description": "32 mainland departments and Bogotá (DC), linked where they share a land border. Labels are the ISO codes (ANT Antioquia, VAC Valle del Cauca, CUN Cundinamarca…). Root: Bogotá.",
+      "description": "32 departments and Bogotá (DC), linked where they share a land border; San Andrés y Providencia (SAP, in an inset) is joined to the nearest land by a visual link (a sea crossing). Labels are the ISO codes (ANT Antioquia, VAC Valle del Cauca, CUN Cundinamarca…). Root: Bogotá.",
       "source": {
         "name": "Natural Earth",
         "url": "https://www.naturalearthdata.com/"
@@ -118,13 +120,14 @@
       "tags": [
         "map",
         "Colombia",
-        "borders"
+        "borders",
+        "islands"
       ],
       "rootHint": null,
       "category": "territories",
       "project": "territories/colombia-departments.jgraph.json",
       "stats": {
-        "spaces": 32,
+        "spaces": 33,
         "links": 71,
         "floors": 1
       }
@@ -132,7 +135,7 @@
     {
       "id": "europe-countries",
       "title": "Europe: countries by land border",
-      "description": "43 European countries (Natural Earth's list), linked where they share a land border. Labels are ISO codes. Root: Germany; pick any other with Pick origins. The UK and Ireland border each other but not the continent, so they form a separate part of the graph.",
+      "description": "50 European countries (Natural Earth's list), linked where they share a land border; islands and island groups (the UK and Ireland, Iceland, Malta…) are joined to the nearest land by visual links (sea crossings), which don't change the measures. Labels are ISO codes. Root: Germany.",
       "source": {
         "name": "Natural Earth",
         "url": "https://www.naturalearthdata.com/"
@@ -159,13 +162,14 @@
       "tags": [
         "map",
         "Europe",
-        "borders"
+        "borders",
+        "islands"
       ],
       "rootHint": null,
       "category": "territories",
       "project": "territories/europe-countries.jgraph.json",
       "stats": {
-        "spaces": 43,
+        "spaces": 50,
         "links": 86,
         "floors": 1
       }

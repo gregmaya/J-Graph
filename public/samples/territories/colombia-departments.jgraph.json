@@ -229,6 +229,14 @@
       "floor": "f1"
     },
     {
+      "id": "SAP",
+      "label": "SAP",
+      "x": 73.2,
+      "y": 172.2,
+      "group": null,
+      "floor": "f1"
+    },
+    {
       "id": "SUC",
       "label": "SUC",
       "x": 280.2,
@@ -624,6 +632,11 @@
       "a": "TOL",
       "b": "VAC",
       "kind": "access"
+    },
+    {
+      "a": "BOL",
+      "b": "SAP",
+      "kind": "visual"
     }
   ],
   "groups": [],
@@ -631,7 +644,7 @@
     "DC"
   ],
   "settings": {
-    "visualLayer": false,
+    "visualLayer": true,
     "countSelf": false,
     "colourBy": "integration",
     "planOpacity": 0.9,

@@ -37,6 +37,14 @@
       "floor": "f1"
     },
     {
+      "id": "AX",
+      "label": "AX",
+      "x": 699.3,
+      "y": 446.5,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
       "id": "BA",
       "label": "BA",
       "x": 667.7,
@@ -125,6 +133,14 @@
       "floor": "f1"
     },
     {
+      "id": "FO",
+      "label": "FO",
+      "x": 298.4,
+      "y": 388.2,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
       "id": "FR",
       "label": "FR",
       "x": 434.0,
@@ -137,6 +153,14 @@
       "label": "GB",
       "x": 372.3,
       "y": 609.1,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "GG",
+      "label": "GG",
+      "x": 363.0,
+      "y": 727.0,
       "group": "g2",
       "floor": "f1"
     },
@@ -173,11 +197,35 @@
       "floor": "f1"
     },
     {
+      "id": "IM",
+      "label": "IM",
+      "x": 334.4,
+      "y": 611.7,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "IS",
+      "label": "IS",
+      "x": 127.4,
+      "y": 293.3,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
       "id": "IT",
       "label": "IT",
       "x": 589.7,
       "y": 875.6,
       "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "JE",
+      "label": "JE",
+      "x": 369.9,
+      "y": 732.7,
+      "group": "g2",
       "floor": "f1"
     },
     {
@@ -241,6 +289,14 @@
       "label": "MK",
       "x": 724.3,
       "y": 894.3,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "MT",
+      "label": "MT",
+      "x": 615.7,
+      "y": 1002.4,
       "group": "g3",
       "floor": "f1"
     },
@@ -787,6 +843,46 @@
       "a": "SK",
       "b": "UA",
       "kind": "access"
+    },
+    {
+      "a": "AX",
+      "b": "SE",
+      "kind": "visual"
+    },
+    {
+      "a": "FO",
+      "b": "GB",
+      "kind": "visual"
+    },
+    {
+      "a": "FO",
+      "b": "IS",
+      "kind": "visual"
+    },
+    {
+      "a": "FR",
+      "b": "GB",
+      "kind": "visual"
+    },
+    {
+      "a": "FR",
+      "b": "JE",
+      "kind": "visual"
+    },
+    {
+      "a": "GB",
+      "b": "IM",
+      "kind": "visual"
+    },
+    {
+      "a": "GG",
+      "b": "JE",
+      "kind": "visual"
+    },
+    {
+      "a": "IT",
+      "b": "MT",
+      "kind": "visual"
     }
   ],
   "groups": [
@@ -815,7 +911,7 @@
     "DE"
   ],
   "settings": {
-    "visualLayer": false,
+    "visualLayer": true,
     "countSelf": false,
     "colourBy": "group",
     "planOpacity": 0.9,

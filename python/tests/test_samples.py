@@ -105,3 +105,21 @@ def test_topojson_shared_arcs():
     areas = {p["id"]: (g, arcs) for p, g, arcs in decode(topo)}
     assert abs(areas["a"][0].area - 1) < 1e-9 and abs(areas["b"][0].area - 1) < 1e-9
     assert shared_arc_links(areas) == [("a", "b"), ("b", "c")]  # d touches c at a corner only
+
+
+def test_sea_links_join_islands_nearest_first():
+    pytest.importorskip("shapely")
+    from shapely.geometry import box
+
+    from samples.territories import sea_links
+
+    mainland = {"a": box(0, 0, 1, 1), "b": box(1, 0, 2, 1)}
+    islands = {"near": box(2.2, 0, 2.4, 0.2), "far": box(5, 0, 5.2, 0.2), "pair1": box(0, 3, 0.2, 3.2),
+               "pair2": box(0.2, 3, 0.4, 3.2)}
+    regions = {**mainland, **islands}
+    land = [("a", "b"), ("pair1", "pair2")]
+    vis = sea_links(regions, land)
+    assert len(vis) == 3                                   # four parts -> three crossings
+    assert ("b", "near") in vis                            # nearest land
+    assert ("far", "near") in vis                          # the far island hops via the near one
+    assert any("pair" in a or "pair" in b for a, b in vis)  # the island pair is joined once
