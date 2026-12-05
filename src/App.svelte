@@ -21,27 +21,22 @@
   import ScenarioBar from './components/ScenarioBar.svelte';
   import CompareView from './components/CompareView.svelte';
   import HomePage from './components/HomePage.svelte';
-  import SampleGallery from './components/SampleGallery.svelte';
+  import SamplePanel from './components/SamplePanel.svelte';
+  import { fetchManifest, loadSample } from './lib/samples';
   import AttributionLine from './components/AttributionLine.svelte';
   import SpaceCard from './components/SpaceCard.svelte';
   import FloorBar from './components/FloorBar.svelte';
 
-  type Route = 'home' | 'app' | 'methods' | 'embed' | 'samples';
+  type Route = 'home' | 'app' | 'methods' | 'embed';
   const routeOf = (h: string): Route =>
-    h.startsWith('#/methods')
-      ? 'methods'
-      : h.startsWith('#/app')
-        ? 'app'
-        : h.startsWith('#/embed')
-          ? 'embed'
-          : h.startsWith('#/samples')
-            ? 'samples'
-            : 'home';
+    h.startsWith('#/methods') ? 'methods' : h.startsWith('#/app') ? 'app' : h.startsWith('#/embed') ? 'embed' : 'home';
   /** Embed mode (#/embed): a compact, view-only J-Graph on the example. It never reads or writes the saved project. */
   const embedAtStart = location.hash.startsWith('#/embed');
   let route = $state<Route>(routeOf(location.hash));
   let tab = $state<'plan' | 'jgraph' | 'table' | 'info'>('plan');
   let showRefs = $state(false);
+  let showSamples = $state(false);
+  let topH = $state(0);
   let ready = $state(false);
   let planSvg = $state<SVGSVGElement>();
   let jSvg = $state<SVGSVGElement>();
@@ -87,8 +82,41 @@
       route = 'app';
       return;
     }
+    // #/samples (old gallery links) opens the tool with the sample panel
+    if (h.startsWith('#/samples')) {
+      history.replaceState(null, '', '#/app');
+      route = 'app';
+      showSamples = true;
+      return;
+    }
+    // #/app/sample/<id>: load that sample with its graph
+    const m = h.match(/^#\/app\/sample\/([\w-]+)/);
+    if (m) {
+      history.replaceState(null, '', '#/app');
+      route = 'app';
+      openSampleById(m[1]);
+      return;
+    }
     route = routeOf(h);
     if (route !== 'app') window.scrollTo(0, 0);
+  }
+
+  async function openSampleById(id: string) {
+    try {
+      const rec = (await fetchManifest()).samples.find((s) => s.id === id);
+      if (!rec) throw new Error(id);
+      useSample(await loadSample(rec, rec.stats.spaces ? 'graph' : 'blank'));
+    } catch {
+      alert(t.sampleLoadError);
+      showSamples = true;
+    }
+  }
+
+  function useSample(proj: Parameters<typeof store.load>[0]) {
+    if (p.nodes.length && !confirm(t.confirmReplace)) return;
+    store.load(proj);
+    showSamples = false;
+    if (route !== 'app') go('#/app');
   }
 
   const go = (r: '#/app' | '#/') => {
@@ -376,14 +404,6 @@
 
 {#if route === 'methods'}
   <MethodsPage />
-{:else if route === 'samples'}
-  <SampleGallery
-    onload={(proj) => {
-      if (p.nodes.length && !confirm(t.confirmReplace)) return;
-      store.load(proj);
-      go('#/app');
-    }}
-  />
 {:else if route === 'home'}
   {#if ready}
     <HomePage
@@ -402,7 +422,11 @@
         projectInput.click();
       }}
       oncontinue={() => go('#/app')}
-      onsamples={() => (location.hash = '#/samples')}
+      onsamples={() => {
+        showSamples = true;
+        go('#/app');
+      }}
+      onsample={(id) => (location.hash = `#/app/sample/${id}`)}
     />
   {/if}
 {:else}
@@ -414,7 +438,7 @@
         <nav><a href="https://gregmaya.github.io/J-Graph/#/example/casa-rio-frio" target="_blank" rel="noopener">{t.openFull} ↗</a></nav>
       </header>
     {:else}
-    <header class="top">
+    <header class="top" bind:clientHeight={topH}>
       <h1><a href="#/" title={t.home}>{t.appTitle}</a></h1>
       <input class="pname" value={p.name} aria-label={t.projectName} disabled={store.readonly} onchange={(e) => { const v = (e.target as HTMLInputElement).value.trim() || 'Untitled'; store.edit((pp) => { pp.name = v; }); }} />
       <nav>
@@ -426,7 +450,7 @@
             <button onclick={save}>{t.saveProject}</button>
             <hr />
             <button onclick={loadExample}>{t.loadExample}</button>
-            <button onclick={() => { closeMenus(); location.hash = '#/samples'; }}>{t.loadSampleMenu}</button>
+            <button onclick={() => { closeMenus(); showSamples = true; }}>{t.loadSampleMenu}</button>
           </div>
         </details>
         <details bind:this={exportMenu} class="menu">
@@ -582,10 +606,20 @@
     </main>
     {/if}
   </div>
+  {#if showSamples && route === 'app'}
+    <div class="sp-wrap" style:top="{topH}px"><SamplePanel onload={useSample} onclose={() => (showSamples = false)} /></div>
+  {/if}
   {#if showRefs}<ReferencesPanel onclose={() => (showRefs = false)} />{/if}
 {/if}
 
 <style>
+  .sp-wrap {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: min(430px, 100%);
+    z-index: 25;
+  }
   .app {
     height: 100vh;
     height: 100dvh;

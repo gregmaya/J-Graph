@@ -53,6 +53,13 @@ Details: [`docs/samples.md`](../../samples.md), [`docs/samples.schema.json`](../
   - pytest checks that the library check catches broken samples;
   - a Playwright test covers gallery → start from graph → exports → start blank → new project.
 
+### Samples as a panel in the tool (done)
+
+Greg (5 Dec): with 57 samples in four categories, a page of cards felt like a repository of samples rather than part of the tool. Now:
+- **File → Load a sample…** opens a panel over the plan: search, colour-tagged category chips, a level filter, a compact list grouped by category (title, spaces, level), and a preview (thumbnail, description, stats, attribution, **Start from the graph** / **Start blank**). Double-click a row to start from its graph. Esc closes it.
+- The home page shows three picks across scales (a flat, Casa Río Frío, Spain's communities) and **Browse all samples…**.
+- `#/app/sample/<id>` opens a sample directly; the old `#/samples` address opens the panel.
+
 ### PR 2: Everyday dwellings from ResPlan (~10 done; ~50 next)
 
 **Done (10 samples).** As built:

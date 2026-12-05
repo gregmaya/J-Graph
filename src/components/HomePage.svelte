@@ -3,6 +3,8 @@
   import { jGeometry, arc } from '../lib/jgraphGeometry';
   import { references } from '../lib/references';
   import { t } from '../lib/strings';
+  import { onMount } from 'svelte';
+  import { fetchManifest, samplesBase, type SampleRecord } from '../lib/samples';
   import example from '../../examples/casa-rio-frio.jgraph.json';
 
   let {
@@ -12,6 +14,7 @@
     onopen,
     oncontinue,
     onsamples,
+    onsample,
   }: {
     saved: { name: string; spaces: number } | null;
     onexample: () => void;
@@ -19,7 +22,23 @@
     onopen: () => void;
     oncontinue: () => void;
     onsamples: () => void;
+    onsample: (id: string) => void;
   } = $props();
+
+  // three picks across scales: a flat, a house, a country
+  const PICKS = ['resplan-06390', 'casa-rio-frio', 'spain-communities'];
+  let picks = $state<{ s: SampleRecord; color: string }[]>([]);
+  onMount(async () => {
+    try {
+      const m = await fetchManifest();
+      picks = PICKS.flatMap((id) => {
+        const s = m.samples.find((x) => x.id === id);
+        return s ? [{ s, color: m.categories.find((c) => c.id === s.category)?.color ?? '#777' }] : [];
+      });
+    } catch {
+      picks = [];
+    }
+  });
 
   const REPO = 'https://github.com/gregmaya/J-Graph';
   const COLAB = 'https://colab.research.google.com/github/gregmaya/J-Graph/blob/main/notebooks/jgraph_walkthrough.ipynb';
@@ -85,6 +104,25 @@
       {/each}
     </svg>
   </section>
+
+  {#if picks.length}
+    <section class="examples" aria-label={t.learnByExample}>
+      <div class="ex-hd">
+        <h2>{t.learnByExample}</h2>
+        <span class="muted">{t.learnByExampleNote}</span>
+        <button class="link" onclick={onsamples}>{t.browseAll}</button>
+      </div>
+      <div class="ex-row">
+        {#each picks as { s, color } (s.id)}
+          <button class="ex" style:--c={color} data-pick={s.id} onclick={() => onsample(s.id)}>
+            <img src={samplesBase() + s.thumbnail} alt="" />
+            <span class="ex-title">{s.title}</span>
+            <span class="ex-meta">{t.sampleStats(s.stats.spaces, s.stats.links, s.stats.floors)}</span>
+          </button>
+        {/each}
+      </div>
+    </section>
+  {/if}
 
   <div class="cols">
     <section>
@@ -166,6 +204,55 @@
     gap: 10px;
     margin-top: 24px;
     max-width: 440px;
+  }
+  .examples {
+    padding: 20px 0 24px;
+    border-bottom: 1px solid #ddd;
+  }
+  .ex-hd {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .ex-hd h2 {
+    margin: 0;
+  }
+  .ex-hd .link {
+    margin-left: auto;
+  }
+  .ex-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .ex {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 3px;
+    padding: 8px;
+    border-top: 3px solid var(--c);
+  }
+  .ex img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #fafafa;
+  }
+  .ex-title {
+    font-size: 13.5px;
+  }
+  .ex-meta {
+    font: 11.5px var(--mono);
+    opacity: 0.7;
+  }
+  @media (max-width: 700px) {
+    .ex-row {
+      grid-template-columns: 1fr;
+    }
   }
   .choice {
     display: flex;

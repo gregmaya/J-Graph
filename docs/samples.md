@@ -10,7 +10,7 @@ public/samples/
   <category>/manifest*.part.json  one per adapter (manifest.<adapter>.part.json when several share a category)
   <category>/<id>.jgraph.json     the sample's project
   <category>/<id>.png             background image(s)
-  <category>/<id>.thumb.png       gallery thumbnail
+  <category>/<id>.thumb.png       thumbnail (sample panel preview, home page)
   <category>/PROVENANCE.md        inputs, checksums, coverage notes
 ```
 
@@ -46,13 +46,13 @@ Schema: [`samples.schema.json`](samples.schema.json).
 | Key | Meaning |
 |---|---|
 | `id` | Unique, lowercase, `a-z0-9-`. |
-| `category` | One of `categories[].id`. The gallery shows only categories that have samples, so a new adapter needs no app change. Each category may set a `color` (`#rrggbb`), used to tag its chip and cards. |
+| `category` | One of `categories[].id`. The sample panel shows only categories that have samples, so a new adapter needs no app change. Each category may set a `color` (`#rrggbb`), used to tag its chip and list rows. |
 | `source`, `licence`, `attribution` | Where it came from, the SPDX-style licence id, and the line shown to people. **Required for every sample.** |
 | `project` | A `.jgraph.json` project (see [file-format.md](file-format.md)) with no embedded images: its `images` list is empty, and its floors refer to this sample's `images` by `imageId`. A project with no spaces makes a background-only sample. |
 | `images` | The background files, each with its pixel size. Several floors may use one image with different crops. |
 | `bounds`, `projection` | For map samples: the area the background covers (degrees) and how it was projected (`EPSG:3857`, Web Mercator fitted to the bounds). Otherwise `null`. |
-| `thumbnail` | A small PNG for the gallery. |
-| `stats` | Spaces, links and floors, for the gallery. |
+| `thumbnail` | A small PNG for the preview. |
+| `stats` | Spaces, links and floors, shown in the list and preview. |
 | `level`, `tags` | Optional filters. |
 | `rootHint` | For background-only samples: a note on where a J-graph would start (e.g. "the entrance at the bottom"). Samples with a graph use the project's `origins` instead. |
 

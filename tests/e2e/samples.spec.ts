@@ -2,62 +2,79 @@ import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import { BASE, ok, trackErrors } from './helpers';
 
-test('sample library: gallery, start from the graph or blank, attribution everywhere', async ({ page }) => {
+test('sample library: in-tool panel, start from the graph or blank, attribution everywhere', async ({ page }) => {
   const pg = page;
   const errs = trackErrors(pg);
   pg.on('dialog', (d) => d.accept());
-  await pg.goto(BASE + '#/');
-  await pg.getByRole('button', { name: /Start from a sample/ }).click();
-  await expect(pg).toHaveURL(/#\/samples/);
-  const card = pg.locator('[data-sample="casa-rio-frio"]');
-  await expect(card).toBeVisible();
-  ok((await card.textContent())!.includes('21 spaces · 26 links · 2 floors'), 'card shows stats');
-  ok((await card.textContent())!.includes('graph included'), 'card says a graph is included');
-  ok(await card.locator('img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), 'thumbnail loads');
+  const panel = pg.locator('aside.panel-s');
+  const row = (id: string) => panel.locator(`[data-sample="${id}"]`);
+  const preview = panel.locator('.preview');
+  const openPanel = async () => {
+    await pg.locator('header summary:has-text("File")').click();
+    await pg.getByRole('button', { name: 'Load a sample…' }).click();
+    await expect(panel).toBeVisible();
+  };
 
-  // categories: chips appear once there is more than one
-  const chips = pg.locator('.chips:not(.levels) [role=tab]');
-  await expect(pg.locator('.chips:not(.levels) [role=tab]')).toHaveText(['All', 'Canon buildings 1', 'Everyday dwellings 50', 'Territories 6']);
-  await chips.filter({ hasText: 'Everyday dwellings' }).click();
-  const flats = pg.locator('[data-sample^="resplan-"]');
+  // home: three picks across scales, and a way into the whole library
+  await pg.goto(BASE + '#/');
+  await expect(pg.locator('[data-pick]')).toHaveCount(3);
+  ok(await pg.locator('[data-pick] img').first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), 'pick thumbnail loads');
+  await pg.getByRole('button', { name: /Browse all samples/ }).click();
+  await expect(pg).toHaveURL(/#\/app/);
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.chips [role=tab]')).toHaveText(['All', 'Canon buildings', 'Everyday dwellings', 'Territories']);
+  await expect(panel.locator('h3')).toHaveCount(3);
+
+  // preview a sample: stats, thumbnail, attribution
+  await row('casa-rio-frio').click();
+  await expect(preview).toContainText('21 spaces · 26 links · 2 floors');
+  await expect(preview).toContainText('graph included');
+  ok(await preview.locator('img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), 'thumbnail loads');
+
+  // filters: category (colour-tagged), level, search
+  const chip = panel.locator('.cat-chip', { hasText: 'Everyday dwellings' });
+  await chip.click();
+  const flats = panel.locator('[data-sample^="resplan-"]');
   await expect(flats).toHaveCount(50);
-  // colour tags: the card's top border matches its category chip
-  const chipColour = await chips.filter({ hasText: 'Everyday dwellings' }).evaluate((e) => getComputedStyle(e).backgroundColor);
-  ok((await flats.first().evaluate((e) => getComputedStyle(e).borderTopColor)) === chipColour, 'card tagged with its category colour');
-  // level filter
-  await pg.locator('.levels [role=tab]', { hasText: 'Beginner' }).click();
+  await expect(row('casa-rio-frio')).toHaveCount(0);
+  const chipColour = await chip.evaluate((e) => getComputedStyle(e).backgroundColor);
+  await flats.first().click();
+  ok((await flats.first().evaluate((e) => getComputedStyle(e).borderLeftColor)) === chipColour, 'row tagged with its category colour');
+  await panel.getByLabel('Level').selectOption('beginner');
   const beginners = await flats.count();
   ok(beginners > 0 && beginners < 50, `level filter narrows the list (${beginners})`);
-  await pg.locator('.levels [role=tab]', { hasText: 'Any level' }).click();
-  await expect(pg.locator('[data-sample="casa-rio-frio"]')).toHaveCount(0);
-  const flat = flats.first();
-  ok((await flat.textContent())!.includes('ResPlan dataset'), 'dwelling credited to ResPlan');
-  const spaces = Number((await flat.locator('.stats').textContent())!.match(/(\d+) spaces/)![1]);
-  await flat.getByRole('button', { name: 'Start from the graph' }).click();
-  await expect(pg).toHaveURL(/#\/app/);
+  await panel.getByLabel('Level').selectOption('all');
+  await expect(preview).toContainText('ResPlan dataset');
+  const spaces = Number((await preview.locator('.stats').textContent())!.match(/(\d+) spaces/)![1]);
+  await preview.getByRole('button', { name: 'Start from the graph' }).click();
+  await expect(panel).toHaveCount(0);
   await pg.locator('.table-pane .drawer').click();
   await expect(pg.locator('tbody tr[data-row]')).toHaveCount(spaces);
   await expect(pg.locator('.plan-pane .attr')).toContainText('ResPlan');
   ok((await pg.locator('.notes').textContent())!.includes('exterior (default)'), 'flat starts from its exterior');
   await pg.locator('.table-pane .drawer').click();
-  await pg.goto(BASE + '#/samples');
 
-  // a map sample: regions by shared border, rooted at Madrid
-  await chips.filter({ hasText: 'Territories' }).click();
-  await pg.locator('[data-sample="spain-communities"]').getByRole('button', { name: 'Start from the graph' }).click();
-  await expect(pg).toHaveURL(/#\/app/);
+  // search, then a map sample: regions by shared border, rooted at Madrid
+  await openPanel();
+  await panel.getByLabel('Search samples').fill('spain communities');
+  await expect(panel.locator('[data-sample]')).toHaveCount(1);
+  await row('spain-communities').dblclick();
+  await expect(panel).toHaveCount(0);
   await expect(pg.locator('.notes')).toContainText('Origin: MD');
   await expect(pg.locator('.plan-pane .attr')).toContainText('Natural Earth');
-  await pg.goto(BASE + '#/samples');
-  await chips.filter({ hasText: 'All' }).click();
 
-  // start from the provided graph
-  await card.getByRole('button', { name: 'Start from the graph' }).click();
-  await expect(pg).toHaveURL(/#\/app/);
+  // deep link, and the old gallery address opens the panel
+  await pg.goto(BASE + '#/samples');
+  await expect(panel).toBeVisible();
+  await expect(pg).toHaveURL(/#\/app$/);
+  await pg.keyboard.press('Escape');
+  await expect(panel).toHaveCount(0);
+  await pg.goto(BASE + '#/app/sample/casa-rio-frio');
+  await expect(pg).toHaveURL(/#\/app$/);
+  await expect(pg.locator('.plan-pane .attr')).toContainText('Fundación Rogelio Salmona');
   await expect(pg.locator('tbody tr[data-row]')).toHaveCount(0); // drawer closed
   await pg.locator('.table-pane .drawer').click();
   await expect(pg.locator('tbody tr[data-row]')).toHaveCount(21);
-  await expect(pg.locator('.plan-pane .attr')).toContainText('Fundación Rogelio Salmona');
   ok((await pg.locator('.bar [role=tab]').count()) === 2, 'scenarios come with the graph');
 
   // exports carry the attribution
@@ -76,10 +93,10 @@ test('sample library: gallery, start from the graph or blank, attribution everyw
   ok(saved.attribution?.sample === 'casa-rio-frio' && saved.images.length === 1, 'saved project keeps attribution and image');
 
   // start blank: same plans, nothing drawn, still attributed
-  await pg.locator('header summary:has-text("File")').click();
-  await pg.getByRole('button', { name: 'Load a sample…' }).click();
-  await pg.locator('[data-sample="casa-rio-frio"]').getByRole('button', { name: 'Start blank' }).click();
-  await expect(pg).toHaveURL(/#\/app/);
+  await openPanel();
+  await row('casa-rio-frio').click();
+  await preview.getByRole('button', { name: 'Start blank' }).click();
+  await expect(panel).toHaveCount(0);
   await expect(pg.locator('tbody tr[data-row]')).toHaveCount(0);
   ok((await pg.locator('.floors [role=tab]').count()) === 2, 'blank start keeps both floors');
   ok(await pg.locator('svg[aria-label="Plan view"] image').count() === 1, 'and the plan image');

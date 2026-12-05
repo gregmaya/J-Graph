@@ -33,7 +33,7 @@ Roughly in priority order.
 
 ## Sample library
 
-In progress; plan in [`docs/superpowers/plans/2026-12-05-samples-plan.md`](superpowers/plans/2026-12-05-samples-plan.md). The format, the first sample (Casa Río Frío), the gallery and attribution are done. Next: everyday dwellings from ResPlan, then Swiss Dwellings, metros and territories.
+In progress; plan in [`docs/superpowers/plans/2026-12-05-samples-plan.md`](superpowers/plans/2026-12-05-samples-plan.md). Done: the format, attribution, an in-tool sample panel (search, category and level filters, preview) with three picks on the home page, Casa Río Frío, 50 ResPlan flats, and territories (Spain, Europe, Colombia, Madrid). Next: Denmark's municipalities (OpenStreetMap), then metros.
 
 ## Pipeline (from the brief, still open)
 

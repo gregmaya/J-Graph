@@ -20,11 +20,12 @@ Everything runs in your browser. Plan images are never uploaded.
 
 | Address | What |
 |---|---|
-| `#/` | Home page: context, credits, references; open the example, a new project, a file, or continue. |
+| `#/` | Home page: context, credits, references, three samples to learn from; open the example, a new project, a file, or continue. |
 | `#/app` | The tool. |
 | `#/example/casa-rio-frio` | The tool, with the example loaded. |
 | `#/methods` | Every formula and algorithm choice. |
-| `#/samples` | The sample library: plans to practise on, with or without a graph. |
+| `#/samples` | The tool, with the sample library panel open (File → Load a sample…). |
+| `#/app/sample/<id>` | The tool, with that sample and its graph loaded (ids in `public/samples/index.json`). |
 | `#/embed` | A small, view-only version for embedding (below). |
 
 ## Embedding

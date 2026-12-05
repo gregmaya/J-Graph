@@ -202,6 +202,12 @@ export const en = {
   startBlank: 'Start blank',
   sampleStats: (s: number, l: number, f: number) =>
     `${s} spaces · ${l} links${f > 1 ? ` · ${f} floors` : ''}`,
+  searchSamples: 'Search samples',
+  levelLabel: 'Level',
+  noSamplesMatch: 'No sample matches.',
+  learnByExample: 'Learn by example',
+  learnByExampleNote: 'Three samples across scales: a flat, a house, a country.',
+  browseAll: 'Browse all samples…',
   samplesLoading: 'Loading the library…',
   samplesError: 'The sample library could not be loaded.',
   sampleLoadError: 'This sample could not be loaded.',
