@@ -9,6 +9,8 @@
   let error = $state('');
   let busy = $state<string | null>(null);
   let cat = $state('all');
+  let level = $state('all');
+  const colourOf = (id: string) => manifest?.categories.find((c) => c.id === id)?.color ?? '#777777';
 
   onMount(async () => {
     try {
@@ -20,7 +22,9 @@
 
   // only categories that actually have samples, so a new adapter needs no app change
   const cats = $derived(manifest ? manifest.categories.filter((c) => manifest!.samples.some((s) => s.category === c.id)) : []);
-  const shown = $derived(manifest ? manifest.samples.filter((s) => cat === 'all' || s.category === cat) : []);
+  const inCat = $derived(manifest ? manifest.samples.filter((s) => cat === 'all' || s.category === cat) : []);
+  const levelsHere = $derived(['beginner', 'intermediate', 'advanced'].filter((l) => inCat.some((s) => s.level === l)));
+  const shown = $derived(inCat.filter((s) => level === 'all' || s.level === level));
 
   async function open(s: SampleRecord, start: SampleStart) {
     busy = s.id + start;
@@ -47,20 +51,41 @@
   {:else if !manifest}
     <p class="muted">{t.samplesLoading}</p>
   {:else}
-    {#if cats.length > 1}
-      <div class="chips" role="tablist" aria-label={t.samples}>
-        <button role="tab" class:on={cat === 'all'} aria-selected={cat === 'all'} onclick={() => (cat = 'all')}>{t.allCategories}</button>
-        {#each cats as c (c.id)}
-          <button role="tab" class:on={cat === c.id} aria-selected={cat === c.id} onclick={() => (cat = c.id)}>{c.title}</button>
-        {/each}
-      </div>
-    {/if}
+    <div class="filters">
+      {#if cats.length > 1}
+        <div class="chips" role="tablist" aria-label={t.samples}>
+          <button role="tab" class:on={cat === 'all'} aria-selected={cat === 'all'} onclick={() => { cat = 'all'; level = 'all'; }}>{t.allCategories}</button>
+          {#each cats as c (c.id)}
+            <button
+              role="tab"
+              class="cat-chip"
+              class:on={cat === c.id}
+              aria-selected={cat === c.id}
+              style:--c={c.color ?? '#777'}
+              onclick={() => { cat = c.id; level = 'all'; }}
+            ><span class="dot"></span>{c.title} <span class="n">{manifest.samples.filter((s) => s.category === c.id).length}</span></button>
+          {/each}
+        </div>
+      {/if}
+      {#if levelsHere.length > 1}
+        <div class="chips levels" role="tablist" aria-label="Level">
+          <button role="tab" class:on={level === 'all'} aria-selected={level === 'all'} onclick={() => (level = 'all')}>{t.allLevels}</button>
+          {#each levelsHere as l (l)}
+            <button role="tab" class:on={level === l} aria-selected={level === l} onclick={() => (level = l)}>{t.levels[l]}</button>
+          {/each}
+        </div>
+      {/if}
+      <span class="count muted">{t.shownOf(shown.length, manifest.samples.length)}</span>
+    </div>
     <ul class="grid">
       {#each shown as s (s.id)}
-        <li class="card" data-sample={s.id}>
+        <li class="card" data-sample={s.id} style:--c={colourOf(s.category)}>
           <img src={samplesBase() + s.thumbnail} alt="" loading="lazy" />
           <div class="body">
-            <span class="cat">{manifest.categories.find((c) => c.id === s.category)?.title}</span>
+            <span class="tagline">
+              <span class="cat">{manifest.categories.find((c) => c.id === s.category)?.title}</span>
+              {#if s.level}<span class="lvl">{t.levels[s.level]}</span>{/if}
+            </span>
             <h3>{s.title}</h3>
             {#if s.description}<p class="desc">{s.description}</p>{/if}
             <p class="stats">
@@ -119,15 +144,52 @@
   .lead {
     max-width: 680px;
   }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    margin: 14px 0;
+  }
   .chips {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
-    margin: 14px 0;
   }
   .chips button {
     font: 12.5px var(--mono);
     border-color: #bbb;
+  }
+  .cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-color: var(--c) !important;
+    color: var(--c);
+  }
+  .cat-chip .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .cat-chip .n {
+    opacity: 0.7;
+  }
+  .cat-chip.on,
+  .cat-chip.on:hover {
+    background: var(--c);
+    color: #fff;
+  }
+  .cat-chip.on .dot {
+    background: #fff;
+  }
+  .levels button {
+    font-size: 11.5px;
+    padding: 2px 8px;
+  }
+  .count {
+    font-size: 12px;
   }
   .grid {
     list-style: none;
@@ -138,6 +200,7 @@
   }
   .card {
     border: 1px solid #ddd;
+    border-top: 4px solid var(--c);
     display: flex;
     flex-direction: column;
   }
@@ -155,9 +218,22 @@
     gap: 4px;
     flex: 1;
   }
+  .tagline {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
   .cat {
     font: 11px var(--mono);
-    color: var(--accent);
+    color: #fff;
+    background: var(--c);
+    padding: 1px 6px;
+  }
+  .lvl {
+    font: 11px var(--mono);
+    color: var(--c);
+    border: 1px solid var(--c);
+    padding: 0 5px;
   }
   h3 {
     margin: 0;

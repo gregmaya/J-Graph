@@ -14,11 +14,13 @@ MANIFEST_SCHEMA = REPO / "docs" / "samples.schema.json"
 ALLOWED_LICENCES = {"CC-BY-4.0", "CC0-1.0", "ODbL-1.0", "PDDL-1.0", "MIT"}
 
 CATEGORIES = {
-    "canon": {"id": "canon", "title": "Canon buildings", "kind": "spatial",
+    # colours: distinct from the tool's orange accent and readable as text on white
+    "canon": {"id": "canon", "title": "Canon buildings", "kind": "spatial", "color": "#a5486e",
               "description": "Well-known buildings, redrawn as diagrams, with a graph to start from."},
-    "dwellings": {"id": "dwellings", "title": "Everyday dwellings", "kind": "spatial"},
-    "metro": {"id": "metro", "title": "Metro systems", "kind": "spatial"},
-    "territories": {"id": "territories", "title": "Territories", "kind": "spatial"},
+    "dwellings": {"id": "dwellings", "title": "Everyday dwellings", "kind": "spatial", "color": "#2f6aa3",
+                  "description": "Ordinary flats, with the rooms and doors read from the plan."},
+    "metro": {"id": "metro", "title": "Metro systems", "kind": "spatial", "color": "#3c8a4e"},
+    "territories": {"id": "territories", "title": "Territories", "kind": "spatial", "color": "#8a6d3b"},
 }
 
 
@@ -75,7 +77,11 @@ def build_index() -> Path:
         samples.extend(d["samples"])
     order = list(CATEGORIES)
     cats.sort(key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
-    samples.sort(key=lambda s: (order.index(s["category"]) if s["category"] in order else len(order), s["id"]))
+    levels = ["beginner", "intermediate", "advanced"]
+    # within a category: easiest first, then smaller first, so the gallery reads as a progression
+    samples.sort(key=lambda s: (order.index(s["category"]) if s["category"] in order else len(order),
+                                levels.index(s["level"]) if s.get("level") in levels else len(levels),
+                                s["stats"]["spaces"], s["id"]))
     out = SAMPLES / "index.json"
     out.write_text(json.dumps({"version": 1, "categories": cats, "samples": samples}, indent=2,
                               ensure_ascii=False) + "\n", encoding="utf-8")

@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "name": "Three-bedroom flat (ResPlan 12547)",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Plan",
+      "imageId": "plan",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Liv",
+      "label": "Liv",
+      "x": 461.3,
+      "y": 301.8,
+      "group": "g-day",
+      "floor": "f1"
+    },
+    {
+      "id": "Kit",
+      "label": "Kit",
+      "x": 224.9,
+      "y": 375.4,
+      "group": "g-day",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed1",
+      "label": "Bed1",
+      "x": 744.1,
+      "y": 586.3,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed2",
+      "label": "Bed2",
+      "x": 525.8,
+      "y": 590.8,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed3",
+      "label": "Bed3",
+      "x": 176.3,
+      "y": 701.7,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath1",
+      "label": "Bath1",
+      "x": 652.5,
+      "y": 306.9,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath2",
+      "label": "Bath2",
+      "x": 135.0,
+      "y": 518.4,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath3",
+      "label": "Bath3",
+      "x": 361.2,
+      "y": 629.3,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "X",
+      "label": "X",
+      "x": 786.6,
+      "y": 40.0,
+      "group": null,
+      "exterior": true,
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "Bed1",
+      "b": "Bath1",
+      "kind": "access"
+    },
+    {
+      "a": "Bed3",
+      "b": "Bath2",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bath3",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed1",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed2",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed3",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Kit",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "X",
+      "kind": "access"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g-day",
+      "name": "Living and kitchen",
+      "color": "#e07a1f"
+    },
+    {
+      "id": "g-bed",
+      "name": "Bedrooms",
+      "color": "#3b6ea5"
+    },
+    {
+      "id": "g-wet",
+      "name": "Bathrooms",
+      "color": "#5a9a57"
+    }
+  ],
+  "origins": [],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.55,
+    "planVisible": true
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "name": "Two-bedroom flat (ResPlan 2874)",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Plan",
+      "imageId": "plan",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Liv",
+      "label": "Liv",
+      "x": 465.2,
+      "y": 274.6,
+      "group": "g-day",
+      "floor": "f1"
+    },
+    {
+      "id": "Kit",
+      "label": "Kit",
+      "x": 708.1,
+      "y": 219.2,
+      "group": "g-day",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed1",
+      "label": "Bed1",
+      "x": 176.1,
+      "y": 185.5,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bed2",
+      "label": "Bed2",
+      "x": 345.2,
+      "y": 450.9,
+      "group": "g-bed",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath1",
+      "label": "Bath1",
+      "x": 357.8,
+      "y": 135.9,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "Bath2",
+      "label": "Bath2",
+      "x": 129.0,
+      "y": 380.2,
+      "group": "g-wet",
+      "floor": "f1"
+    },
+    {
+      "id": "Bal",
+      "label": "Bal",
+      "x": 129.0,
+      "y": 473.6,
+      "group": "g-out",
+      "floor": "f1"
+    },
+    {
+      "id": "X",
+      "label": "X",
+      "x": 860.0,
+      "y": 575.6,
+      "group": null,
+      "exterior": true,
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "Bed1",
+      "b": "Bath2",
+      "kind": "access"
+    },
+    {
+      "a": "Bed2",
+      "b": "Bal",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bath1",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed1",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Bed2",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "Kit",
+      "kind": "access"
+    },
+    {
+      "a": "Liv",
+      "b": "X",
+      "kind": "access"
+    },
+    {
+      "a": "Bath2",
+      "b": "Bal",
+      "kind": "visual"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g-day",
+      "name": "Living and kitchen",
+      "color": "#e07a1f"
+    },
+    {
+      "id": "g-bed",
+      "name": "Bedrooms",
+      "color": "#3b6ea5"
+    },
+    {
+      "id": "g-wet",
+      "name": "Bathrooms",
+      "color": "#5a9a57"
+    },
+    {
+      "id": "g-out",
+      "name": "Balconies",
+      "color": "#8a6d3b"
+    }
+  ],
+  "origins": [],
+  "settings": {
+    "visualLayer": false,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.55,
+    "planVisible": true
+  }
+}

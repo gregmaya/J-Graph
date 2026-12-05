@@ -16,11 +16,19 @@ test('sample library: gallery, start from the graph or blank, attribution everyw
   ok(await card.locator('img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), 'thumbnail loads');
 
   // categories: chips appear once there is more than one
-  const chips = pg.locator('.chips [role=tab]');
-  await expect(chips).toHaveText(['All', 'Canon buildings', 'Everyday dwellings']);
+  const chips = pg.locator('.chips:not(.levels) [role=tab]');
+  await expect(pg.locator('.chips:not(.levels) [role=tab]')).toHaveText(['All', 'Canon buildings 1', 'Everyday dwellings 50']);
   await chips.filter({ hasText: 'Everyday dwellings' }).click();
   const flats = pg.locator('[data-sample^="resplan-"]');
-  await expect(flats).toHaveCount(10);
+  await expect(flats).toHaveCount(50);
+  // colour tags: the card's top border matches its category chip
+  const chipColour = await chips.filter({ hasText: 'Everyday dwellings' }).evaluate((e) => getComputedStyle(e).backgroundColor);
+  ok((await flats.first().evaluate((e) => getComputedStyle(e).borderTopColor)) === chipColour, 'card tagged with its category colour');
+  // level filter
+  await pg.locator('.levels [role=tab]', { hasText: 'Beginner' }).click();
+  const beginners = await flats.count();
+  ok(beginners > 0 && beginners < 50, `level filter narrows the list (${beginners})`);
+  await pg.locator('.levels [role=tab]', { hasText: 'Any level' }).click();
   await expect(pg.locator('[data-sample="casa-rio-frio"]')).toHaveCount(0);
   const flat = flats.first();
   ok((await flat.textContent())!.includes('ResPlan dataset'), 'dwelling credited to ResPlan');

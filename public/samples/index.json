@@ -5,12 +5,15 @@
       "id": "canon",
       "title": "Canon buildings",
       "kind": "spatial",
+      "color": "#a5486e",
       "description": "Well-known buildings, redrawn as diagrams, with a graph to start from."
     },
     {
       "id": "dwellings",
       "title": "Everyday dwellings",
-      "kind": "spatial"
+      "kind": "spatial",
+      "color": "#2f6aa3",
+      "description": "Ordinary flats, with the rooms and doors read from the plan."
     }
   ],
   "samples": [
@@ -50,44 +53,8 @@
       "projection": null
     },
     {
-      "id": "resplan-05838",
-      "title": "Three-bedroom flat (ResPlan 5838)",
-      "description": "1 ring: more than one route between some spaces.",
-      "source": {
-        "name": "ResPlan dataset",
-        "url": "https://github.com/m-agour/ResPlan"
-      },
-      "licence": "CC-BY-4.0",
-      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
-      "images": [
-        {
-          "id": "plan",
-          "path": "dwellings/resplan-05838.png",
-          "width": 675,
-          "height": 900
-        }
-      ],
-      "thumbnail": "dwellings/resplan-05838.thumb.png",
-      "level": "intermediate",
-      "tags": [
-        "flat",
-        "3 bedrooms",
-        "rings"
-      ],
-      "rootHint": null,
-      "category": "dwellings",
-      "project": "dwellings/resplan-05838.jgraph.json",
-      "stats": {
-        "spaces": 9,
-        "links": 9,
-        "floors": 1
-      },
-      "bounds": null,
-      "projection": null
-    },
-    {
-      "id": "resplan-06117",
-      "title": "Three-bedroom flat (ResPlan 6117)",
+      "id": "resplan-06390",
+      "title": "One-bedroom flat (ResPlan 6390)",
       "description": "A tree: one route between any two spaces.",
       "source": {
         "name": "ResPlan dataset",
@@ -98,32 +65,32 @@
       "images": [
         {
           "id": "plan",
-          "path": "dwellings/resplan-06117.png",
+          "path": "dwellings/resplan-06390.png",
           "width": 900,
-          "height": 749
+          "height": 639
         }
       ],
-      "thumbnail": "dwellings/resplan-06117.thumb.png",
-      "level": "intermediate",
+      "thumbnail": "dwellings/resplan-06390.thumb.png",
+      "level": "beginner",
       "tags": [
         "flat",
-        "3 bedrooms",
+        "1 bedrooms",
         "tree"
       ],
       "rootHint": null,
       "category": "dwellings",
-      "project": "dwellings/resplan-06117.jgraph.json",
+      "project": "dwellings/resplan-06390.jgraph.json",
       "stats": {
-        "spaces": 10,
-        "links": 9,
+        "spaces": 6,
+        "links": 5,
         "floors": 1
       },
       "bounds": null,
       "projection": null
     },
     {
-      "id": "resplan-08153",
-      "title": "Three-bedroom flat (ResPlan 8153)",
+      "id": "resplan-15795",
+      "title": "Two-bedroom flat (ResPlan 15795)",
       "description": "A tree: one route between any two spaces.",
       "source": {
         "name": "ResPlan dataset",
@@ -134,24 +101,168 @@
       "images": [
         {
           "id": "plan",
-          "path": "dwellings/resplan-08153.png",
+          "path": "dwellings/resplan-15795.png",
           "width": 900,
-          "height": 526
+          "height": 474
         }
       ],
-      "thumbnail": "dwellings/resplan-08153.thumb.png",
-      "level": "intermediate",
+      "thumbnail": "dwellings/resplan-15795.thumb.png",
+      "level": "beginner",
       "tags": [
         "flat",
-        "3 bedrooms",
+        "2 bedrooms",
         "tree"
       ],
       "rootHint": null,
       "category": "dwellings",
-      "project": "dwellings/resplan-08153.jgraph.json",
+      "project": "dwellings/resplan-15795.jgraph.json",
       "stats": {
-        "spaces": 10,
-        "links": 9,
+        "spaces": 7,
+        "links": 6,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-01759",
+      "title": "Two-bedroom flat (ResPlan 1759)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-01759.png",
+          "width": 900,
+          "height": 515
+        }
+      ],
+      "thumbnail": "dwellings/resplan-01759.thumb.png",
+      "level": "beginner",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-01759.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 7,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-02874",
+      "title": "Two-bedroom flat (ResPlan 2874)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-02874.png",
+          "width": 900,
+          "height": 622
+        }
+      ],
+      "thumbnail": "dwellings/resplan-02874.thumb.png",
+      "level": "beginner",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-02874.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 7,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-06225",
+      "title": "Two-bedroom flat (ResPlan 6225)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-06225.png",
+          "width": 900,
+          "height": 570
+        }
+      ],
+      "thumbnail": "dwellings/resplan-06225.thumb.png",
+      "level": "beginner",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-06225.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 7,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-07221",
+      "title": "Two-bedroom flat (ResPlan 7221)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-07221.png",
+          "width": 900,
+          "height": 618
+        }
+      ],
+      "thumbnail": "dwellings/resplan-07221.thumb.png",
+      "level": "beginner",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-07221.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 7,
         "floors": 1
       },
       "bounds": null,
@@ -230,9 +341,9 @@
       "projection": null
     },
     {
-      "id": "resplan-12133",
-      "title": "Two-bedroom flat (ResPlan 12133)",
-      "description": "2 rings: more than one route between some spaces.",
+      "id": "resplan-15701",
+      "title": "Two-bedroom flat (ResPlan 15701)",
+      "description": "A tree: one route between any two spaces.",
       "source": {
         "name": "ResPlan dataset",
         "url": "https://github.com/m-agour/ResPlan"
@@ -242,24 +353,24 @@
       "images": [
         {
           "id": "plan",
-          "path": "dwellings/resplan-12133.png",
+          "path": "dwellings/resplan-15701.png",
           "width": 900,
-          "height": 613
+          "height": 419
         }
       ],
-      "thumbnail": "dwellings/resplan-12133.thumb.png",
-      "level": "advanced",
+      "thumbnail": "dwellings/resplan-15701.thumb.png",
+      "level": "beginner",
       "tags": [
         "flat",
         "2 bedrooms",
-        "rings"
+        "tree"
       ],
       "rootHint": null,
       "category": "dwellings",
-      "project": "dwellings/resplan-12133.jgraph.json",
+      "project": "dwellings/resplan-15701.jgraph.json",
       "stats": {
-        "spaces": 9,
-        "links": 10,
+        "spaces": 8,
+        "links": 7,
         "floors": 1
       },
       "bounds": null,
@@ -302,44 +413,8 @@
       "projection": null
     },
     {
-      "id": "resplan-14818",
-      "title": "Three-bedroom flat (ResPlan 14818)",
-      "description": "A tree: one route between any two spaces.",
-      "source": {
-        "name": "ResPlan dataset",
-        "url": "https://github.com/m-agour/ResPlan"
-      },
-      "licence": "CC-BY-4.0",
-      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
-      "images": [
-        {
-          "id": "plan",
-          "path": "dwellings/resplan-14818.png",
-          "width": 900,
-          "height": 671
-        }
-      ],
-      "thumbnail": "dwellings/resplan-14818.thumb.png",
-      "level": "advanced",
-      "tags": [
-        "flat",
-        "3 bedrooms",
-        "tree"
-      ],
-      "rootHint": null,
-      "category": "dwellings",
-      "project": "dwellings/resplan-14818.jgraph.json",
-      "stats": {
-        "spaces": 14,
-        "links": 13,
-        "floors": 1
-      },
-      "bounds": null,
-      "projection": null
-    },
-    {
-      "id": "resplan-14890",
-      "title": "Four-bedroom flat (ResPlan 14890)",
+      "id": "resplan-01598",
+      "title": "Two-bedroom flat (ResPlan 1598)",
       "description": "1 ring: more than one route between some spaces.",
       "source": {
         "name": "ResPlan dataset",
@@ -350,24 +425,204 @@
       "images": [
         {
           "id": "plan",
-          "path": "dwellings/resplan-14890.png",
-          "width": 900,
-          "height": 469
+          "path": "dwellings/resplan-01598.png",
+          "width": 763,
+          "height": 900
         }
       ],
-      "thumbnail": "dwellings/resplan-14890.thumb.png",
-      "level": "advanced",
+      "thumbnail": "dwellings/resplan-01598.thumb.png",
+      "level": "intermediate",
       "tags": [
         "flat",
-        "4 bedrooms",
+        "2 bedrooms",
         "rings"
       ],
       "rootHint": null,
       "category": "dwellings",
-      "project": "dwellings/resplan-14890.jgraph.json",
+      "project": "dwellings/resplan-01598.jgraph.json",
       "stats": {
-        "spaces": 15,
-        "links": 15,
+        "spaces": 8,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-02353",
+      "title": "Two-bedroom flat (ResPlan 2353)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-02353.png",
+          "width": 900,
+          "height": 623
+        }
+      ],
+      "thumbnail": "dwellings/resplan-02353.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-02353.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-04300",
+      "title": "One-bedroom flat (ResPlan 4300)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-04300.png",
+          "width": 900,
+          "height": 753
+        }
+      ],
+      "thumbnail": "dwellings/resplan-04300.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "1 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-04300.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-04434",
+      "title": "One-bedroom flat (ResPlan 4434)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-04434.png",
+          "width": 900,
+          "height": 565
+        }
+      ],
+      "thumbnail": "dwellings/resplan-04434.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "1 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-04434.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-07300",
+      "title": "Two-bedroom flat (ResPlan 7300)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-07300.png",
+          "width": 900,
+          "height": 501
+        }
+      ],
+      "thumbnail": "dwellings/resplan-07300.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-07300.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-14156",
+      "title": "Two-bedroom flat (ResPlan 14156)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-14156.png",
+          "width": 900,
+          "height": 864
+        }
+      ],
+      "thumbnail": "dwellings/resplan-14156.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-14156.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 8,
         "floors": 1
       },
       "bounds": null,
@@ -404,6 +659,1194 @@
       "stats": {
         "spaces": 8,
         "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-16956",
+      "title": "Two-bedroom flat (ResPlan 16956)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-16956.png",
+          "width": 900,
+          "height": 584
+        }
+      ],
+      "thumbnail": "dwellings/resplan-16956.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-16956.jgraph.json",
+      "stats": {
+        "spaces": 8,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-02077",
+      "title": "Three-bedroom flat (ResPlan 2077)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-02077.png",
+          "width": 900,
+          "height": 584
+        }
+      ],
+      "thumbnail": "dwellings/resplan-02077.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-02077.jgraph.json",
+      "stats": {
+        "spaces": 9,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-05158",
+      "title": "Two-bedroom flat (ResPlan 5158)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-05158.png",
+          "width": 900,
+          "height": 756
+        }
+      ],
+      "thumbnail": "dwellings/resplan-05158.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-05158.jgraph.json",
+      "stats": {
+        "spaces": 9,
+        "links": 9,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-05838",
+      "title": "Three-bedroom flat (ResPlan 5838)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-05838.png",
+          "width": 675,
+          "height": 900
+        }
+      ],
+      "thumbnail": "dwellings/resplan-05838.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-05838.jgraph.json",
+      "stats": {
+        "spaces": 9,
+        "links": 9,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-11487",
+      "title": "Two-bedroom flat (ResPlan 11487)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-11487.png",
+          "width": 900,
+          "height": 698
+        }
+      ],
+      "thumbnail": "dwellings/resplan-11487.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-11487.jgraph.json",
+      "stats": {
+        "spaces": 9,
+        "links": 9,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-12547",
+      "title": "Three-bedroom flat (ResPlan 12547)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-12547.png",
+          "width": 900,
+          "height": 877
+        }
+      ],
+      "thumbnail": "dwellings/resplan-12547.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-12547.jgraph.json",
+      "stats": {
+        "spaces": 9,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-13358",
+      "title": "Three-bedroom flat (ResPlan 13358)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-13358.png",
+          "width": 900,
+          "height": 618
+        }
+      ],
+      "thumbnail": "dwellings/resplan-13358.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-13358.jgraph.json",
+      "stats": {
+        "spaces": 9,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-14365",
+      "title": "Two-bedroom flat (ResPlan 14365)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-14365.png",
+          "width": 900,
+          "height": 719
+        }
+      ],
+      "thumbnail": "dwellings/resplan-14365.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-14365.jgraph.json",
+      "stats": {
+        "spaces": 9,
+        "links": 8,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-02796",
+      "title": "Three-bedroom flat (ResPlan 2796)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-02796.png",
+          "width": 900,
+          "height": 532
+        }
+      ],
+      "thumbnail": "dwellings/resplan-02796.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-02796.jgraph.json",
+      "stats": {
+        "spaces": 10,
+        "links": 9,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-06117",
+      "title": "Three-bedroom flat (ResPlan 6117)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-06117.png",
+          "width": 900,
+          "height": 749
+        }
+      ],
+      "thumbnail": "dwellings/resplan-06117.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-06117.jgraph.json",
+      "stats": {
+        "spaces": 10,
+        "links": 9,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-08114",
+      "title": "Two-bedroom flat (ResPlan 8114)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-08114.png",
+          "width": 900,
+          "height": 548
+        }
+      ],
+      "thumbnail": "dwellings/resplan-08114.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-08114.jgraph.json",
+      "stats": {
+        "spaces": 10,
+        "links": 10,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-08153",
+      "title": "Three-bedroom flat (ResPlan 8153)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-08153.png",
+          "width": 900,
+          "height": 526
+        }
+      ],
+      "thumbnail": "dwellings/resplan-08153.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-08153.jgraph.json",
+      "stats": {
+        "spaces": 10,
+        "links": 9,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-09919",
+      "title": "Three-bedroom flat (ResPlan 9919)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-09919.png",
+          "width": 900,
+          "height": 618
+        }
+      ],
+      "thumbnail": "dwellings/resplan-09919.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-09919.jgraph.json",
+      "stats": {
+        "spaces": 10,
+        "links": 9,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-02070",
+      "title": "Two-bedroom flat (ResPlan 2070)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-02070.png",
+          "width": 900,
+          "height": 647
+        }
+      ],
+      "thumbnail": "dwellings/resplan-02070.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-02070.jgraph.json",
+      "stats": {
+        "spaces": 11,
+        "links": 11,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-03804",
+      "title": "Three-bedroom flat (ResPlan 3804)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-03804.png",
+          "width": 900,
+          "height": 624
+        }
+      ],
+      "thumbnail": "dwellings/resplan-03804.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-03804.jgraph.json",
+      "stats": {
+        "spaces": 11,
+        "links": 11,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-07579",
+      "title": "Three-bedroom flat (ResPlan 7579)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-07579.png",
+          "width": 900,
+          "height": 759
+        }
+      ],
+      "thumbnail": "dwellings/resplan-07579.thumb.png",
+      "level": "intermediate",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-07579.jgraph.json",
+      "stats": {
+        "spaces": 11,
+        "links": 11,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-12133",
+      "title": "Two-bedroom flat (ResPlan 12133)",
+      "description": "2 rings: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-12133.png",
+          "width": 900,
+          "height": 613
+        }
+      ],
+      "thumbnail": "dwellings/resplan-12133.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "2 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-12133.jgraph.json",
+      "stats": {
+        "spaces": 9,
+        "links": 10,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-01147",
+      "title": "Three-bedroom flat (ResPlan 1147)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-01147.png",
+          "width": 895,
+          "height": 900
+        }
+      ],
+      "thumbnail": "dwellings/resplan-01147.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-01147.jgraph.json",
+      "stats": {
+        "spaces": 12,
+        "links": 11,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-01532",
+      "title": "Three-bedroom flat (ResPlan 1532)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-01532.png",
+          "width": 900,
+          "height": 420
+        }
+      ],
+      "thumbnail": "dwellings/resplan-01532.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-01532.jgraph.json",
+      "stats": {
+        "spaces": 12,
+        "links": 12,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-08150",
+      "title": "Three-bedroom flat (ResPlan 8150)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-08150.png",
+          "width": 900,
+          "height": 573
+        }
+      ],
+      "thumbnail": "dwellings/resplan-08150.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-08150.jgraph.json",
+      "stats": {
+        "spaces": 12,
+        "links": 11,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-00695",
+      "title": "Four-bedroom flat (ResPlan 695)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-00695.png",
+          "width": 841,
+          "height": 900
+        }
+      ],
+      "thumbnail": "dwellings/resplan-00695.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "4 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-00695.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 12,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-01021",
+      "title": "Four-bedroom flat (ResPlan 1021)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-01021.png",
+          "width": 900,
+          "height": 586
+        }
+      ],
+      "thumbnail": "dwellings/resplan-01021.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "4 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-01021.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 13,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-05073",
+      "title": "Four-bedroom flat (ResPlan 5073)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-05073.png",
+          "width": 873,
+          "height": 900
+        }
+      ],
+      "thumbnail": "dwellings/resplan-05073.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "4 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-05073.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 13,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-09522",
+      "title": "Three-bedroom flat (ResPlan 9522)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-09522.png",
+          "width": 900,
+          "height": 675
+        }
+      ],
+      "thumbnail": "dwellings/resplan-09522.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-09522.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 12,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-11605",
+      "title": "Three-bedroom flat (ResPlan 11605)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-11605.png",
+          "width": 900,
+          "height": 838
+        }
+      ],
+      "thumbnail": "dwellings/resplan-11605.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-11605.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 13,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-12263",
+      "title": "Three-bedroom flat (ResPlan 12263)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-12263.png",
+          "width": 900,
+          "height": 628
+        }
+      ],
+      "thumbnail": "dwellings/resplan-12263.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-12263.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 13,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-13185",
+      "title": "Four-bedroom flat (ResPlan 13185)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-13185.png",
+          "width": 900,
+          "height": 850
+        }
+      ],
+      "thumbnail": "dwellings/resplan-13185.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "4 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-13185.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 12,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-13186",
+      "title": "Four-bedroom flat (ResPlan 13186)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-13186.png",
+          "width": 900,
+          "height": 871
+        }
+      ],
+      "thumbnail": "dwellings/resplan-13186.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "4 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-13186.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 12,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-16289",
+      "title": "Three-bedroom flat (ResPlan 16289)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-16289.png",
+          "width": 900,
+          "height": 765
+        }
+      ],
+      "thumbnail": "dwellings/resplan-16289.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-16289.jgraph.json",
+      "stats": {
+        "spaces": 13,
+        "links": 13,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-14818",
+      "title": "Three-bedroom flat (ResPlan 14818)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-14818.png",
+          "width": 900,
+          "height": 671
+        }
+      ],
+      "thumbnail": "dwellings/resplan-14818.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "3 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-14818.jgraph.json",
+      "stats": {
+        "spaces": 14,
+        "links": 13,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-01111",
+      "title": "Five-bedroom flat (ResPlan 1111)",
+      "description": "A tree: one route between any two spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-01111.png",
+          "width": 900,
+          "height": 538
+        }
+      ],
+      "thumbnail": "dwellings/resplan-01111.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "5 bedrooms",
+        "tree"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-01111.jgraph.json",
+      "stats": {
+        "spaces": 15,
+        "links": 14,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-01122",
+      "title": "Four-bedroom flat (ResPlan 1122)",
+      "description": "2 rings: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-01122.png",
+          "width": 900,
+          "height": 683
+        }
+      ],
+      "thumbnail": "dwellings/resplan-01122.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "4 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-01122.jgraph.json",
+      "stats": {
+        "spaces": 15,
+        "links": 16,
+        "floors": 1
+      },
+      "bounds": null,
+      "projection": null
+    },
+    {
+      "id": "resplan-14890",
+      "title": "Four-bedroom flat (ResPlan 14890)",
+      "description": "1 ring: more than one route between some spaces.",
+      "source": {
+        "name": "ResPlan dataset",
+        "url": "https://github.com/m-agour/ResPlan"
+      },
+      "licence": "CC-BY-4.0",
+      "attribution": "Plan geometry: ResPlan dataset (github.com/m-agour/ResPlan), CC BY 4.0. Redrawn for J-Graph.",
+      "images": [
+        {
+          "id": "plan",
+          "path": "dwellings/resplan-14890.png",
+          "width": 900,
+          "height": 469
+        }
+      ],
+      "thumbnail": "dwellings/resplan-14890.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "flat",
+        "4 bedrooms",
+        "rings"
+      ],
+      "rootHint": null,
+      "category": "dwellings",
+      "project": "dwellings/resplan-14890.jgraph.json",
+      "stats": {
+        "spaces": 15,
+        "links": 15,
         "floors": 1
       },
       "bounds": null,

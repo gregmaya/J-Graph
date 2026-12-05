@@ -194,6 +194,9 @@ export const en = {
   samplesLead:
     'Plans to practise on. Where a sample comes with a graph, it is one reading of the plan, there to save time: start from it, or start blank and draw your own.',
   allCategories: 'All',
+  allLevels: 'Any level',
+  levels: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' } as Record<string, string>,
+  shownOf: (n: number, total: number) => (n === total ? `${total} samples` : `${n} of ${total} samples`),
   withGraph: 'graph included',
   drawYourself: 'draw it yourself',
   startFromGraph: 'Start from the graph',

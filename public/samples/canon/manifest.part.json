@@ -3,6 +3,7 @@
     "id": "canon",
     "title": "Canon buildings",
     "kind": "spatial",
+    "color": "#a5486e",
     "description": "Well-known buildings, redrawn as diagrams, with a graph to start from."
   },
   "samples": [

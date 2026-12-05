@@ -35,6 +35,8 @@ export interface SampleCategory {
   title: string;
   kind: 'spatial' | 'relational';
   description?: string;
+  /** Tag colour (#rrggbb). */
+  color?: string;
 }
 
 export interface SampleManifest {
