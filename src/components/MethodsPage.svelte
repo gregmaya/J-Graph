@@ -47,6 +47,14 @@
     <li>
       <strong>Mean depth divides by k − 1</strong>, the number of <em>other</em> spaces. The 2024 notebook this tool
       grew from divided by <i>k</i>; that has been corrected here and in the Python module.
+      The RA formula depends on it. RA is built to run from 0 to 1. A space linked directly to every other space
+      has TD = k − 1, so MD = 1 and RA = 0. The end of a single corridor of <i>k</i> spaces has
+      TD = 1 + 2 + … + (k − 1), so MD = k/2 and RA = 1. Dividing by <i>k</i> instead would push the first
+      below 0 and keep the second from reaching 1.
+    </li>
+    <li>
+      Per-space measures (TD, MD, RA, RRA, integration) are measured from each space to all the others. They do
+      not depend on which spaces are origins: changing origins redraws the J-graph but leaves these numbers alone.
     </li>
     <li>RA needs k &gt; 2 and RRA a defined D<sub>k</sub>; below that the tool shows “n/a”.</li>
     <li>When RA = 0 (a space linked directly to every other space) integration is infinite and shown as ∞. It is left out of mean integration.</li>
