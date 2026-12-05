@@ -19,9 +19,8 @@ on a listed line. Statements with an end time (P582) or deprecated rank are igno
 - Stations: on at least one listed line, not closed, with coordinates; only the connected network.
 - Station links: Wikidata's adjacent station (P197), along a listed line (its qualifier, or a line
   both stations serve). A link recorded in one direction only is kept.
-- Line links: two lines are linked when a station serves both.
-- Positions: stations at their coordinates (Web Mercator); a line at its station farthest from the
-  root station (usually a terminus). Background: our own drawing of the lines in their Wikidata colours (P465).
+- Positions: stations at their coordinates (Web Mercator). Background: our own drawing of the lines
+  in their Wikidata colours (P465), thick enough to show between the spaces.
 
 ## This build
 
@@ -33,23 +32,19 @@ on a listed line. Statements with an end time (P582) or deprecated rank are igno
 ### Mexico City Metro
 
 - `metro-mexico-stations`: 165 spaces, 185 links.
-- `metro-mexico-lines`: 12 spaces, 35 links.
   - Coverage: closed stations skipped: none; not yet open, skipped: none; 0 without coordinates (none); 1 adjacencies recorded one way only (kept); not connected to the network, left out: none.
 
 ### Madrid Metro
 
 - `metro-madrid-stations`: 242 spaces, 277 links.
-- `metro-madrid-lines`: 13 spaces, 45 links.
   - Coverage: closed stations skipped: none; not yet open, skipped: none; 0 without coordinates (none); 0 adjacencies recorded one way only (kept); not connected to the network, left out: none.
 
 ### London Underground
 
 - `metro-london-stations`: 272 spaces, 312 links.
-- `metro-london-lines`: 11 spaces, 48 links.
   - Coverage: closed stations skipped: none; not yet open, skipped: none; 0 without coordinates (none); 0 adjacencies recorded one way only (kept); not connected to the network, left out: none.
 
 ### Paris Métro
 
 - `metro-paris-stations`: 332 spaces, 394 links.
-- `metro-paris-lines`: 16 spaces, 79 links.
   - Coverage: closed stations skipped: none; not yet open, skipped: none; 0 without coordinates (none); 0 adjacencies recorded one way only (kept); not connected to the network, left out: Nanterre La Folie.

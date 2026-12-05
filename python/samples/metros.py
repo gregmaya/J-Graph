@@ -1,11 +1,8 @@
-"""Metro networks from Wikidata: stations as spaces, and lines as spaces.
+"""Metro networks from Wikidata: stations as spaces.
 
-Two readings of one network:
-
-- **Stations**: each station is a space; consecutive stations (Wikidata "adjacent station",
-  P197, on one of the network's lines) are linked. Depth = stops from the root station.
-- **Lines**: each line is a space; two lines are linked where they share a station.
-  Depth = changes from the lines serving the root station (its lines are the origins).
+Each station is a space; consecutive stations (Wikidata "adjacent station", P197, on one of the
+network's lines) are linked. Depth = stops from the root station. (A lines-as-spaces reading was
+tried and dropped, 5 Dec.)
 
 Source: Wikidata (CC0), read through its entity API: a walk from the root station along "adjacent
 station" links. Each city is saved as a snapshot in ``data/metros/``
@@ -327,28 +324,29 @@ def _frame(stations: dict) -> Frame:
 
 
 def _render(frame: Frame, net: dict, colours: dict, out: Path) -> tuple[int, int]:
-    """Our own drawing: the lines in their colours, faded, with small station dots."""
+    """Our own drawing: the lines in their colours, drawn thick so they show between the spaces, with
+    station dots. Widths are in image pixels; the image is shown at roughly a third of its size."""
     from PIL import Image, ImageDraw
 
     W, H = frame.size
     im = Image.new("RGB", (W, H), (248, 248, 246))
     d = ImageDraw.Draw(im)
 
-    def fade(hex_: str, t: float = 0.45):
+    def fade(hex_: str, t: float = 0.9):
         r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
         return tuple(round(c * t + 255 * (1 - t)) for c in (r, g, b))
 
     for (a, b), ls in sorted(net["links"].items()):
         pa, pb = frame.px(*net["stations"][a]["coord"]), frame.px(*net["stations"][b]["coord"])
         for i, line in enumerate(sorted(ls)):
-            off = (i - (len(ls) - 1) / 2) * 3
+            off = (i - (len(ls) - 1) / 2) * 9
             dx, dy = pb[0] - pa[0], pb[1] - pa[1]
             n = math.hypot(dx, dy) or 1
             ox, oy = -dy / n * off, dx / n * off
-            d.line([(pa[0] + ox, pa[1] + oy), (pb[0] + ox, pb[1] + oy)], fill=fade(colours[line]), width=4)
+            d.line([(pa[0] + ox, pa[1] + oy), (pb[0] + ox, pb[1] + oy)], fill=fade(colours[line]), width=10)
     for v in net["stations"].values():
         x, y = frame.px(*v["coord"])
-        d.ellipse([x - 2.5, y - 2.5, x + 2.5, y + 2.5], fill=(255, 255, 255), outline=(150, 150, 150))
+        d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(255, 255, 255), outline=(60, 60, 60), width=2)
     im.save(out, optimize=True)
     return W, H
 
@@ -423,31 +421,6 @@ def build_city(city: str, snap: dict, out: Path) -> tuple[list[dict], list[str]]
          + ". Labels are short codes; hover a space, or see the table, for the station's name.",
          level, proj, ["transport", "metro", city, "stations"])
 
-    # lines: linked where they share a station; origins = the lines at the root station
-    if len(used_lines) > 1:
-        at = {q: [k for k, v in stations.items() if q in v["lines"]] for q in used_lines}
-        lnodes, taken = [], set()
-        cx, cy = frame.px(*stations[root]["coord"])
-        for q in used_lines:
-            # the line's station farthest from the centre (usually a terminus), as on a map's line labels;
-            # a station already used by another line is skipped
-            far = sorted(at[q], key=lambda k: -math.dist(frame.px(*stations[k]["coord"]), (cx, cy)))
-            k = next((k for k in far if k not in taken), far[0])
-            taken.add(k)
-            x, y = frame.px(*stations[k]["coord"])
-            lnodes.append({"id": c["lines"][q], "label": c["lines"][q], "name": lnames[q], "x": x, "y": y,
-                           "floor": "f1", "group": gid[q]})
-        llinks = sorted({tuple(sorted((c["lines"][p], c["lines"][q])))
-                         for v in stations.values() for p in v["lines"] for q in v["lines"] if p < q})
-        lgroups = [{"id": gid[q], "name": g["name"], "color": colours[q]} for q, g in zip(used_lines, groups)]
-        lorig = [c["lines"][q] for q in used_lines if q in stations[root]["lines"]]
-        proj = _project(f"{c['title']}: lines", lnodes, llinks, lgroups, lorig)
-        save(f"metro-{city}-lines", f"{c['title']}: lines and changes",
-             f"The {len(used_lines)} lines as spaces, linked where they share a station; depth = number of changes "
-             f"from the lines at {stations[root]['name']} (the origins). Each line sits at its station farthest from "
-             "the centre, usually a terminus. A topological reading, like axial lines for streets.",
-             "intermediate", proj, ["transport", "metro", city, "lines"])
-
     notes.append(f"  - Coverage: closed stations skipped: {', '.join(rep['closed']) or 'none'}; "
                  f"not yet open, skipped: {', '.join(rep['not_yet_open']) or 'none'}; "
                  f"{len(rep['no_coordinates'])} without coordinates ({', '.join(rep['no_coordinates']) or 'none'}); "
@@ -479,9 +452,8 @@ def build(data: Path = DATA) -> list[dict]:
         "- Stations: on at least one listed line, not closed, with coordinates; only the connected network.",
         "- Station links: Wikidata's adjacent station (P197), along a listed line (its qualifier, or a line",
         "  both stations serve). A link recorded in one direction only is kept.",
-        "- Line links: two lines are linked when a station serves both.",
-        "- Positions: stations at their coordinates (Web Mercator); a line at its station farthest from the",
-        "  root station (usually a terminus). Background: our own drawing of the lines in their Wikidata colours (P465).", "",
+        "- Positions: stations at their coordinates (Web Mercator). Background: our own drawing of the lines",
+        "  in their Wikidata colours (P465), thick enough to show between the spaces.", "",
         "## This build", "", *notes,
     ]), encoding="utf-8")
     return records

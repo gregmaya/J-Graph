@@ -119,7 +119,7 @@ test('large graphs say the drawing may be crowded, small ones do not', async ({ 
   await expect(page.locator('[data-large]')).toHaveCount(0);
 });
 
-test('metro samples: stations carry their full names; lines start from the root station', async ({ page }) => {
+test('metro samples: stations carry their full names; large graphs label on hover', async ({ page }) => {
   const errs = trackErrors(page);
   await page.goto(BASE + '#/app/sample/metro-madrid-stations');
   await expect(page.locator('.plan-pane .attr')).toContainText('Wikidata');
@@ -128,8 +128,9 @@ test('metro samples: stations carry their full names; lines start from the root 
   await expect(page.locator('tbody tr[data-row]')).toHaveCount(242);
   await expect(page.locator('tbody .nm', { hasText: /^Sol$/ })).toHaveCount(1);
   await expect(page.locator('.notes')).toContainText('Origin: SOL');
-  page.on('dialog', (d) => d.accept());
-  await page.goto(BASE + '#/app/sample/metro-madrid-lines');
-  await expect(page.locator('.notes')).toContainText('3 origins'); // lines 1, 2 and 3 meet at Sol
+  // large graph: small dots, labelled on hover, so the map shows through
+  ok((await page.locator('svg[aria-label="Plan view"] .lbl').count()) <= 1, 'no labels on the dots (at most the one under the mouse)');
+  await page.locator('svg[aria-label="Plan view"] g.nd[data-id="SOL"]').dispatchEvent('pointerenter');
+  await expect(page.locator('svg[aria-label="Plan view"] .lbl.side', { hasText: 'SOL · Sol' })).toHaveCount(1);
   expect(errs).toEqual([]);
 });

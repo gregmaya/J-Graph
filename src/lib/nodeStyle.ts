@@ -46,6 +46,7 @@ export const svgStyle = `
   .vis { stroke: #111; fill: none; stroke-dasharray: 1.5 3.5; stroke-linecap: round; }
   .node { stroke: #111; }
   .lbl { text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .lbl.side { text-anchor: start; }
   .type { fill: #555; pointer-events: none; }
   .halo { fill: none; stroke: #111; stroke-dasharray: 1.5 3; stroke-linecap: round; }
   .origin-ring { fill: none; stroke: #e07a1f; }

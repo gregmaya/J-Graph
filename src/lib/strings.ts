@@ -133,7 +133,9 @@ export const en = {
   sumMaxDepth: 'Max depth from origins',
   sumMeanMd: 'Mean MD',
   sumMeanInt: 'Mean integration',
-  sumTypes: 'Types A / B / C / D',
+  sumTypes: 'Space types (share of spaces)',
+  typeShare: (type: string, n: number, total: number) =>
+    `Type ${type}: ${n} of ${total} ${total === 1 ? 'space' : 'spaces'} (${total ? Math.round((100 * n) / total) : 0}%)`,
   sumExteriorNote: 'The exterior is not counted in summaries.',
   allSpaces: 'All spaces',
 

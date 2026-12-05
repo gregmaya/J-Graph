@@ -25,7 +25,9 @@
   // constant on-screen size: one unit = one screen pixel at the current zoom
   let box = $state({ w: 600, h: 400 });
   const unit = $derived(store.exportPx ? Math.max(vp.w, vp.h) / store.exportPx : Math.max(vp.w / box.w, vp.h / box.h));
-  const r = $derived(11 * unit);
+  /** Large graphs (over 50 spaces) get small dots, labelled on hover or selection, so the plan shows through. */
+  const small = $derived(p.nodes.length > 50);
+  const r = $derived((small ? 6 : 11) * unit);
   const accessLinks = $derived(p.links.filter((l) => l.kind === 'access'));
   const visualLinks = $derived(p.settings.visualLayer ? p.links.filter((l) => l.kind === 'visual') : []);
   const selectedSet = $derived(new Set(store.selected));
@@ -375,10 +377,20 @@
           <circle class="halo" cx={n.x} cy={n.y} r={r + 3.5 * unit} stroke-width={1.2 * unit} stroke-dasharray={`${1.2 * unit} ${2.6 * unit}`} />
         {/if}
         <circle class="node" cx={n.x} cy={n.y} r={r} fill={fill} stroke-width={1.1 * unit} />
-        <text class="lbl" x={n.x} y={n.y} font-size={(n.label.length > 2 ? 8 : 10) * unit} fill={inkOn(fill)}>{n.label}</text>
+        {#if !small}
+          <text class="lbl" x={n.x} y={n.y} font-size={(n.label.length > 2 ? 8 : 10) * unit} fill={inkOn(fill)}>{n.label}</text>
+        {/if}
       </g>
     {/each}
   </g>
+  {#if small && !cropping}
+    <!-- large graphs: labels of the hovered and selected spaces, on top of every dot -->
+    <g data-ui pointer-events="none">
+      {#each here.filter((n) => selectedSet.has(n.id) || store.hovered === n.id) as n (n.id)}
+        <text class="lbl side" x={n.x + r + 6 * unit} y={n.y} font-size={11 * unit} fill="#111" paint-order="stroke" stroke="#fff" stroke-width={3 * unit}>{n.label}{n.name ? ` · ${n.name}` : ''}</text>
+      {/each}
+    </g>
+  {/if}
   {#if sbox}
     <rect
       data-ui

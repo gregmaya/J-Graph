@@ -113,12 +113,12 @@ Recommendation: start with **Denmark's bridges and ferries as scenarios** (no ne
 ### Transport networks: metros (built 5 Dec)
 
 Greg (5 Dec): allow Wikidata; no Denmark bridges. Built by `python/samples/metros.py`:
-- **Five networks**: Glasgow (beginner: a 15-station ring), Mexico City (165 stations), Madrid (242), London (272) and Paris (332). Madrid was merged first, the others once their snapshots were in. Each is read two ways: **stations** (depth = stops from a central station) and **lines** (depth = changes, the lines at that station are the origins).
+- **Five networks**: Glasgow (beginner: a 15-station ring), Mexico City (165 stations), Madrid (242), London (272) and Paris (332). Madrid was merged first, the others once their snapshots were in. Stations are spaces; depth = stops from a central station. (A lines-as-spaces reading, depth = changes, was built and dropped: Greg didn't like it.)
 - **Lines listed by hand** per network (Wikidata ids), so national rail sharing London's stations, Madrid's light rail and Paris lines 15–18 (not open) stay out. Links are Wikidata's *adjacent station* along a listed line.
 - **Closed stations** (a closure date) are skipped, except a short hand list of stations that are open but whose old platforms closed (Charles de Gaulle–Étoile, Gare de Lyon, Charing Cross). Stations with a future opening date are skipped. Each build lists what it skipped in `PROVENANCE.metros.md`.
 - **Snapshots**: Wikidata's query service was rate-limiting this environment (one request a minute, then refusals), so each city is read through the entity API instead: a walk from the root station along *adjacent station* links, following only stations on a listed line. Statements with an end time are ignored. Each snapshot is saved and pinned by SHA-256 (`python -m samples fetch metros` takes a new one); only pinned cities are built. Madrid needed one more hand fix: Chamartín carries a closure date from its 1998 rebuild.
 - Station names are long, so labels are short codes and the full name goes in the new optional node `name` (hover, inspector, table, CSV).
-- Graphs over 50 spaces now carry a notice that the drawing gets crowded while the measures stay exact.
+- Graphs over 50 spaces now carry a notice that the drawing gets crowded while the measures stay exact, and the plan draws their spaces as small dots, labelled on hover or selection, so the background shows. The metro backgrounds draw the lines thick, in their colours.
 
 The original plan:
 

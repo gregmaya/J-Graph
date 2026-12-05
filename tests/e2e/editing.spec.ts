@@ -51,6 +51,10 @@ test('builds a graph by hand: spaces, links, exterior, undo/redo, origins, group
   // types: A2,A3,A4 ring → C; A1 leaf → A
   const t = await pg.$$eval('tbody tr[data-row]', trs => Object.fromEntries(trs.map(tr => [tr.children[0].textContent.trim().split(' ')[0], tr.children[8].textContent.trim()])));
   ok(t.A1 === 'A' && t.A2 === 'C' && t.A3 === 'C' && t.A4 === 'C', 'types ' + JSON.stringify(t));
+  // summary: one bar per type, the share on hover
+  await expect(pg.locator('.type-row')).toHaveCount(4);
+  await expect(pg.locator('.type-row[data-type="C"] .bar-cell').first()).toHaveAttribute('title', 'Type C: 3 of 3 spaces (100%)'); // the exterior is left out of summaries
+  await expect(pg.locator('.type-row[data-type="B"] .pct').first()).toHaveText('0%');
 
   // undo / redo
   await pg.keyboard.press('Control+z');
