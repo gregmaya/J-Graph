@@ -79,7 +79,7 @@
   }
 </script>
 
-<div class="cmp" data-tab={tab}>
+<div class="cmp" data-tab={tab} class:bottom-closed={!store.compareBottomOpen}>
   <div class="hd">
     <h2>{t.compareTitle}<Help topic="compare" /></h2>
     <label>A <select bind:value={store.compareA}>{#each store.scenarios as s (s.id)}<option value={s.id}>{s.name}</option>{/each}</select></label>
@@ -124,6 +124,13 @@
       <div class="phd"><h3>B · {nameB}</h3></div>
       <div class="canvas"><JGraphView source={srcB} {frame} nodeColour={colourB} label={`J-graph B: ${nameB}`} /></div>
     </section>
+    <div class="bar-row">
+      <button class="drawer" aria-expanded={store.compareBottomOpen} onclick={() => store.toggleBottom('compare')}>
+        <span class="chev" aria-hidden="true">{store.compareBottomOpen ? '▾' : '▸'}</span>
+        <h3>{t.changesPanel}</h3>
+        <span class="muted small">{store.compareBottomOpen ? t.hidePanel : t.showPanel}</span>
+      </button>
+    </div>
     <section class="pane plan">
       <div class="phd">
         <h3>{t.planView}</h3>
@@ -200,8 +207,39 @@
     min-height: 0;
     display: grid;
     grid-template-columns: 1fr 1fr 310px;
-    grid-template-rows: 1fr minmax(200px, 40%);
-    grid-template-areas: 'ja jb side' 'plan table side';
+    grid-template-rows: 1fr auto minmax(200px, 40%);
+    grid-template-areas: 'ja jb side' 'bar bar side' 'plan table side';
+  }
+  .bottom-closed .grid {
+    grid-template-rows: 1fr auto 0;
+  }
+  .bottom-closed .plan,
+  .bottom-closed .table {
+    display: none;
+  }
+  .bar-row {
+    grid-area: bar;
+    border-top: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    padding: 2px 10px;
+  }
+  .drawer {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    cursor: pointer;
+    color: #111;
+  }
+  .drawer:hover:not(:disabled) {
+    color: var(--accent);
+  }
+  .chev {
+    color: var(--accent);
+    width: 10px;
+    font-size: 11px;
   }
   .pane {
     display: flex;
@@ -265,6 +303,13 @@
     .grid {
       display: block;
       position: relative;
+    }
+    .bar-row {
+      display: none;
+    }
+    .cmp.bottom-closed[data-tab='plan'] .plan,
+    .cmp.bottom-closed[data-tab='table'] .table {
+      display: flex;
     }
     .pane,
     .side {

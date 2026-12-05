@@ -248,7 +248,7 @@
 {#if route === 'methods'}
   <MethodsPage />
 {:else}
-  <div class="app" data-tab={tab}>
+  <div class="app" data-tab={tab} class:bottom-closed={!store.bottomOpen}>
     <header class="top">
       <h1><a href="#/">{t.appTitle}</a></h1>
       <input class="pname" value={p.name} aria-label={t.projectName} disabled={store.readonly} onchange={(e) => { const v = (e.target as HTMLInputElement).value.trim() || 'Untitled'; store.edit((pp) => { pp.name = v; }); }} />
@@ -379,9 +379,17 @@
         </div>
       </section>
 
-      <section class="pane table-pane">
-        <div class="pane-hd"><h2>{t.measures}</h2></div>
-        <div class="table-wrap"><MeasuresTable /></div>
+      <section class="pane table-pane" class:collapsed={!store.bottomOpen}>
+        <div class="pane-hd">
+          <button class="drawer" aria-expanded={store.bottomOpen} aria-controls="measures-table" onclick={() => store.toggleBottom('edit')}>
+            <span class="chev" aria-hidden="true">{store.bottomOpen ? '▾' : '▸'}</span>
+            <h2>{t.measures}</h2>
+            <span class="muted small">{t.measuresCount(p.nodes.length)} · {store.bottomOpen ? t.hidePanel : t.showPanel}</span>
+          </button>
+        </div>
+        {#if store.bottomOpen || store.readonly}
+          <div class="table-wrap" id="measures-table"><MeasuresTable /></div>
+        {/if}
       </section>
 
       <aside class="side">
@@ -528,6 +536,30 @@
     grid-template-rows: 1fr minmax(160px, 32%);
     grid-template-areas: 'plan j side' 'table table side';
   }
+  .bottom-closed .grid {
+    grid-template-rows: 1fr auto;
+  }
+  .drawer {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    cursor: pointer;
+    color: #111;
+  }
+  .drawer:hover:not(:disabled) {
+    color: var(--accent);
+  }
+  .drawer h2 {
+    margin: 0;
+  }
+  .chev {
+    color: var(--accent);
+    width: 10px;
+    font-size: 11px;
+  }
   .pane {
     display: flex;
     flex-direction: column;
@@ -671,6 +703,13 @@
     }
     .app[data-tab='info'] .side {
       display: block;
+    }
+    .drawer {
+      pointer-events: none;
+    }
+    .drawer .chev,
+    .drawer .muted {
+      display: none;
     }
   }
 </style>

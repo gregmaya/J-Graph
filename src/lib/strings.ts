@@ -100,6 +100,10 @@ export const en = {
 
   // measures
   measures: 'Measures',
+  showPanel: 'Show',
+  hidePanel: 'Hide',
+  measuresCount: (n: number) => `${n} spaces`,
+  changesPanel: 'Plan and changes',
   colLabel: 'Space',
   colGroup: 'Group',
   colDepth: 'Depth',

@@ -32,6 +32,14 @@ class Store {
   selectedLink = $state<GLink | null>(null);
   hovered = $state<string | null>(null);
   readonly = $state(false);
+  /** Bottom panels (measures table; plan and changes in the comparison). Collapsed by default, remembered. */
+  bottomOpen = $state(readFlag('jgraph.bottomOpen'));
+  compareBottomOpen = $state(readFlag('jgraph.compareBottomOpen'));
+
+  toggleBottom(which: 'edit' | 'compare') {
+    if (which === 'edit') writeFlag('jgraph.bottomOpen', (this.bottomOpen = !this.bottomOpen));
+    else writeFlag('jgraph.compareBottomOpen', (this.compareBottomOpen = !this.compareBottomOpen));
+  }
   private undoStack = $state<Project[]>([]);
   private redoStack = $state<Project[]>([]);
   private nextId = 1;
@@ -349,6 +357,21 @@ class Store {
 
   save() {
     return idbSet(AUTOSAVE_KEY, $state.snapshot(this.project)).catch(() => {});
+  }
+}
+
+function readFlag(key: string): boolean {
+  try {
+    return localStorage.getItem(key) === '1';
+  } catch {
+    return false;
+  }
+}
+function writeFlag(key: string, on: boolean) {
+  try {
+    localStorage.setItem(key, on ? '1' : '0');
+  } catch {
+    /* storage blocked: keep the in-memory state */
   }
 }
 
