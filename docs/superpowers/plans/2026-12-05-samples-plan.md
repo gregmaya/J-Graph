@@ -92,6 +92,24 @@ The original plan for this PR:
 
 Greg (5 Dec): with 50 ResPlan flats, another set of dwellings adds little. Strive for **diversity of categories** instead. Swiss Dwellings stays possible later, e.g. for whole multi-floor buildings.
 
+### Transport (investigation, 5 Dec; not started)
+
+Greg asked for a new category, **transport**. A network has two J-graph readings, and both teach something:
+
+- **Stops as spaces**, links between consecutive stops: depth = stops from the root.
+- **Lines as spaces**, links where lines interchange: depth = number of changes. This is the topological reading space syntax uses for streets (axial lines), so it fits the tool best.
+
+Candidates, by what they teach and where the data comes from:
+
+| Sample | Spaces | Source | Reachable now? |
+|---|---|---|---|
+| Metros (Madrid, London, Paris, Mexico City): stations and lines | 30–300 | Wikidata (CC0): stations, lines (P81), adjacency (P197) | No: needs `query.wikidata.org` |
+| Denmark with bridges and ferries, as **scenarios** on the municipality map: land only / + bridges / + ferries | 98 | the existing map plus a short hand list of bridges and ferry routes (our own reading, cited) | Yes |
+| Airline networks: airports as spaces, direct routes as links (hubs show as shallow, integrated cores) | 50–200 per region | OpenFlights (ODbL, routes frozen in 2014) | Yes (GitHub) |
+| Bus or tram networks | 100s | city GTFS feeds (e.g. Madrid CRTM, CC BY) | No: each city's portal |
+
+Recommendation: start with **Denmark's bridges and ferries as scenarios** (no new data source, and it shows comparison at work: Funen and Jutland join the Zealand graph once the Great Belt and Little Belt bridges count), then **metros, lines-as-spaces first**, once `query.wikidata.org` is allowed. Airline networks are possible, but the routes are 2014's.
+
 ### PR 4: Metro systems (Madrid, London, Paris, Mexico City; open question 3)
 
 - **Data:** Wikidata (CC0) for stations, lines (P81) and adjacency (P197); OSM only where coordinates are missing, which makes the sample ODbL.
