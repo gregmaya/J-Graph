@@ -1,0 +1,1834 @@
+{
+  "format": 1,
+  "name": "Denmark: municipalities by shared border",
+  "plan": null,
+  "images": [],
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Map",
+      "imageId": "map",
+      "crop": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "AAB",
+      "label": "AAB",
+      "x": 238.4,
+      "y": 740.4,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "AAL",
+      "label": "AAL",
+      "x": 336.7,
+      "y": 258.8,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "AAR",
+      "label": "AAR",
+      "x": 344.4,
+      "y": 454.6,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "AER",
+      "label": "AER",
+      "x": 375.0,
+      "y": 761.1,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "ALB",
+      "label": "ALB",
+      "x": 654.2,
+      "y": 571.4,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "ALL",
+      "label": "ALL",
+      "x": 652.9,
+      "y": 529.7,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "ASS",
+      "label": "ASS",
+      "x": 342.4,
+      "y": 662.2,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "BAL",
+      "label": "BAL",
+      "x": 654.9,
+      "y": 559.2,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "BIL",
+      "label": "BIL",
+      "x": 192.7,
+      "y": 556.0,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "BOR",
+      "label": "BOR",
+      "x": 1002.1,
+      "y": 701.3,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "BRB",
+      "label": "BRB",
+      "x": 661.0,
+      "y": 582.8,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "BRS",
+      "label": "BRS",
+      "x": 358.7,
+      "y": 190.9,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "DRA",
+      "label": "DRA",
+      "x": 692.4,
+      "y": 595.6,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "EGE",
+      "label": "EGE",
+      "x": 635.6,
+      "y": 552.9,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "ESB",
+      "label": "ESB",
+      "x": 161.2,
+      "y": 634.7,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "FAA",
+      "label": "FAA",
+      "x": 388.0,
+      "y": 687.2,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "FAN",
+      "label": "FAN",
+      "x": 118.1,
+      "y": 636.0,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "FAV",
+      "label": "FAV",
+      "x": 321.0,
+      "y": 413.7,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "FAX",
+      "label": "FAX",
+      "x": 622.1,
+      "y": 673.5,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "FBG",
+      "label": "FBG",
+      "x": 676.6,
+      "y": 573.2,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "FCA",
+      "label": "FCA",
+      "x": 286.2,
+      "y": 597.9,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "FDB",
+      "label": "FDB",
+      "x": 667.5,
+      "y": 504.6,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "FHV",
+      "label": "FHV",
+      "x": 394.6,
+      "y": 124.8,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "FSU",
+      "label": "FSU",
+      "x": 604.0,
+      "y": 534.1,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "FUR",
+      "label": "FUR",
+      "x": 654.6,
+      "y": 544.9,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "GEN",
+      "label": "GEN",
+      "x": 679.8,
+      "y": 557.3,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "GLA",
+      "label": "GLA",
+      "x": 670.0,
+      "y": 557.1,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "GLO",
+      "label": "GLO",
+      "x": 661.4,
+      "y": 571.4,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "GRE",
+      "label": "GRE",
+      "x": 638.4,
+      "y": 597.0,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "GRI",
+      "label": "GRI",
+      "x": 633.9,
+      "y": 483.8,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "GUL",
+      "label": "GUL",
+      "x": 598.0,
+      "y": 791.2,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "HAD",
+      "label": "HAD",
+      "x": 226.1,
+      "y": 674.9,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "HAL",
+      "label": "HAL",
+      "x": 590.4,
+      "y": 505.2,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "HBK",
+      "label": "HBK",
+      "x": 545.9,
+      "y": 577.9,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "HED",
+      "label": "HED",
+      "x": 308.5,
+      "y": 543.7,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "HEL",
+      "label": "HEL",
+      "x": 674.1,
+      "y": 486.7,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "HIL",
+      "label": "HIL",
+      "x": 637.9,
+      "y": 513.2,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "HJO",
+      "label": "HJO",
+      "x": 342.7,
+      "y": 127.3,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "HOR",
+      "label": "HOR",
+      "x": 301.6,
+      "y": 509.9,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "HRL",
+      "label": "HRL",
+      "x": 663.6,
+      "y": 559.0,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "HRN",
+      "label": "HRN",
+      "x": 182.2,
+      "y": 455.3,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "HRS",
+      "label": "HRS",
+      "x": 671.4,
+      "y": 524.0,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "HST",
+      "label": "HST",
+      "x": 151.3,
+      "y": 395.9,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "HTA",
+      "label": "HTA",
+      "x": 638.1,
+      "y": 578.9,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "HVI",
+      "label": "HVI",
+      "x": 669.3,
+      "y": 583.6,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "IKA",
+      "label": "IKA",
+      "x": 230.8,
+      "y": 478.5,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "ISH",
+      "label": "ISH",
+      "x": 645.8,
+      "y": 585.6,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "JAM",
+      "label": "JAM",
+      "x": 285.4,
+      "y": 200.2,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "KAL",
+      "label": "KAL",
+      "x": 502.6,
+      "y": 588.9,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "KBH",
+      "label": "KBH",
+      "x": 686.1,
+      "y": 575.1,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "KER",
+      "label": "KER",
+      "x": 411.9,
+      "y": 622.4,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "KOG",
+      "label": "KOG",
+      "x": 615.0,
+      "y": 628.4,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "KOL",
+      "label": "KOL",
+      "x": 259.3,
+      "y": 622.6,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "LAE",
+      "label": "LAE",
+      "x": 466.5,
+      "y": 180.6,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "LAN",
+      "label": "LAN",
+      "x": 436.9,
+      "y": 749.1,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "LEJ",
+      "label": "LEJ",
+      "x": 591.2,
+      "y": 584.6,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "LEM",
+      "label": "LEM",
+      "x": 97.5,
+      "y": 365.7,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "LOL",
+      "label": "LOL",
+      "x": 503.1,
+      "y": 787.9,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "LYN",
+      "label": "LYN",
+      "x": 674.1,
+      "y": 548.8,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "MAR",
+      "label": "MAR",
+      "x": 319.2,
+      "y": 318.8,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "MID",
+      "label": "MID",
+      "x": 320.5,
+      "y": 626.1,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "MOR",
+      "label": "MOR",
+      "x": 156.6,
+      "y": 289.9,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "NAE",
+      "label": "NAE",
+      "x": 566.7,
+      "y": 674.7,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "NDJ",
+      "label": "NDJ",
+      "x": 412.5,
+      "y": 382.4,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "NFY",
+      "label": "NFY",
+      "x": 364.1,
+      "y": 613.0,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "NYB",
+      "label": "NYB",
+      "x": 425.6,
+      "y": 664.6,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "ODD",
+      "label": "ODD",
+      "x": 351.1,
+      "y": 509.1,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "ODE",
+      "label": "ODE",
+      "x": 378.3,
+      "y": 642.6,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "ODS",
+      "label": "ODS",
+      "x": 550.0,
+      "y": 525.0,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "RAN",
+      "label": "RAN",
+      "x": 331.1,
+      "y": 361.1,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "REB",
+      "label": "REB",
+      "x": 319.4,
+      "y": 292.8,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "RKS",
+      "label": "RKS",
+      "x": 131.7,
+      "y": 487.2,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "ROD",
+      "label": "ROD",
+      "x": 666.2,
+      "y": 569.9,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "ROS",
+      "label": "ROS",
+      "x": 616.9,
+      "y": 580.0,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "RST",
+      "label": "RST",
+      "x": 579.6,
+      "y": 626.3,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "RUD",
+      "label": "RUD",
+      "x": 672.1,
+      "y": 535.1,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "SAM",
+      "label": "SAM",
+      "x": 413.9,
+      "y": 522.5,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "SIL",
+      "label": "SIL",
+      "x": 277.3,
+      "y": 446.9,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "SKA",
+      "label": "SKA",
+      "x": 309.9,
+      "y": 470.3,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "SKI",
+      "label": "SKI",
+      "x": 183.6,
+      "y": 334.0,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "SLA",
+      "label": "SLA",
+      "x": 514.7,
+      "y": 652.8,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "SOL",
+      "label": "SOL",
+      "x": 628.9,
+      "y": 607.6,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "SON",
+      "label": "SON",
+      "x": 288.1,
+      "y": 745.1,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "SOR",
+      "label": "SOR",
+      "x": 543.8,
+      "y": 621.2,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "STE",
+      "label": "STE",
+      "x": 653.4,
+      "y": 657.3,
+      "group": "g2",
+      "floor": "f1"
+    },
+    {
+      "id": "STR",
+      "label": "STR",
+      "x": 132.1,
+      "y": 374.1,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "SVE",
+      "label": "SVE",
+      "x": 411.9,
+      "y": 705.8,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "SYD",
+      "label": "SYD",
+      "x": 409.0,
+      "y": 421.1,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "TAR",
+      "label": "TAR",
+      "x": 686.8,
+      "y": 588.8,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "THI",
+      "label": "THI",
+      "x": 122.8,
+      "y": 268.6,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "TON",
+      "label": "TON",
+      "x": 178.0,
+      "y": 719.7,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "VAL",
+      "label": "VAL",
+      "x": 656.9,
+      "y": 586.0,
+      "group": "g1",
+      "floor": "f1"
+    },
+    {
+      "id": "VAR",
+      "label": "VAR",
+      "x": 127.4,
+      "y": 575.9,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "VES",
+      "label": "VES",
+      "x": 250.2,
+      "y": 287.7,
+      "group": "g5",
+      "floor": "f1"
+    },
+    {
+      "id": "VIB",
+      "label": "VIB",
+      "x": 245.5,
+      "y": 377.8,
+      "group": "g4",
+      "floor": "f1"
+    },
+    {
+      "id": "VJL",
+      "label": "VJL",
+      "x": 243.1,
+      "y": 548.9,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "VJN",
+      "label": "VJN",
+      "x": 200.3,
+      "y": 623.8,
+      "group": "g3",
+      "floor": "f1"
+    },
+    {
+      "id": "VOR",
+      "label": "VOR",
+      "x": 600.9,
+      "y": 722.5,
+      "group": "g2",
+      "floor": "f1"
+    }
+  ],
+  "links": [
+    {
+      "a": "AAB",
+      "b": "HAD",
+      "kind": "access"
+    },
+    {
+      "a": "AAB",
+      "b": "SON",
+      "kind": "access"
+    },
+    {
+      "a": "AAB",
+      "b": "TON",
+      "kind": "access"
+    },
+    {
+      "a": "AAL",
+      "b": "BRS",
+      "kind": "access"
+    },
+    {
+      "a": "AAL",
+      "b": "JAM",
+      "kind": "access"
+    },
+    {
+      "a": "AAL",
+      "b": "MAR",
+      "kind": "access"
+    },
+    {
+      "a": "AAL",
+      "b": "REB",
+      "kind": "access"
+    },
+    {
+      "a": "AAL",
+      "b": "VES",
+      "kind": "access"
+    },
+    {
+      "a": "AAR",
+      "b": "FAV",
+      "kind": "access"
+    },
+    {
+      "a": "AAR",
+      "b": "ODD",
+      "kind": "access"
+    },
+    {
+      "a": "AAR",
+      "b": "SKA",
+      "kind": "access"
+    },
+    {
+      "a": "AAR",
+      "b": "SYD",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "BAL",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "BRB",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "EGE",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "GLO",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "HTA",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "ISH",
+      "kind": "access"
+    },
+    {
+      "a": "ALB",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "ALL",
+      "b": "EGE",
+      "kind": "access"
+    },
+    {
+      "a": "ALL",
+      "b": "FDB",
+      "kind": "access"
+    },
+    {
+      "a": "ALL",
+      "b": "FSU",
+      "kind": "access"
+    },
+    {
+      "a": "ALL",
+      "b": "FUR",
+      "kind": "access"
+    },
+    {
+      "a": "ALL",
+      "b": "HIL",
+      "kind": "access"
+    },
+    {
+      "a": "ALL",
+      "b": "HRS",
+      "kind": "access"
+    },
+    {
+      "a": "ALL",
+      "b": "RUD",
+      "kind": "access"
+    },
+    {
+      "a": "ASS",
+      "b": "FAA",
+      "kind": "access"
+    },
+    {
+      "a": "ASS",
+      "b": "MID",
+      "kind": "access"
+    },
+    {
+      "a": "ASS",
+      "b": "NFY",
+      "kind": "access"
+    },
+    {
+      "a": "ASS",
+      "b": "ODE",
+      "kind": "access"
+    },
+    {
+      "a": "BAL",
+      "b": "EGE",
+      "kind": "access"
+    },
+    {
+      "a": "BAL",
+      "b": "FUR",
+      "kind": "access"
+    },
+    {
+      "a": "BAL",
+      "b": "GLO",
+      "kind": "access"
+    },
+    {
+      "a": "BAL",
+      "b": "HRL",
+      "kind": "access"
+    },
+    {
+      "a": "BIL",
+      "b": "HRN",
+      "kind": "access"
+    },
+    {
+      "a": "BIL",
+      "b": "IKA",
+      "kind": "access"
+    },
+    {
+      "a": "BIL",
+      "b": "RKS",
+      "kind": "access"
+    },
+    {
+      "a": "BIL",
+      "b": "VAR",
+      "kind": "access"
+    },
+    {
+      "a": "BIL",
+      "b": "VJL",
+      "kind": "access"
+    },
+    {
+      "a": "BIL",
+      "b": "VJN",
+      "kind": "access"
+    },
+    {
+      "a": "BRB",
+      "b": "GLO",
+      "kind": "access"
+    },
+    {
+      "a": "BRB",
+      "b": "HVI",
+      "kind": "access"
+    },
+    {
+      "a": "BRB",
+      "b": "ISH",
+      "kind": "access"
+    },
+    {
+      "a": "BRB",
+      "b": "ROD",
+      "kind": "access"
+    },
+    {
+      "a": "BRB",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "BRS",
+      "b": "FHV",
+      "kind": "access"
+    },
+    {
+      "a": "BRS",
+      "b": "HJO",
+      "kind": "access"
+    },
+    {
+      "a": "BRS",
+      "b": "JAM",
+      "kind": "access"
+    },
+    {
+      "a": "DRA",
+      "b": "TAR",
+      "kind": "access"
+    },
+    {
+      "a": "EGE",
+      "b": "FSU",
+      "kind": "access"
+    },
+    {
+      "a": "EGE",
+      "b": "FUR",
+      "kind": "access"
+    },
+    {
+      "a": "EGE",
+      "b": "HTA",
+      "kind": "access"
+    },
+    {
+      "a": "EGE",
+      "b": "ROS",
+      "kind": "access"
+    },
+    {
+      "a": "ESB",
+      "b": "HAD",
+      "kind": "access"
+    },
+    {
+      "a": "ESB",
+      "b": "TON",
+      "kind": "access"
+    },
+    {
+      "a": "ESB",
+      "b": "VAR",
+      "kind": "access"
+    },
+    {
+      "a": "ESB",
+      "b": "VJN",
+      "kind": "access"
+    },
+    {
+      "a": "FAA",
+      "b": "KER",
+      "kind": "access"
+    },
+    {
+      "a": "FAA",
+      "b": "NYB",
+      "kind": "access"
+    },
+    {
+      "a": "FAA",
+      "b": "ODE",
+      "kind": "access"
+    },
+    {
+      "a": "FAA",
+      "b": "SVE",
+      "kind": "access"
+    },
+    {
+      "a": "FAV",
+      "b": "RAN",
+      "kind": "access"
+    },
+    {
+      "a": "FAV",
+      "b": "SIL",
+      "kind": "access"
+    },
+    {
+      "a": "FAV",
+      "b": "SKA",
+      "kind": "access"
+    },
+    {
+      "a": "FAV",
+      "b": "SYD",
+      "kind": "access"
+    },
+    {
+      "a": "FAV",
+      "b": "VIB",
+      "kind": "access"
+    },
+    {
+      "a": "FAX",
+      "b": "KOG",
+      "kind": "access"
+    },
+    {
+      "a": "FAX",
+      "b": "NAE",
+      "kind": "access"
+    },
+    {
+      "a": "FAX",
+      "b": "RST",
+      "kind": "access"
+    },
+    {
+      "a": "FAX",
+      "b": "STE",
+      "kind": "access"
+    },
+    {
+      "a": "FCA",
+      "b": "KOL",
+      "kind": "access"
+    },
+    {
+      "a": "FCA",
+      "b": "VJL",
+      "kind": "access"
+    },
+    {
+      "a": "FDB",
+      "b": "GRI",
+      "kind": "access"
+    },
+    {
+      "a": "FDB",
+      "b": "HEL",
+      "kind": "access"
+    },
+    {
+      "a": "FDB",
+      "b": "HIL",
+      "kind": "access"
+    },
+    {
+      "a": "FDB",
+      "b": "HRS",
+      "kind": "access"
+    },
+    {
+      "a": "FHV",
+      "b": "HJO",
+      "kind": "access"
+    },
+    {
+      "a": "FSU",
+      "b": "HAL",
+      "kind": "access"
+    },
+    {
+      "a": "FSU",
+      "b": "HBK",
+      "kind": "access"
+    },
+    {
+      "a": "FSU",
+      "b": "HIL",
+      "kind": "access"
+    },
+    {
+      "a": "FSU",
+      "b": "LEJ",
+      "kind": "access"
+    },
+    {
+      "a": "FSU",
+      "b": "ROS",
+      "kind": "access"
+    },
+    {
+      "a": "FUR",
+      "b": "GLA",
+      "kind": "access"
+    },
+    {
+      "a": "FUR",
+      "b": "HRL",
+      "kind": "access"
+    },
+    {
+      "a": "FUR",
+      "b": "LYN",
+      "kind": "access"
+    },
+    {
+      "a": "FUR",
+      "b": "RUD",
+      "kind": "access"
+    },
+    {
+      "a": "GEN",
+      "b": "GLA",
+      "kind": "access"
+    },
+    {
+      "a": "GEN",
+      "b": "LYN",
+      "kind": "access"
+    },
+    {
+      "a": "GLA",
+      "b": "HRL",
+      "kind": "access"
+    },
+    {
+      "a": "GLA",
+      "b": "LYN",
+      "kind": "access"
+    },
+    {
+      "a": "GLA",
+      "b": "ROD",
+      "kind": "access"
+    },
+    {
+      "a": "GLO",
+      "b": "HRL",
+      "kind": "access"
+    },
+    {
+      "a": "GLO",
+      "b": "ROD",
+      "kind": "access"
+    },
+    {
+      "a": "GRE",
+      "b": "HTA",
+      "kind": "access"
+    },
+    {
+      "a": "GRE",
+      "b": "ISH",
+      "kind": "access"
+    },
+    {
+      "a": "GRE",
+      "b": "ROS",
+      "kind": "access"
+    },
+    {
+      "a": "GRE",
+      "b": "SOL",
+      "kind": "access"
+    },
+    {
+      "a": "GRI",
+      "b": "HAL",
+      "kind": "access"
+    },
+    {
+      "a": "GRI",
+      "b": "HEL",
+      "kind": "access"
+    },
+    {
+      "a": "GRI",
+      "b": "HIL",
+      "kind": "access"
+    },
+    {
+      "a": "GUL",
+      "b": "LOL",
+      "kind": "access"
+    },
+    {
+      "a": "HAD",
+      "b": "KOL",
+      "kind": "access"
+    },
+    {
+      "a": "HAD",
+      "b": "TON",
+      "kind": "access"
+    },
+    {
+      "a": "HAD",
+      "b": "VJN",
+      "kind": "access"
+    },
+    {
+      "a": "HAL",
+      "b": "HIL",
+      "kind": "access"
+    },
+    {
+      "a": "HBK",
+      "b": "KAL",
+      "kind": "access"
+    },
+    {
+      "a": "HBK",
+      "b": "LEJ",
+      "kind": "access"
+    },
+    {
+      "a": "HBK",
+      "b": "ODS",
+      "kind": "access"
+    },
+    {
+      "a": "HBK",
+      "b": "RST",
+      "kind": "access"
+    },
+    {
+      "a": "HBK",
+      "b": "SOR",
+      "kind": "access"
+    },
+    {
+      "a": "HED",
+      "b": "HOR",
+      "kind": "access"
+    },
+    {
+      "a": "HED",
+      "b": "IKA",
+      "kind": "access"
+    },
+    {
+      "a": "HED",
+      "b": "VJL",
+      "kind": "access"
+    },
+    {
+      "a": "HJO",
+      "b": "JAM",
+      "kind": "access"
+    },
+    {
+      "a": "HOR",
+      "b": "IKA",
+      "kind": "access"
+    },
+    {
+      "a": "HOR",
+      "b": "ODD",
+      "kind": "access"
+    },
+    {
+      "a": "HOR",
+      "b": "SIL",
+      "kind": "access"
+    },
+    {
+      "a": "HOR",
+      "b": "SKA",
+      "kind": "access"
+    },
+    {
+      "a": "HRL",
+      "b": "ROD",
+      "kind": "access"
+    },
+    {
+      "a": "HRN",
+      "b": "HST",
+      "kind": "access"
+    },
+    {
+      "a": "HRN",
+      "b": "IKA",
+      "kind": "access"
+    },
+    {
+      "a": "HRN",
+      "b": "RKS",
+      "kind": "access"
+    },
+    {
+      "a": "HRN",
+      "b": "VIB",
+      "kind": "access"
+    },
+    {
+      "a": "HRS",
+      "b": "RUD",
+      "kind": "access"
+    },
+    {
+      "a": "HST",
+      "b": "LEM",
+      "kind": "access"
+    },
+    {
+      "a": "HST",
+      "b": "RKS",
+      "kind": "access"
+    },
+    {
+      "a": "HST",
+      "b": "SKI",
+      "kind": "access"
+    },
+    {
+      "a": "HST",
+      "b": "STR",
+      "kind": "access"
+    },
+    {
+      "a": "HST",
+      "b": "VIB",
+      "kind": "access"
+    },
+    {
+      "a": "HTA",
+      "b": "ISH",
+      "kind": "access"
+    },
+    {
+      "a": "HTA",
+      "b": "ROS",
+      "kind": "access"
+    },
+    {
+      "a": "HVI",
+      "b": "ROD",
+      "kind": "access"
+    },
+    {
+      "a": "HVI",
+      "b": "TAR",
+      "kind": "access"
+    },
+    {
+      "a": "IKA",
+      "b": "SIL",
+      "kind": "access"
+    },
+    {
+      "a": "IKA",
+      "b": "VIB",
+      "kind": "access"
+    },
+    {
+      "a": "IKA",
+      "b": "VJL",
+      "kind": "access"
+    },
+    {
+      "a": "ISH",
+      "b": "VAL",
+      "kind": "access"
+    },
+    {
+      "a": "JAM",
+      "b": "THI",
+      "kind": "access"
+    },
+    {
+      "a": "JAM",
+      "b": "VES",
+      "kind": "access"
+    },
+    {
+      "a": "KAL",
+      "b": "ODS",
+      "kind": "access"
+    },
+    {
+      "a": "KAL",
+      "b": "SLA",
+      "kind": "access"
+    },
+    {
+      "a": "KAL",
+      "b": "SOR",
+      "kind": "access"
+    },
+    {
+      "a": "KBH",
+      "b": "FBG",
+      "kind": "access"
+    },
+    {
+      "a": "KBH",
+      "b": "GEN",
+      "kind": "access"
+    },
+    {
+      "a": "KBH",
+      "b": "GLA",
+      "kind": "access"
+    },
+    {
+      "a": "KBH",
+      "b": "HVI",
+      "kind": "access"
+    },
+    {
+      "a": "KBH",
+      "b": "ROD",
+      "kind": "access"
+    },
+    {
+      "a": "KBH",
+      "b": "TAR",
+      "kind": "access"
+    },
+    {
+      "a": "KER",
+      "b": "NYB",
+      "kind": "access"
+    },
+    {
+      "a": "KER",
+      "b": "ODE",
+      "kind": "access"
+    },
+    {
+      "a": "KOG",
+      "b": "LEJ",
+      "kind": "access"
+    },
+    {
+      "a": "KOG",
+      "b": "ROS",
+      "kind": "access"
+    },
+    {
+      "a": "KOG",
+      "b": "RST",
+      "kind": "access"
+    },
+    {
+      "a": "KOG",
+      "b": "SOL",
+      "kind": "access"
+    },
+    {
+      "a": "KOG",
+      "b": "STE",
+      "kind": "access"
+    },
+    {
+      "a": "KOL",
+      "b": "VJL",
+      "kind": "access"
+    },
+    {
+      "a": "KOL",
+      "b": "VJN",
+      "kind": "access"
+    },
+    {
+      "a": "LEJ",
+      "b": "ROS",
+      "kind": "access"
+    },
+    {
+      "a": "LEJ",
+      "b": "RST",
+      "kind": "access"
+    },
+    {
+      "a": "LEM",
+      "b": "STR",
+      "kind": "access"
+    },
+    {
+      "a": "LYN",
+      "b": "RUD",
+      "kind": "access"
+    },
+    {
+      "a": "MAR",
+      "b": "RAN",
+      "kind": "access"
+    },
+    {
+      "a": "MAR",
+      "b": "REB",
+      "kind": "access"
+    },
+    {
+      "a": "MAR",
+      "b": "VES",
+      "kind": "access"
+    },
+    {
+      "a": "MAR",
+      "b": "VIB",
+      "kind": "access"
+    },
+    {
+      "a": "MID",
+      "b": "NFY",
+      "kind": "access"
+    },
+    {
+      "a": "NAE",
+      "b": "RST",
+      "kind": "access"
+    },
+    {
+      "a": "NAE",
+      "b": "SLA",
+      "kind": "access"
+    },
+    {
+      "a": "NAE",
+      "b": "SOR",
+      "kind": "access"
+    },
+    {
+      "a": "NAE",
+      "b": "VOR",
+      "kind": "access"
+    },
+    {
+      "a": "NDJ",
+      "b": "RAN",
+      "kind": "access"
+    },
+    {
+      "a": "NDJ",
+      "b": "SYD",
+      "kind": "access"
+    },
+    {
+      "a": "NFY",
+      "b": "ODE",
+      "kind": "access"
+    },
+    {
+      "a": "NYB",
+      "b": "SVE",
+      "kind": "access"
+    },
+    {
+      "a": "ODD",
+      "b": "SKA",
+      "kind": "access"
+    },
+    {
+      "a": "RAN",
+      "b": "SYD",
+      "kind": "access"
+    },
+    {
+      "a": "RAN",
+      "b": "VIB",
+      "kind": "access"
+    },
+    {
+      "a": "REB",
+      "b": "VES",
+      "kind": "access"
+    },
+    {
+      "a": "RKS",
+      "b": "VAR",
+      "kind": "access"
+    },
+    {
+      "a": "ROS",
+      "b": "SOL",
+      "kind": "access"
+    },
+    {
+      "a": "RST",
+      "b": "SOR",
+      "kind": "access"
+    },
+    {
+      "a": "SIL",
+      "b": "SKA",
+      "kind": "access"
+    },
+    {
+      "a": "SIL",
+      "b": "VIB",
+      "kind": "access"
+    },
+    {
+      "a": "SKI",
+      "b": "VIB",
+      "kind": "access"
+    },
+    {
+      "a": "SLA",
+      "b": "SOR",
+      "kind": "access"
+    },
+    {
+      "a": "STR",
+      "b": "THI",
+      "kind": "access"
+    },
+    {
+      "a": "VAR",
+      "b": "VJN",
+      "kind": "access"
+    },
+    {
+      "a": "VES",
+      "b": "VIB",
+      "kind": "access"
+    },
+    {
+      "a": "VJN",
+      "b": "VJL",
+      "kind": "access"
+    },
+    {
+      "a": "BOR",
+      "b": "TAR",
+      "kind": "visual"
+    },
+    {
+      "a": "ESB",
+      "b": "FAN",
+      "kind": "visual"
+    },
+    {
+      "a": "FCA",
+      "b": "MID",
+      "kind": "visual"
+    },
+    {
+      "a": "FHV",
+      "b": "LAE",
+      "kind": "visual"
+    },
+    {
+      "a": "GUL",
+      "b": "VOR",
+      "kind": "visual"
+    },
+    {
+      "a": "LAN",
+      "b": "LOL",
+      "kind": "visual"
+    },
+    {
+      "a": "LAN",
+      "b": "SVE",
+      "kind": "visual"
+    },
+    {
+      "a": "MOR",
+      "b": "THI",
+      "kind": "visual"
+    },
+    {
+      "a": "ODD",
+      "b": "SAM",
+      "kind": "visual"
+    },
+    {
+      "a": "SVE",
+      "b": "AER",
+      "kind": "visual"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": "Capital Region (Hovedstaden)",
+      "color": "#e07a1f"
+    },
+    {
+      "id": "g2",
+      "name": "Zealand (Sjælland)",
+      "color": "#3b6ea5"
+    },
+    {
+      "id": "g3",
+      "name": "Southern Denmark (Syddanmark)",
+      "color": "#5a9a57"
+    },
+    {
+      "id": "g4",
+      "name": "Central Jutland (Midtjylland)",
+      "color": "#a5486e"
+    },
+    {
+      "id": "g5",
+      "name": "North Jutland (Nordjylland)",
+      "color": "#8a6d3b"
+    }
+  ],
+  "origins": [
+    "KBH"
+  ],
+  "settings": {
+    "visualLayer": true,
+    "countSelf": false,
+    "colourBy": "group",
+    "planOpacity": 0.9,
+    "planVisible": true
+  }
+}

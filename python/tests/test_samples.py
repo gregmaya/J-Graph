@@ -123,3 +123,23 @@ def test_sea_links_join_islands_nearest_first():
     assert ("b", "near") in vis                            # nearest land
     assert ("far", "near") in vis                          # the far island hops via the near one
     assert any("pair" in a or "pair" in b for a, b in vis)  # the island pair is joined once
+
+
+def test_denmark_labels_are_short_and_unique():
+    pytest.importorskip("shapely")
+    from samples.denmark import label
+
+    assert label("Aarhus") == "AAR" and label("Ærø") == "AER" and label("Læsø") == "LAE"
+    assert label("Copenhagen") == "KBH" and label("Høje-Taastrup") == "HTA"
+    names = ["Fredensborg", "Fredericia", "Frederiksberg", "Frederikshavn", "Frederikssund", "Vejen", "Vejle"]
+    assert len({label(n) for n in names}) == len(names)
+
+
+def test_denmark_sample_crossings():
+    s = json.loads((common.SAMPLES / "territories" / "denmark-municipalities.jgraph.json").read_text("utf-8"))
+    assert len(s["nodes"]) == 98 and s["origins"] == ["KBH"]
+    vis = {(l["a"], l["b"]) for l in s["links"] if l["kind"] == "visual"}
+    acc = {(l["a"], l["b"]) for l in s["links"] if l["kind"] == "access"}
+    assert ("FCA", "MID") in vis and ("FCA", "MID") not in acc   # the Little Belt is water
+    assert ("STR", "THI") in acc                                  # Thyholm joins Thy by land
+    assert len(s["groups"]) == 5

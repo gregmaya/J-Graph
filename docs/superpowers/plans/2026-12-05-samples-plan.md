@@ -116,6 +116,8 @@ Added on Greg's request:
 - **Colombia's departments** (Natural Earth; root Bogotá, which gets its own code, DC).
 - **Madrid's 21 districts and 131 barrios**, from the Ayuntamiento de Madrid's open data (CC BY 4.0). These are TopoJSON, so adjacency is exact (a shared border arc), and the barrios are rooted at Sol. The environment "J-Graph" (personal, for this repository) allows `datos.madrid.es` and `geoportal.madrid.es` for these downloads.
 
+- **Denmark's 98 municipalities**, coloured by region, root Copenhagen. Overpass (OpenStreetMap) could not be reached from the build environment, so, with Greg's agreement, the boundaries come from geoBoundaries (public domain, from Wikimedia Commons). Its borders are simplified and leave small gaps on land (Struer–Thisted, ~250 m), so the tolerance is 0.005°; real straits (the Little Belt, Fanø, Mors) stay unlinked. Ten sea crossings join Funen, Lolland-Falster, Bornholm and the small islands.
+
 Original plan:
 
 Planned graph: **regions as spaces, shared land borders as links** (Spain's provinces, with Madrid as the root; Europe's countries), which works without OSM. Rail links from OSM can come later as a second variant.

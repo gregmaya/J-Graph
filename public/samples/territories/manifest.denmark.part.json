@@ -1,0 +1,52 @@
+{
+  "category": {
+    "id": "territories",
+    "title": "Territories",
+    "kind": "spatial",
+    "color": "#8a6d3b"
+  },
+  "samples": [
+    {
+      "id": "denmark-municipalities",
+      "title": "Denmark: municipalities by shared border",
+      "description": "Denmark's 98 municipalities, linked where they share a land border and coloured by region. Water splits the country: Zealand, Jutland, Funen, Lolland-Falster, Bornholm and seven small islands are joined to the nearest land by visual links (sea crossings), which don't change the measures, so from Copenhagen (KBH, the root) the access graph reaches Zealand only; pick an origin on each part, or add the bridges as access links. Labels are three letters (AAR Aarhus, ODE Odense, FBG Frederiksberg…).",
+      "source": {
+        "name": "geoBoundaries (gbOpen, Denmark)",
+        "url": "https://www.geoboundaries.org/"
+      },
+      "licence": "LicenseRef-public-domain",
+      "attribution": "Boundaries: geoBoundaries (Runfola et al. 2020), from Wikimedia Commons, public domain; neighbours: Natural Earth. Drawn for J-Graph.",
+      "images": [
+        {
+          "id": "map",
+          "path": "territories/denmark-municipalities.png",
+          "width": 1100,
+          "height": 896
+        }
+      ],
+      "bounds": {
+        "west": 7.8,
+        "south": 54.45,
+        "east": 15.4,
+        "north": 57.85
+      },
+      "projection": "EPSG:3857",
+      "thumbnail": "territories/denmark-municipalities.thumb.png",
+      "level": "advanced",
+      "tags": [
+        "map",
+        "Denmark",
+        "borders",
+        "islands"
+      ],
+      "rootHint": null,
+      "category": "territories",
+      "project": "territories/denmark-municipalities.jgraph.json",
+      "stats": {
+        "spaces": 98,
+        "links": 189,
+        "floors": 1
+      }
+    }
+  ]
+}
