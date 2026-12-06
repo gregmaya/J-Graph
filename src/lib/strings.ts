@@ -229,7 +229,6 @@ export const en = {
   miniDeepest: (d: number) => `deepest space: ${d} ${d === 1 ? 'step' : 'steps'}`,
   miniNoDepth: 'nothing else reachable',
   miniReset: 'Back to the entrance',
-  miniOpenFull: 'Open the full tool',
   miniPlan: 'Plan',
   miniHidePlan: 'Hide plan',
   miniIntegration: 'Integration',

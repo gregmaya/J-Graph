@@ -82,10 +82,8 @@ for (const [w, h] of [
     await pg.keyboard.press('Enter');
     await expect(fr.locator('.state')).toContainText('Origin: F');
 
-    // 5. the single link to the full tool
-    const link = fr.getByRole('link', { name: /Open the full tool/ });
-    ok((await link.getAttribute('target')) === '_blank', 'opens a new tab');
-    ok((await link.getAttribute('href'))!.endsWith('#/example/casa-rio-frio'), 'points at the example in the full tool');
+    // 5. no links out of the embed
+    ok((await fr.locator('a').count()) === 0, 'no links');
 
     // 7. no errors, no scrollbars after use
     ok(await noScrollbars(fr), 'still no scrollbars');

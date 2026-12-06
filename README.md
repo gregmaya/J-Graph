@@ -43,7 +43,7 @@ Everything runs in your browser. Plan images are never uploaded.
 
 ### The mini embed
 
-`#/embed/mini` is for a column of prose (about 340 px wide and up). It teaches one thing: a justified graph changes when you change where you stand. It shows Casa Río Frío's base scenario as a J-graph coloured by integration, with a small plan inset (behind a "Plan" button when the frame is narrow or square). Clicking or tapping a space, in the J-graph or the plan, makes it the single origin, and the graph re-lays itself out from there (instantly with reduced motion). Tab and Enter work too. There's a "Back to the entrance" button and one link, to the full tool. Like `#/embed`, it never touches the saved project; it's a separate, smaller bundle that doesn't load the tool at all. `#/embed/mini?origin=C` starts from another space.
+`#/embed/mini` is for a column of prose (about 340 px wide and up). It teaches one thing: a justified graph changes when you change where you stand. It shows Casa Río Frío's base scenario as a J-graph coloured by integration, with a small plan inset (behind a "Plan" button when the frame is narrow or square). Clicking or tapping a space, in the J-graph or the plan, makes it the single origin, and the graph re-lays itself out from there (instantly with reduced motion). Tab and Enter work too. There's a "Back to the entrance" button and no links out. Like `#/embed`, it never touches the saved project; it's a separate, smaller bundle that doesn't load the tool at all. `#/embed/mini?origin=C` starts from another space.
 
 ```html
 <iframe

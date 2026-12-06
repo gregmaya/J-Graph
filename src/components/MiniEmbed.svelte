@@ -280,7 +280,6 @@
         <span class="ramp" style:background={`linear-gradient(90deg, ${viridisStops.join(', ')})`}></span>
         <span class="hi">{t.miniHigh}</span>
       </span>
-      <a href="./#/example/casa-rio-frio" target="_blank" rel="noopener">{t.miniOpenFull} ↗</a>
     </div>
   </footer>
 </div>
@@ -462,7 +461,7 @@
   footer {
     flex: none;
     border-top: 1px solid var(--ink);
-    padding: 6px 0 2px;
+    padding: 8px 12px 6px;
     font-size: 12.5px;
     line-height: 1.35;
   }
@@ -491,14 +490,5 @@
     display: inline-block;
     width: 56px;
     height: 7px;
-  }
-  .row2 a {
-    color: var(--ink);
-    white-space: nowrap;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
-  }
-  .row2 a:hover {
-    color: var(--accent);
   }
 </style>
